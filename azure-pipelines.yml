@@ -1,0 +1,70 @@
+# Azure DevOps Pipeline - DocFlow
+# Trigger: push to main
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  dockerRegistryServiceConnection: 'acr-connection'   # Configure no Azure DevOps
+  imageRepository: 'docflow'
+  containerRegistry: '$(ACR_NAME).azurecr.io'
+  dockerfilePath: 'Dockerfile'
+  tag: '$(Build.BuildId)'
+  azureSubscription: 'azure-subscription'              # Configure no Azure DevOps
+  appName: 'docflow-webapp'                            # Nome do App Service
+
+stages:
+
+# --- BUILD ---
+- stage: Build
+  displayName: 'Build & Push'
+  jobs:
+  - job: BuildImage
+    displayName: 'Build Docker image'
+    steps:
+
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.12'
+
+    - script: |
+        pip install -r requirements.txt
+        pip install ruff
+        ruff check . --select E,F,W
+      displayName: 'Lint'
+
+    - task: Docker@2
+      displayName: 'Build & Push to ACR'
+      inputs:
+        command: buildAndPush
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: $(dockerRegistryServiceConnection)
+        tags: |
+          $(tag)
+          latest
+
+# --- DEPLOY ---
+- stage: Deploy
+  displayName: 'Deploy to Azure'
+  dependsOn: Build
+  condition: succeeded()
+  jobs:
+  - deployment: DeployWebApp
+    displayName: 'Deploy to App Service'
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: AzureWebAppContainer@1
+            displayName: 'Deploy container'
+            inputs:
+              azureSubscription: $(azureSubscription)
+              appName: $(appName)
+              containers: '$(containerRegistry)/$(imageRepository):$(tag)'

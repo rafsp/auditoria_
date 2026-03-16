@@ -1,0 +1,159 @@
+# docflow/pipeline/classifier.py
+"""
+DocFlow - Classificação de documentos via Peers Brain API.
+Lê prompts do YAML, sanitiza texto, retry com observação de docs faltantes.
+"""
+import json
+import logging
+import time
+import uuid
+import yaml
+import httpx
+from pathlib import Path
+from config import settings
+from pipeline.sanitize import sanitize_text
+
+logger = logging.getLogger(__name__)
+
+PROMPTS_PATH = Path(__file__).parent.parent / "prompts" / "prompts.yaml"
+
+MAX_RETRIES = 3
+RETRY_DELAY = 5
+LLM_TIMEOUT = 120
+
+
+def _load_prompts() -> dict:
+    """Carrega prompts do YAML."""
+    with open(PROMPTS_PATH, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _call_llm(prompt: str) -> str:
+    """
+    Chama Peers Brain API via HTTP direto com retry.
+    Payload alinhado com o que funciona no Postman.
+    """
+    if not settings.llm.token:
+        raise RuntimeError("BRAIN_TOKEN não configurado no .env")
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {settings.llm.token}",
+    }
+
+    payload = {
+        "chat_id": str(uuid.uuid4()),
+        "stream": "false",
+        "messages": [{"role": "user", "content": prompt}],
+    }
+
+    if settings.llm.database_ids:
+        payload["database_ids"] = settings.llm.database_ids
+
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            with httpx.Client(timeout=LLM_TIMEOUT) as client:
+                response = client.post(settings.llm.api_url, json=payload, headers=headers)
+                response.raise_for_status()
+
+            data = response.json()
+
+            if isinstance(data, dict):
+                choices = data.get("choices", [])
+                if choices:
+                    text = choices[0].get("message", {}).get("content", "")
+                    if text:
+                        return text
+                if "response" in data:
+                    return data["response"]
+                if "message" in data:
+                    msg = data["message"]
+                    return msg.get("content", str(msg)) if isinstance(msg, dict) else str(msg)
+                if "content" in data:
+                    return data["content"]
+                logger.warning(f"Formato não reconhecido: {list(data.keys())}")
+                return json.dumps(data, ensure_ascii=False)
+
+            if isinstance(data, str):
+                return data
+
+            raise ValueError(f"Resposta inesperada: {type(data).__name__}")
+
+        except httpx.HTTPStatusError as e:
+            last_error = f"HTTP {e.response.status_code}: {e.response.text[:300]}"
+            logger.warning(f"Brain API attempt {attempt}: {last_error}")
+        except httpx.TimeoutException:
+            last_error = f"Timeout após {LLM_TIMEOUT}s"
+            logger.warning(f"Brain API attempt {attempt}: {last_error}")
+        except Exception as e:
+            last_error = str(e)
+            logger.warning(f"Brain API attempt {attempt}: {last_error}")
+
+        if attempt < MAX_RETRIES:
+            logger.info(f"Retry em {RETRY_DELAY}s...")
+            time.sleep(RETRY_DELAY)
+
+    raise RuntimeError(f"Brain API falhou após {MAX_RETRIES} tentativas. Último erro: {last_error}")
+
+
+def _parse_llm_json(raw: str) -> list[dict]:
+    """Limpa e parseia JSON da resposta da LLM."""
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.split("\n", 1)[-1]
+    if cleaned.endswith("```"):
+        cleaned = cleaned.rsplit("```", 1)[0]
+    cleaned = cleaned.strip()
+
+    result = json.loads(cleaned)
+    if not isinstance(result, list):
+        raise ValueError(f"Esperado lista, recebeu {type(result).__name__}")
+    for item in result:
+        if "type" not in item or "text" not in item:
+            raise ValueError(f"Item sem 'type' ou 'text': {list(item.keys())}")
+    return result
+
+
+def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> list[dict]:
+    """
+    Classifica documento(s) a partir do texto OCR.
+    Se required_docs for passado e houver tipos faltantes, faz 2ª tentativa com observação.
+    """
+    prompts = _load_prompts()
+    sanitized = sanitize_text(ocr_text)
+    prompt = prompts["doc_classification"].format(documento=sanitized)
+
+    try:
+        raw = _call_llm(prompt)
+        result = _parse_llm_json(raw)
+        logger.info(f"Classificação OK: {len(result)} documento(s).")
+
+        # Re-tentativa inteligente: se faltam docs obrigatórios
+        if required_docs:
+            found_types = {item["type"] for item in result}
+            missing = [d for d in required_docs if d not in found_types]
+
+            if missing:
+                logger.info(f"Docs faltantes: {missing}. Tentando 2ª classificação...")
+                obs = prompts.get("observacao", "").format(documentos_faltantes=", ".join(missing))
+                prompt_retry = prompt + "\n\n" + obs
+                try:
+                    raw2 = _call_llm(prompt_retry)
+                    result2 = _parse_llm_json(raw2)
+                    # Merge: adiciona docs novos que não existiam
+                    for item in result2:
+                        if item["type"] not in found_types:
+                            result.append(item)
+                            found_types.add(item["type"])
+                    logger.info(f"2ª classificação: total {len(result)} documento(s).")
+                except Exception as e:
+                    logger.warning(f"2ª classificação falhou: {e}")
+
+        return result
+
+    except json.JSONDecodeError as e:
+        raise RuntimeError(f"JSON inválido na classificação: {e}") from e
+    except Exception as e:
+        raise RuntimeError(f"Classificação falhou: {e}") from e

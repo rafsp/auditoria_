@@ -1,0 +1,60 @@
+{
+    "metadados": {
+        "data_do_requerimento": { "type": "string", "descricao": "Data do requerimento. Formato DD/MM/AAAA" },
+        "cnpj": { "type": "string", "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX" },
+        "parcelamento": { "type": "int", "descricao": "Número identificador do parcelamento" },
+        "nome_empresarial": { "type": "string", "descricao": "Nome empresarial" },
+        "modalidade": { "type": "string", "descricao": "Modalidade do parcelamento" },
+        "data_da_modalidade": { "type": "string", "descricao": "Data da modalidade. Formato DD/MM/AAAA" },
+        "condicao_da_consolidacao": { "type": "string", "descricao": "Condição para consolidação" },
+        "debitos_negociados": [
+            {
+                "cnpj_do_debito": "XX.XXX.XXX/XXXX-XX",
+                "receita": "XXXX-XX",
+                "periodo_de_apuracao": "MM/AAAA",
+                "vencimento": "DD/MM/AAAA",
+                "saldo_originario": 0.00,
+                "principal_brl": 0.00,
+                "multa_brl": 0.00,
+                "juros_brl": 0.00,
+                "valor_consolidado_brl": 0.00
+            }
+        ],
+        "divida_total_brl": { "type": "float", "descricao": "Soma do saldo originário" },
+        "multa_total_brl": { "type": "float", "descricao": "Soma das multas" },
+        "juros_total_brl": { "type": "float", "descricao": "Soma dos juros" },
+        "divida_consolidada_brl": { "type": "float", "descricao": "Valor consolidado total" },
+        "resumo_da_negociacao": {
+            "identificacao_do_parcelamento": { "type": "int", "descricao": "ID do parcelamento" },
+            "modalidade": { "type": "string", "descricao": "Modalidade" },
+            "divida_consolidada_brl": { "type": "float", "descricao": "Dívida consolidada" },
+            "saldo_a_parcelar_brl": { "type": "float", "descricao": "Saldo a parcelar" },
+            "quantidade_de_parcelas": { "type": "int", "descricao": "Número de parcelas" },
+            "valor_das_parcelas_brl": { "type": "float", "descricao": "Valor de cada parcela" }
+        }
+    },
+    "exemplo": {
+        "data_do_requerimento": "26/07/2024",
+        "cnpj": "12.345.678/0001-10",
+        "parcelamento": "02110001200845473502469",
+        "nome_empresarial": "PEERS CONSULTING + TECHNOLOGY",
+        "modalidade": "Parcelamento Simplificado",
+        "data_da_modalidade": "26/07/2024",
+        "condicao_da_consolidacao": "Deferido com pagamento da 1ª parcela até 29/07/2024",
+        "debitos_negociados": [
+            { "cnpj_do_debito": "12.345.678/0001-10", "receita": "0561-07", "periodo_de_apuracao": "06/2024", "vencimento": "19/07/2024", "saldo_originario": 53715.63, "principal_brl": 53715.63, "multa_brl": 10743.12, "juros_brl": 0.00, "valor_consolidado_brl": 64458.75 }
+        ],
+        "divida_total_brl": 440838.30,
+        "multa_total_brl": 88167.60,
+        "juros_total_brl": 381.21,
+        "divida_consolidada_brl": 529387.11,
+        "resumo_da_negociacao": {
+            "identificacao_do_parcelamento": "02110001200845473502469",
+            "modalidade": "Parcelamento Simplificado",
+            "divida_consolidada_brl": 529387.11,
+            "saldo_a_parcelar_brl": 529387.11,
+            "quantidade_de_parcelas": 60,
+            "valor_das_parcelas_brl": 8823.11
+        }
+    }
+}

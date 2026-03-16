@@ -1,0 +1,58 @@
+{
+    "metadados": {
+        "cnpj": { "type": "string", "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX" },
+        "razao_social": { "type": "string", "descricao": "Nome empresarial" },
+        "periodo_de_apuracao": { "type": "string", "descricao": "Período MM/AAAA" },
+        "declaracao_retificadora": { "type": "string", "descricao": "S ou N" },
+        "identificacao_apuracao_debitos": { "type": "string", "descricao": "Identificação dos débitos apurados" },
+        "totalizacao_tributos": [
+            {
+                "contribuicao_previdenciaria_segurados": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "contribuicao_previdenciaria_patronal": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "contribuicao_outras_entidades_e_fundos": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "contribuicoes_diversas": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "cofins": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "cosirf": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "cpss": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "csll": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "csrf": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "iof": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "ipi": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "irpj": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "irrf": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "pis": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "ret_pagamento_unificado": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                "total": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 }
+            }
+        ]
+    },
+    "exemplo": {
+        "reciboDCTFWeb": {
+            "cnpj": "12.345.678/0001-10",
+            "razao_social": "PEERS CONSULTING + TECHNOLOGY",
+            "periodo_de_apuracao": "06/2025",
+            "declaracao_retificadora": "N",
+            "identificacao_apuracao_debitos": "33321085634 / eSocial",
+            "totalizacao_tributos": [
+                {
+                    "contribuicao_previdenciaria_segurados": { "debito_apurado": 2000.00, "saldo_a_pagar": 0.00 },
+                    "contribuicao_previdenciaria_patronal": { "debito_apurado": 5000.00, "saldo_a_pagar": 0.00 },
+                    "contribuicao_outras_entidades_e_fundos": { "debito_apurado": 50.00, "saldo_a_pagar": 0.00 },
+                    "contribuicoes_diversas": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "cofins": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "cosirf": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "cpss": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "csll": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "csrf": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "iof": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "ipi": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "irpj": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "irrf": { "debito_apurado": 150.00, "saldo_a_pagar": 150.00 },
+                    "pis": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "ret_pagamento_unificado": { "debito_apurado": 0.00, "saldo_a_pagar": 0.00 },
+                    "total": { "debito_apurado": 7200.00, "saldo_a_pagar": 150.00 }
+                }
+            ]
+        }
+    }
+}

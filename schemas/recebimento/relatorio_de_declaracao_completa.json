@@ -1,0 +1,30 @@
+{
+    "metadados": {
+        "nome_do_contribuinte": { "type": "string", "descricao": "Nome do contribuinte" },
+        "cnpj": { "type": "string", "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX" },
+        "periodo_de_apuracao": { "type": "string", "descricao": "Período de apuração. Formato AAAA-MM" },
+        "numero_do_recibo": { "type": "string", "descricao": "Número do recibo da declaração" },
+        "data_e_hora_da_transmissao": { "type": "datetime", "descricao": "Data/hora da transmissão" },
+        "classificacao_tributaria": { "type": "string", "descricao": "Classificação tributária" },
+        "regime_pis_cofins": { "type": "string", "descricao": "Regime PIS/COFINS" },
+        "forma_de_tributacao": { "type": "string", "descricao": "Forma de tributação" },
+        "debitos": [
+            { "codigo_receita": "xxxx-xx", "descricao": "Descrição do código", "debito_apurado": 0.00, "saldo_a_pagar": 0.00 }
+        ],
+        "descricao": "Débitos apurados e saldos a pagar por código de receita"
+    },
+    "exemplo": {
+        "nome_do_contribuinte": "Empresa exemplo",
+        "cnpj": "12.345.678/9123-45",
+        "periodo_de_apuracao": "2025-06",
+        "numero_do_recibo": "50000364056441",
+        "data_e_hora_da_transmissao": "2025-07-16T11:48:20",
+        "classificacao_tributaria": "99-Pessoas Jurídicas em Geral",
+        "regime_pis_cofins": "Cumulativa",
+        "forma_de_tributacao": "Real Anual",
+        "debitos": [
+            { "codigo_receita": "1082-01", "descricao": "CP SEGURADOS - EMPREGADOS/AVULSO", "debito_apurado": 2173.11, "saldo_a_pagar": 0.00 },
+            { "codigo_receita": "0561-07", "descricao": "IRRF - RD TRB ASSAL PAÍS/AUS NO EXT A SERV PAÍS", "debito_apurado": 150.76, "saldo_a_pagar": 150.76 }
+        ]
+    }
+}

@@ -1,0 +1,69 @@
+{
+  "metadados": {
+    "razao_social": {
+      "type": "string",
+      "descricao": "Nome/Razão Social do Empregador"
+    },
+    "cnpj": {
+      "type": "string",
+      "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX"
+    },
+    "numero_de_paginas": {
+      "type": "inteiro",
+      "descricao": "Total de páginas"
+    },
+    "identificador": {
+      "type": "string",
+      "descricao": "Identificador do documento. Formato XXXXXXXXXXXXXXXX-X"
+    },
+    "valor_total": {
+      "type": "float",
+      "descricao": "Valor a recolher"
+    },
+    "vencimento": {
+      "type": "string",
+      "descricao": "Data de vencimento. Formato DD/MM/AAAA"
+    },
+    "composicao_do_documento": {
+      "recolhimento_fgts": {
+        "competencia": {
+          "type": "string",
+          "descricao": "Competência. Formato MM/AAAA"
+        },
+        "quantidade_trabalhadores": {
+          "type": "inteiro",
+          "descricao": "Número de trabalhadores"
+        },
+        "fgts_mensal": {
+          "type": "float",
+          "descricao": "Valor FGTS mensal"
+        },
+        "fgts_rescisório": {
+          "type": "float",
+          "descricao": "Valor FGTS rescisório"
+        },
+        "indenizacao_compensatoria": {
+          "type": "float",
+          "descricao": "Valor indenização compensatória"
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "razao_social": "EMPRESA EXEMPLO LTDA",
+    "cnpj": "12.345.678/0001-90",
+    "numero_de_paginas": 2,
+    "identificador": "1234567890123456-7",
+    "valor_total": 15000,
+    "vencimento": "07/08/2025",
+    "composicao_do_documento": {
+      "recolhimento_fgts": {
+        "competencia": "07/2025",
+        "quantidade_trabalhadores": 50,
+        "fgts_mensal": 14000,
+        "fgts_rescisório": 1000,
+        "indenizacao_compensatoria": 0
+      }
+    }
+  }
+}

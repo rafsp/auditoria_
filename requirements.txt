@@ -1,0 +1,21 @@
+# DocFlow - Dependencies (Local)
+# ==============================
+ 
+# Core
+streamlit>=1.38.0
+sqlalchemy>=2.0
+httpx>=0.27
+python-dotenv>=1.0
+plotly>=5.18
+ 
+# LLM prompts
+pyyaml>=6.0
+ 
+# PDF report generation
+reportlab>=4.0
+svglib>=0.9
+ 
+# --- OPCIONAL: descomente pra produção (Azure) ---
+# psycopg2-binary>=2.9
+# azure-storage-blob>=12.19
+ 

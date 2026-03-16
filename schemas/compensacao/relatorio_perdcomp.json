@@ -1,0 +1,25 @@
+{
+    "metadados": {
+        "cnpj": { "type": "string", "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX" },
+        "debitos": [
+            {
+                "periodo_de_apuracao": "MM/AAAA",
+                "codigo_da_receita": "XXXX-XX",
+                "descricao_codigo_receita": "Descrição do código da receita",
+                "principal": 0.00,
+                "multa": 0.00,
+                "juros": 0.00,
+                "total": 0.00
+            }
+        ],
+        "total_do_credito_utilizado_neste_documento": { "type": "float", "descricao": "Total do crédito utilizado" }
+    },
+    "exemplo": {
+        "cnpj": "12.345.678/9123-45",
+        "debitos": [
+            { "periodo_de_apuracao": "03/2025", "codigo_da_receita": "5960-07", "descricao_codigo_receita": "Cofins - Retenção sobre Pagamentos de PJ a PJ", "principal": 2678.61, "multa": 70.72, "juros": 0.00, "total": 2749.33 },
+            { "periodo_de_apuracao": "03/2025", "codigo_da_receita": "0561-07", "descricao_codigo_receita": "IRRF - Rendimento do Trabalho Assalariado", "principal": 240147.29, "multa": 6339.89, "juros": 0.00, "total": 246487.18 }
+        ],
+        "total_do_credito_utilizado_neste_documento": 249236.51
+    }
+}

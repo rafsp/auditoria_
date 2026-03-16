@@ -1,0 +1,20 @@
+{
+    "metadados": {
+        "cnpj": { "type": "string", "descricao": "CNPJ. Formato XX.XXX.XXX/XXXX-XX" },
+        "nome_empresarial": { "type": "string", "descricao": "Nome empresarial" },
+        "data_de_transmissao": { "type": "string", "descricao": "Data de transmissão. Formato DD/MM/AAAA" },
+        "numero_de_controle": { "type": "string", "descricao": "Número de controle" },
+        "numero_de_declaracao": { "type": "string", "descricao": "Número da declaração de compensação" },
+        "data_de_arrecadacao": { "type": "string", "descricao": "Data de arrecadação. Formato DD/MM/AAAA" },
+        "numero_do_documento_de_arrecadacao": { "type": "string", "descricao": "Número do documento de arrecadação" }
+    },
+    "exemplo": {
+        "cnpj": "12.345.678/9123-45",
+        "nome_empresarial": "EXEMPLO LTDA",
+        "data_de_transmissao": "23/07/2025",
+        "numero_de_controle": "12.04.52.64.36",
+        "numero_de_declaracao": "12045.26436.230725.1.3.24-0346",
+        "data_de_arrecadacao": "20/10/2020",
+        "numero_do_documento_de_arrecadacao": "07.16.20289.2715891-5"
+    }
+}

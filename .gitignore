@@ -1,0 +1,48 @@
+# ============================================
+# DocFlow .gitignore
+# ============================================
+
+# --- SEGURANÇA: NUNCA subir chaves ---
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.whl
+
+# --- Banco local ---
+*.db
+*.sqlite3
+
+# --- Dados de upload local ---
+data/
+uploads/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Deploy ---
+deploy.zip
+
+# --- Logs ---
+*.log

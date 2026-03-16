@@ -1,0 +1,152 @@
+{
+  "metadados": {
+    "empregador": {
+      "type": "string",
+      "descricao": "Identificador do empregador. Formato XX.XXX.XXX"
+    },
+    "Vencimento_da_guia": {
+      "type": "string",
+      "descricao": "Data de vencimento. Formato DD/MM/AAAA"
+    },
+    "numero_da_guia": {
+      "type": "string",
+      "descricao": "Número da guia. Formato XXXXXXXXXXXXXXXX-X"
+    },
+    "nome_empregador": {
+      "type": "string",
+      "descricao": "Nome do empregador"
+    },
+    "total_parcelado": {
+      "type": "float",
+      "descricao": "Valor total parcelado"
+    },
+    "emitida_por": {
+      "type": "string",
+      "descricao": "Nome do emissor"
+    },
+    "qtd_trabalhadores_fgts": {
+      "type": "inteiro",
+      "descricao": "Quantidade de trabalhadores FGTS"
+    },
+    "total_guia": {
+      "type": "float",
+      "descricao": "Valor total da guia"
+    },
+    "origem": {
+      "type": "string",
+      "descricao": "Origem"
+    },
+    "relacao_de_categorias": [
+      {
+        "estabelecimento": {
+          "type": "string",
+          "descricao": "Identificador do estabelecimento"
+        },
+        "comp_apuracao": {
+          "type": "string",
+          "descricao": "Competência. Formato MM/AAAA"
+        },
+        "categoria": {
+          "type": "inteiro",
+          "descricao": "Número da categoria"
+        },
+        "qtd_trabalhadores": {
+          "type": "inteiro",
+          "descricao": "Quantidade de trabalhadores"
+        },
+        "base_remuneracao_total": {
+          "type": "float",
+          "descricao": "Base remuneração total"
+        },
+        "fgts_mensal": {
+          "type": "float",
+          "descricao": "Valor FGTS mensal"
+        }
+      }
+    ],
+    "relacao_de_trabalhadores": [
+      {
+        "estabelecimento": {
+          "type": "string",
+          "descricao": "Identificador do estabelecimento"
+        },
+        "comp_apuracao": {
+          "type": "string",
+          "descricao": "Competência. Formato MM/AAAA"
+        },
+        "nome_trabalhador": {
+          "type": "string",
+          "descricao": "Nome completo do trabalhador"
+        },
+        "matricula": {
+          "type": "string",
+          "descricao": "Matrícula do trabalhador"
+        },
+        "cpf": {
+          "type": "string",
+          "descricao": "CPF do trabalhador"
+        },
+        "categoria": {
+          "type": "inteiro",
+          "descricao": "Número da categoria"
+        },
+        "base_remuneração_total": {
+          "type": "float",
+          "descricao": "Base remuneração"
+        },
+        "valor_fgts_na_guia": {
+          "type": "float",
+          "descricao": "Valor FGTS na guia"
+        },
+        "juros": {
+          "type": "float",
+          "descricao": "Juros"
+        },
+        "multa": {
+          "type": "float",
+          "descricao": "Multa"
+        },
+        "total": {
+          "type": "float",
+          "descricao": "Total"
+        }
+      }
+    ]
+  },
+  "exemplo": {
+    "empregador": "12.345.678",
+    "Vencimento_da_guia": "07/08/2025",
+    "numero_da_guia": "1234567890123456-7",
+    "nome_empregador": "EMPRESA EXEMPLO LTDA",
+    "total_parcelado": 0,
+    "emitida_por": "eSocial",
+    "qtd_trabalhadores_fgts": 3,
+    "total_guia": 840,
+    "origem": "eSocial",
+    "relacao_de_categorias": [
+      {
+        "estabelecimento": "12.345.678/0001-90",
+        "comp_apuracao": "07/2025",
+        "categoria": 101,
+        "qtd_trabalhadores": 3,
+        "base_remuneracao_total": 10500,
+        "fgts_mensal": 840
+      }
+    ],
+    "relacao_de_trabalhadores": [
+      {
+        "estabelecimento": "12.345.678/0001-90",
+        "comp_apuracao": "07/2025",
+        "nome_trabalhador": "JOAO DA SILVA",
+        "matricula": "00123",
+        "cpf": "123.456.789-00",
+        "categoria": 101,
+        "base_remuneração_total": 3500,
+        "valor_fgts_na_guia": 280,
+        "juros": 0,
+        "multa": 0,
+        "total": 280
+      }
+    ]
+  }
+}

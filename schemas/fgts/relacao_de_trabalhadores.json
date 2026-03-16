@@ -1,0 +1,84 @@
+{
+  "metadados": {
+    "relacao_de_trabalhadores": [
+      {
+        "estabelecimento": {
+          "type": "string",
+          "descricao": "Identificador do estabelecimento"
+        },
+        "comp_apuracao": {
+          "type": "string",
+          "descricao": "Competência. Formato MM/AAAA"
+        },
+        "nome_trabalhador": {
+          "type": "string",
+          "descricao": "Nome do trabalhador"
+        },
+        "matricula": {
+          "type": "string",
+          "descricao": "Matrícula"
+        },
+        "cpf": {
+          "type": "string",
+          "descricao": "CPF do trabalhador"
+        },
+        "categoria": {
+          "type": "inteiro",
+          "descricao": "Número da categoria"
+        },
+        "vencimento": {
+          "type": "string",
+          "descricao": "Vencimento. Formato DD/MM/AAAA"
+        },
+        "tipo_deposito": {
+          "type": "string",
+          "descricao": "Tipo do depósito"
+        },
+        "base_remuneração_total": {
+          "type": "float",
+          "descricao": "Base remuneração"
+        },
+        "valor_fgts_na_guia": {
+          "type": "float",
+          "descricao": "Valor FGTS na guia"
+        },
+        "juros": {
+          "type": "float",
+          "descricao": "Juros"
+        },
+        "atualiz_monetaria": {
+          "type": "float",
+          "descricao": "Atualização monetária"
+        },
+        "multa": {
+          "type": "float",
+          "descricao": "Multa"
+        },
+        "total": {
+          "type": "float",
+          "descricao": "Total"
+        }
+      }
+    ]
+  },
+  "exemplo": {
+    "relacao_de_trabalhadores": [
+      {
+        "estabelecimento": "12.345.678/0001-90",
+        "comp_apuracao": "07/2025",
+        "nome_trabalhador": "JOAO DA SILVA",
+        "matricula": "00123",
+        "cpf": "123.456.789-00",
+        "categoria": 101,
+        "vencimento": "07/08/2025",
+        "tipo_deposito": "FGTS MENSAL",
+        "base_remuneração_total": 3500,
+        "valor_fgts_na_guia": 280,
+        "juros": 0,
+        "atualiz_monetaria": 0,
+        "multa": 0,
+        "total": 280
+      }
+    ]
+  }
+}
