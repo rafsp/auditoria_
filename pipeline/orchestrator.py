@@ -14,7 +14,7 @@ from database import (
 from storage import get_storage
 from pipeline.ocr import ocr_pdf
 from pipeline.classifier import classify_document
-from pipeline.extractor import extract_data
+from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
 
 logger = logging.getLogger(__name__)
@@ -22,73 +22,86 @@ logger = logging.getLogger(__name__)
 
 def _extract_workers(session, batch, docs_by_type):
     """
-    Extrai trabalhadores dos dados do FGTS e salva no banco.
-    Funciona com detalhe_guia_emitida (relacao_de_trabalhadores dentro).
+    Extrai trabalhadores dos dados do FGTS.
+    Faz uma 2ª chamada LLM com schema relacao_de_trabalhadores
+    no texto OCR do detalhe_guia_emitida (igual ao original).
     """
     workers_saved = 0
 
-    # Fonte 1: relacao_de_trabalhadores como tipo separado
+    # Fonte 1: se relacao_de_trabalhadores já veio extraído
     for worker_data in (docs_by_type.get("relacao_de_trabalhadores") or []):
-        trabalhadores = worker_data.get("relacao_de_trabalhadores", [])
-        if isinstance(trabalhadores, list):
-            for t in trabalhadores:
-                if not isinstance(t, dict):
-                    continue
-                nome = t.get("nome_trabalhador", "").strip()
-                if not nome or nome == "NÃO IDENTIFICADO":
-                    continue
-                worker = Worker(
-                    company_id=batch.company_id,
-                    batch_id=batch.id,
-                    nome=nome,
-                    cpf=t.get("cpf", ""),
-                    matricula=t.get("matricula", ""),
-                    categoria=str(t.get("categoria", "")),
-                    competencia=t.get("comp_apuracao", ""),
-                    valor_fgts=_safe_float(t.get("valor_fgts_na_guia")),
-                    base_remuneracao=_safe_float(t.get("base_remuneração_total")),
-                    status="identificado",
-                    dados_completos=t,
-                )
-                session.add(worker)
-                workers_saved += 1
+        workers_saved += _save_workers_from_data(session, batch, worker_data)
 
-    # Fonte 2: detalhe_guia_emitida que pode ter relacao_de_trabalhadores embutido
+    # Fonte 2: se detalhe_guia_emitida já tem trabalhadores embutidos
     for detalhe in (docs_by_type.get("detalhe_guia_emitida") or []):
-        trabalhadores = detalhe.get("relacao_de_trabalhadores", [])
-        if isinstance(trabalhadores, list):
-            for t in trabalhadores:
-                if not isinstance(t, dict):
-                    continue
-                nome = t.get("nome_trabalhador", "").strip()
-                if not nome or nome == "NÃO IDENTIFICADO":
-                    continue
-                # Evita duplicata no mesmo batch
-                exists = session.query(Worker).filter(
-                    Worker.batch_id == batch.id,
-                    Worker.nome == nome,
-                ).first()
-                if exists:
-                    continue
-                worker = Worker(
-                    company_id=batch.company_id,
-                    batch_id=batch.id,
-                    nome=nome,
-                    cpf=t.get("cpf", ""),
-                    matricula=t.get("matricula", ""),
-                    categoria=str(t.get("categoria", "")),
-                    competencia=t.get("comp_apuracao", ""),
-                    valor_fgts=_safe_float(t.get("valor_fgts_na_guia")),
-                    base_remuneracao=_safe_float(t.get("base_remuneração_total")),
-                    status="identificado",
-                    dados_completos=t,
-                )
-                session.add(worker)
-                workers_saved += 1
+        if detalhe.get("relacao_de_trabalhadores"):
+            workers_saved += _save_workers_from_data(session, batch, detalhe)
+
+    # Fonte 3 (principal): busca no banco o OCR do doc tipo detalhe_guia_emitida
+    # e faz extração dedicada com schema relacao_de_trabalhadores
+    # Usa extract_data_chunked pra lidar com textos grandes (55+ trabalhadores)
+    if workers_saved == 0:
+        logger.info("Tentando extrair trabalhadores via LLM (chunked)...")
+        for doc in batch.documents:
+            # Procura em detalhe_guia_emitida OU qualquer doc que tenha "Relação de Trabalhadores"
+            is_detalhe = doc.doc_type == "detalhe_guia_emitida"
+            has_workers_text = doc.ocr_text and "Rela" in doc.ocr_text and "Trabalhador" in doc.ocr_text
+            if (is_detalhe or has_workers_text) and doc.ocr_text:
+                try:
+                    extracted = extract_data_chunked("relacao_de_trabalhadores", doc.ocr_text, batch.flow_type)
+                    if extracted:
+                        saved = _save_workers_from_data(session, batch, extracted)
+                        workers_saved += saved
+                        logger.info(f"Extração chunked: {saved} trabalhadores do doc {doc.original_filename}")
+                except Exception as e:
+                    logger.warning(f"Extração de trabalhadores falhou para {doc.original_filename}: {e}")
 
     if workers_saved:
         session.commit()
-        logger.info(f"Batch {batch.id}: {workers_saved} trabalhadores salvos.")
+        logger.info(f"Batch {batch.id}: {workers_saved} trabalhadores salvos no total.")
+    else:
+        logger.info(f"Batch {batch.id}: nenhum trabalhador encontrado.")
+
+
+def _save_workers_from_data(session, batch, data: dict) -> int:
+    """Salva trabalhadores de um dict extraído. Retorna contagem."""
+    trabalhadores = data.get("relacao_de_trabalhadores", [])
+    if not isinstance(trabalhadores, list):
+        return 0
+
+    count = 0
+    for t in trabalhadores:
+        if not isinstance(t, dict):
+            continue
+        nome = t.get("nome_trabalhador", "").strip()
+        if not nome or nome == "NÃO IDENTIFICADO":
+            continue
+
+        # Evita duplicata no mesmo batch
+        exists = session.query(Worker).filter(
+            Worker.batch_id == batch.id,
+            Worker.nome == nome,
+        ).first()
+        if exists:
+            continue
+
+        worker = Worker(
+            company_id=batch.company_id,
+            batch_id=batch.id,
+            nome=nome,
+            cpf=t.get("cpf", ""),
+            matricula=t.get("matricula", ""),
+            categoria=str(t.get("categoria", "")),
+            competencia=t.get("comp_apuracao", ""),
+            valor_fgts=_safe_float(t.get("valor_fgts_na_guia")),
+            base_remuneracao=_safe_float(t.get("base_remuneração_total", t.get("base_remuneracao_total"))),
+            status="identificado",
+            dados_completos=t,
+        )
+        session.add(worker)
+        count += 1
+
+    return count
 
 
 def _safe_float(value):
