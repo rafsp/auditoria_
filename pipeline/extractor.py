@@ -39,17 +39,13 @@ def _load_schema(doc_type: str, flow: str = "recebimento") -> dict | None:
         return json.load(f)
 
 
+MAX_EXTRACT_CHARS = 12000  # Limite para extração — maior que classificação
+
+
 def extract_data(doc_type: str, doc_text: str, flow: str = "recebimento") -> dict | None:
     """
     Extrai dados estruturados de um documento classificado.
-
-    Args:
-        doc_type: Tipo do documento (ex: 'arrecadacao_de_receitas_federais').
-        doc_text: Texto do documento.
-        flow: Fluxo de negócio (ex: 'recebimento', 'parcelamento').
-
-    Returns:
-        Dict com dados extraídos ou None se não houver schema.
+    Trunca texto se necessário para não estourar limite do Brain API.
     """
     if doc_type == "outro_documento":
         logger.info("Tipo 'outro_documento' ignorado na extração.")
@@ -64,6 +60,11 @@ def extract_data(doc_type: str, doc_text: str, flow: str = "recebimento") -> dic
 
     template = _load_prompt_template()
     sanitized = sanitize_text(doc_text)
+
+    # Trunca se necessário
+    if len(sanitized) > MAX_EXTRACT_CHARS:
+        logger.warning(f"Texto truncado para extração de '{doc_type}': {len(sanitized)} → {MAX_EXTRACT_CHARS} chars")
+        sanitized = sanitized[:MAX_EXTRACT_CHARS] + "\n\n[... texto truncado ...]"
 
     prompt = template.format(
         documento=sanitized,

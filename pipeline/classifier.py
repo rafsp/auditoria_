@@ -116,14 +116,27 @@ def _parse_llm_json(raw: str) -> list[dict]:
     return result
 
 
+MAX_CLASSIFY_CHARS = 6000  # Primeiros 6000 chars bastam pra identificar tipos
+
+
 def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> list[dict]:
     """
     Classifica documento(s) a partir do texto OCR.
-    Se required_docs for passado e houver tipos faltantes, faz 2ª tentativa com observação.
+    Trunca texto para classificação (títulos estão no início).
+    Se required_docs for passado e houver tipos faltantes, faz 2ª tentativa.
     """
     prompts = _load_prompts()
     sanitized = sanitize_text(ocr_text)
-    prompt = prompts["doc_classification"].format(documento=sanitized)
+
+    # Trunca para classificação — só precisa dos cabeçalhos/títulos
+    text_for_classify = sanitized
+    truncated = False
+    if len(sanitized) > MAX_CLASSIFY_CHARS:
+        text_for_classify = sanitized[:MAX_CLASSIFY_CHARS] + "\n\n[... texto truncado para classificação ...]"
+        truncated = True
+        logger.info(f"Texto truncado para classificação: {len(sanitized)} → {MAX_CLASSIFY_CHARS} chars")
+
+    prompt = prompts["doc_classification"].format(documento=text_for_classify)
 
     try:
         raw = _call_llm(prompt)
@@ -142,7 +155,6 @@ def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> 
                 try:
                     raw2 = _call_llm(prompt_retry)
                     result2 = _parse_llm_json(raw2)
-                    # Merge: adiciona docs novos que não existiam
                     for item in result2:
                         if item["type"] not in found_types:
                             result.append(item)
@@ -150,6 +162,10 @@ def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> 
                     logger.info(f"2ª classificação: total {len(result)} documento(s).")
                 except Exception as e:
                     logger.warning(f"2ª classificação falhou: {e}")
+
+        # Restaura texto completo nos resultados (extrator usa doc.ocr_text, mas por segurança)
+        if truncated and len(result) == 1:
+            result[0]["text"] = sanitized
 
         return result
 
