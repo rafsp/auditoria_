@@ -1,0 +1,147 @@
+{
+  "metadados": {
+    "data_do_requerimento": {
+      "type": "string",
+      "descricao": "Data em que o requerimento de parcelamento foi solicitado. O formato é MM/AAAA e o mês deve estar entre 01 e 12."
+    },
+    "cnpj": {
+      "type": "string",
+      "descricao": "Cadastro Nacional da Pessoa Jurídica do contribuinte. O formato é XX.XXX.XXX/XXXX-XX"
+    },
+    "parcelamento": {
+      "type": "int",
+      "descricao": "Número identificador do parcelamento."
+    },
+    "nome_empresarial": {
+      "type": "string",
+      "descricao": "Nome empresarial do contribuinte"
+    },
+    "modalidade": {
+      "type": "string",
+      "descricao": "Modalidade do parcelamento solicitado"
+    },
+    "data_da_consolidacao": {
+      "type": "string",
+      "descricao": "Data da consolidação do parcelamento. O formato é MM/AAAA e o mês deve estar entre 01 e 12."
+    },
+    "condicao_da_consolidacao": {
+      "type": "string",
+      "descricao": "Condição para consolidação do parcelamento"
+    },
+    "forma_de_pagamento": {
+      "saldo_a_parcelar_brl": 10000.22,
+      "quantidade_de_parcelas": 12,
+      "valor_das_parcelas_brl": 1000.22
+    },
+    "debito_automatico": {
+      "banco": "nome do banco",
+      "titularidade_da_conta": "3070",
+      "agencia": "nome do banco",
+      "Conta": "nome do banco",
+      "Celular": "nome do banco"
+    },
+    "divida_consolidada": {
+      "Principal": 10000.22,
+      "Multa": 1300.22,
+      "Juros": 100.22,
+      "Total": 11400.22
+    },
+    "lista_de_debitos": [
+      {
+        "codigo_de_receita": "XXXX-XX",
+        "periodo_de_apuracao": "MM/AAAA",
+        "vencimento": "DD/MM/AAAA",
+        "saldo_originario": 53715.63,
+        "principal_brl": 53715.63,
+        "multa_brl": 10743.12,
+        "juros_brl": 0.00,
+        "valor_consolidado_brl": 64458.75,
+        "processo administrativo": "descrição",
+        "cnpj_do_debito": "XX.XXX.XXX/XXXX-XX",
+        "referencia": "descrição"
+      }
+    ],
+    "descricao": "Lista dos debitos negociados contendo CNPJ, codigo da receita, no periodo de apuracao, vencimento, saldo original, principal, multa, juros, e valor consolidado"
+  },
+  "exemplo": {
+    "data_do_requerimento": "26/07/2024",
+    "cnpj": "XX.XXX.XXX/XXXX-XX",
+    "parcelamento": "02110001200845473502469",
+    "nome_empresarial": "PEERS CONSULTING + TECHNOLOGY",
+    "modalidade": "Parcelamento Simplificado",
+    "data_da_modalidade": "26/07/2024",
+    "condicao_da_consolidacao": "O parcelamento será deferido com a confirmação do pagamento da 1ª parcela até 29/07/2024",
+    "forma_de_pagamento": {
+      "saldo_a_parcelar_brl": 10000.22,
+      "quantidade_de_parcelas": 12,
+      "valor_das_parcelas_brl": 1000.22
+    },
+    "debito_automatico": {
+      "banco": "nome do banco",
+      "titularidade_da_conta": "3070",
+      "agencia": "nome do banco",
+      "Conta": "nome do banco",
+      "Celular": "nome do banco"
+    },
+    "divida_consolidada": {
+      "Principal": 10000.22,
+      "Multa": 1300.22,
+      "Juros": 100.22,
+      "Total": 11400.22
+    },
+    "lista_de_debitos": [
+      {
+        "codigo_de_receita": "3740-01",
+        "periodo_de_apuracao": "05/2023",
+        "vencimento": "20/06/2023",
+        "saldo_originario": 15000.00,
+        "principal_brl": 15000.00,
+        "multa_brl": 3000.00,
+        "juros_brl": 500.00,
+        "valor_consolidado_brl": 18500.00,
+        "processo administrativo": "Auto de infração referente a atraso no recolhimento de tributo.",
+        "cnpj_do_debito": "12.345.678/0001-90",
+        "referencia": "IRPJ – Exercício 2023"
+      },
+      {
+        "codigo_de_receita": "2172-05",
+        "periodo_de_apuracao": "11/2022",
+        "vencimento": "15/12/2022",
+        "saldo_originario": 7520.50,
+        "principal_brl": 7520.50,
+        "multa_brl": 1128.08,
+        "juros_brl": 320.00,
+        "valor_consolidado_brl": 8968.58,
+        "processo administrativo": "Revisão de crédito tributário em aberto.",
+        "cnpj_do_debito": "98.765.432/0001-55",
+        "referencia": "CSLL – Apuração Trimestral"
+      },
+      {
+        "codigo_de_receita": "1102-09",
+        "periodo_de_apuracao": "01/2024",
+        "vencimento": "28/02/2024",
+        "saldo_originario": 34000.00,
+        "principal_brl": 34000.00,
+        "multa_brl": 6800.00,
+        "juros_brl": 900.00,
+        "valor_consolidado_brl": 41700.00,
+        "processo administrativo": "Débito lançado por falta de pagamento do tributo mensal.",
+        "cnpj_do_debito": "11.222.333/0001-44",
+        "referencia": "PIS/PASEP – Janeiro 2024"
+      },
+      {
+        "codigo_de_receita": "0561-03",
+        "periodo_de_apuracao": "07/2021",
+        "vencimento": "20/08/2021",
+        "saldo_originario": 48250.75,
+        "principal_brl": 48250.75,
+        "multa_brl": 9650.15,
+        "juros_brl": 1200.00,
+        "valor_consolidado_brl": 59100.90,
+        "processo administrativo": "Cobrança decorrente de fiscalização previdenciária.",
+        "cnpj_do_debito": "22.444.555/0001-11",
+        "referencia": "INSS – Contribuições Patronais"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+    "metadados": {
+        "cliente": {
+            "type": "string",
+            "descricao": "Nome do cliente ou pagador que realizou o pagamento"
+        },
+        "cnpj": {
+            "type": "string",
+            "descricao": "Cadastro Nacional da Pessoa Jurídica da empresa responsável pela arrecadação. O formato é XX.XXX.XXX/XXXX-XX"
+        },
+        "numero_do_documento": {
+            "type": "string",
+            "descricao": "Número identificador do comprovante de pagamento"
+        },
+        "valor_total": {
+            "type": "float",
+            "descricao": "Valor total (valor final do documento) pago pelo cliente"
+        },
+        "autenticacao_bancaria": {
+            "type": "string",
+            "descricao": "Autenticação bancária ou id de transação do comprovante de pagamento"
+        },
+        "id_transacao": {
+            "type": "string",
+            "descricao": "ID da transação. Campo presente somente em alguns comprovantes"
+        },
+        "codigo_produto": {
+            "type": "string",
+            "descricao": "Codigo do produto ou cod produto. O campo não está em todos os comprovantes"
+        }
+    },
+    "exemplo": {
+        "cliente": "Empresa Exemplo Ltda",
+        "numero_do_documento": "CP-202405-123",
+        "valor_total": 15000.00,
+        "autenticacao_bancaria": "AERJ576J354J3LF89CVND5",
+        "id_transacao": "3563645RTHHHFGHGHFH45645",
+        "codigo_produto": "6349820ANMSFDDSK"
+    }
+}

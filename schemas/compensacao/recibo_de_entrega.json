@@ -1,0 +1,183 @@
+{
+    "metadados": {
+        "cnpj": {
+            "type": "string",
+            "descricao": "Cadastro Nacional da Pessoa Jurídica da empresa responsável pela declaração. O formato é XX.XXX.XXX/XXXX-XX"
+        },
+        "razao_social": {
+            "type": "string",
+            "descricao": "Nome empresarial da pessoa jurídica"
+        },
+        "periodo_de_apuracao": {
+            "type": "string",
+            "descricao": "Mês e ano MM/AAAA referente ao período de apuração da declaração"
+        },
+        "declaracao_retificadora": {
+            "type": "string",
+            "descricao": "Indica se a declaração é retificadora (S para sim, N para não)"
+        },
+        "identificacao_apuracao_debitos": {
+            "type": "string",
+            "descricao": "Identificação dos débitos apurados na apuração. O formato é algo como 123456789 / Reinf CP 00000000000 / eSocial"
+        },
+        "totalizacao_tributos": [
+            {
+                "contribuicao_previdenciaria_segurados": {
+                    "debito_apurado": 2000.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar da contribuição previdenciária dos segurados"
+                },
+                "contribuicao_previdenciaria_patronal": {
+                    "debito_apurado": 5000.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar da contribuição previdenciária patronal"
+                },
+                "contribuicao_outras_entidades_e_fundos": {
+                    "debito_apurado": 50.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar de contribuições para outras entidades e fundos"
+                },
+                "contribuicoes_diversas": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar de contribuições diversas"
+                },
+                "cofins": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do COFINS"
+                },
+                "cosirf": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do cosirf"
+                },
+                "cpss": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do cpss"
+                },
+                "csll": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar da csll"
+                },
+                "csrf": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do csrf"
+                },
+                "iof": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do iof"
+                },
+                "ipi": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do ipi"
+                },
+                "irpj": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do irpj"
+                },
+                "irrf": {
+                    "debito_apurado": 150.00,
+                    "saldo_a_pagar": 150.00,
+                    "descricao": "Débito apurado e saldo a pagar do irrf"
+                },
+                "pis": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do pis"
+                },
+                "ret_pagamento_unificado": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00,
+                    "descricao": "Débito apurado e saldo a pagar do RET Pagamento Unificado"
+                },
+                "total": {
+                    "debito_apurado": 7200.00,
+                    "saldo_a_pagar": 150.00,
+                    "descricao": "Total geral dos débitos apurados e saldo a pagar"
+                }
+            }
+        ]
+    },
+    "exemplo": {
+        "cnpj": "XX.XXX.XXX/XXXX-XX",
+        "razao_social": "PEERS CONSULTING + TECHNOLOGY",
+        "periodo_de_apuracao": "06/2025",
+        "declaracao_retificadora": "N",
+        "identificacao_apuracao_debitos": "116554410 / Reinf CP 33521189209 / eSocial",
+        "totalizacao_tributos": [
+            {
+                "contribuicao_previdenciaria_segurados": {
+                    "debito_apurado": 2173.11,
+                    "saldo_a_pagar": 0.00
+                },
+                "contribuicao_previdenciaria_patronal": {
+                    "debito_apurado": 5248.62,
+                    "saldo_a_pagar": 0.00
+                },
+                "contribuicao_outras_entidades_e_fundos": {
+                    "debito_apurado": 48.82,
+                    "saldo_a_pagar": 0.00
+                },
+                "contribuicoes_diversas": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "cofins": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "cosirf": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "cpss": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "csll": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "csrf": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "iof": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "ipi": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "irpj": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "irrf": {
+                    "debito_apurado": 150.76,
+                    "saldo_a_pagar": 150.76
+                },
+                "pis": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "ret_pagamento_unificado": {
+                    "debito_apurado": 0.00,
+                    "saldo_a_pagar": 0.00
+                },
+                "total": {
+                    "debito_apurado": 7621.31,
+                    "saldo_a_pagar": 150.76
+                }
+            }
+        ]
+    }
+}

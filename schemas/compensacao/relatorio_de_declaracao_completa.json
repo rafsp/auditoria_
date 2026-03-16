@@ -1,0 +1,111 @@
+{
+    "metadados": {
+        "nome_do_contribuinte": {
+            "type": "string",
+            "descricao": "Nome do contribuinte responsável pela declaração"
+        },
+        "cnpj": {
+            "type": "string",
+            "descricao": "Cadastro Nacional da Pessoa Jurídica do contribuinte. O formato é XX.XXX.XXX/XXXX-XX"
+        },
+        "periodo_de_apuracao": {
+            "type": "string",
+            "descricao": "Período referente à apuração da declaração. O formato é AAAA-MM"
+        },
+        "numero_do_recibo": {
+            "type": "string",
+            "descricao": "Número do recibo da declaração transmitida"
+        },
+        "data_e_hora_da_transmissao": {
+            "type": "datetime",
+            "descricao": "Data e hora em que a declaração foi transmitida. O tipo é DD/MM/AAAA HH:MM:SS"
+        },
+        "classificacao_tributaria": {
+            "type": "string",
+            "descricao": "Classificação tributária da pessoa jurídica"
+        },
+        "regime_pis_cofins": {
+            "type": "string",
+            "descricao": "Regime de apuração do PIS/COFINS"
+        },
+        "forma_de_tributacao": {
+            "type": "string",
+            "descricao": "Forma de tributação adotada pela pessoa jurídica"
+        },
+        "debitos": [
+            {
+                "codigo_receita": "xxxx-xx",
+                "descricao": "Descrição do código receita",
+                "debito_apurado": 1234.56,
+                "saldo_a_pagar": 0.00
+            }
+        ],
+        "descricao": "Débito apurado e saldo a pagar do código xxxx-xx. Esse item será replicado para todos os códigos existentes no documento"
+    },
+    "exemplo": {
+        "nome_do_contribuinte": "Empresa exemplo",
+        "cnpj": "12.345.678/9123-45",
+        "periodo_de_apuracao": "2025-06",
+        "numero_do_recibo": "50000364056441",
+        "data_e_hora_da_transmissao": "2025-07-16T11:48:20",
+        "classificacao_tributaria": "99-Pessoas Jurídicas em Geral",
+        "regime_pis_cofins": "Cumulativa",
+        "forma_de_tributacao": "Real Anual",
+        "debitos": [
+            {
+                "codigo_receita": "1082-01",
+                "descricao": "CP SEGURADOS - EMPREGADOS/AVULSO",
+                "debito_apurado": 2173.11,
+                "saldo_a_pagar": 0.00
+            },
+            {
+                "codigo_receita": "1138-01",
+                "descricao": "CP PATRONAL - EMPREGADOS/AVULSOS",
+                "debito_apurado": 4882.44,
+                "saldo_a_pagar": 0.00
+            },
+            {
+                "codigo_receita": "1646-01",
+                "descricao": "CP PATRONAL - GILRAT AJUSTADO",
+                "debito_apurado": 366.18,
+                "saldo_a_pagar": 0.00
+            },
+            {
+                "codigo_receita": "1176-01",
+                "descricao": "CP TERCEIROS - INCRA",
+                "debito_apurado": 48.82,
+                "saldo_a_pagar": 0.00
+            },
+            {
+                "codigo_receita": "0561-07",
+                "descricao": "IRRF - RD TRB ASSAL PAÍS/AUS NO EXT A SERV PAÍS",
+                "debito_apurado": 150.76,
+                "saldo_a_pagar": 150.76
+            },
+            {
+                "codigo_receita": "2362-01",
+                "descricao": "IRPJ - PJ OBRIGADA AO LUCRO REAL - ENTIDADE NÃO FI",
+                "debito_apurado": 2030.17,
+                "saldo_a_pagar": 2030.17
+            },
+            {
+                "codigo_receita": "2484-01",
+                "descricao": "CSLL - LUCRO REAL - ENTIDADE NÃO FINANCEIRA - ESTI",
+                "debito_apurado": 1218.10,
+                "saldo_a_pagar": 1218.10
+            },
+            {
+                "codigo_receita": "8109-02",
+                "descricao": "PIS - FATURAMENTO - PJ EM GERAL",
+                "debito_apurado": 274.92,
+                "saldo_a_pagar": 274.92
+            },
+            {
+                "codigo_receita": "2172-01",
+                "descricao": "COFINS - FATURAMENTO/PJ EM GERAL",
+                "debito_apurado": 1268.85,
+                "saldo_a_pagar": 1268.85
+            }
+        ]
+    }
+}

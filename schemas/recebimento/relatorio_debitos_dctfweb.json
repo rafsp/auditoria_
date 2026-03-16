@@ -1,0 +1,353 @@
+{
+  "metadados": {
+    "cnpj": {
+      "type": "string",
+      "descricao": "Cadastro Nacional da Pessoa Jurídica do contribuinte. O formato é XX.XXX.XXX/XXXX-XX"
+    },
+    "nome": {
+      "type": "string",
+      "descricao": "Nome empresarial registrado do contribuinte"
+    },
+    "periodo_de_apuracao": {
+      "type": "string",
+      "descricao": "Período de apuração dos débitos. Formato MM/AAAA"
+    },
+    "data_hora_da_transmissao": {
+      "type": "string",
+      "descricao": "Data e hora em que a declaração foi transmitida. Formato DD/MM/AAAA HH:mm:ss"
+    },
+    "numero_do_recibo": {
+      "type": "string",
+      "descricao": "Número do recibo da transmissão fornecido pela Receita Federal"
+    },
+    "debitos": {
+      "type": "array",
+      "descricao": "Lista de débitos declarados por grupo e código de receita",
+      "items": {
+        "type": "object",
+        "properties": {
+          "grupo": {
+            "type": "string",
+            "descricao": "Categoria ou grupo do débito (ex: Contribuição Previdenciária Segurados, Patronal, etc.)"
+          },
+          "codigo_receita": {
+            "type": "string",
+            "descricao": "Código da receita do débito"
+          },
+          "descricao_codigo": {
+            "type": "string",
+            "descricao": "Descrição do código de receita"
+          },
+          "pa_debito": {
+            "type": "string",
+            "descricao": "Período de apuração do débito"
+          },
+          "valor_original": {
+            "type": "number",
+            "descricao": "Valor original do débito declarado"
+          },
+          "deducoes": {
+            "type": "object",
+            "descricao": "Valores de deduções aplicados ao débito (quando houver)",
+            "properties": {
+              "salario_familia": { "type": "number" },
+              "salario_maternidade": { "type": "number" },
+              "retencoes": { "type": "number" }
+            }
+          },
+          "pagamentos": {
+            "type": "number",
+            "descricao": "Pagamentos já efetuados"
+          },
+          "saldo_a_pagar": {
+            "type": "number",
+            "descricao": "Saldo a pagar após deduções e pagamentos"
+          }
+        }
+      }
+    },
+    "resumo_geral_dos_debitos": {
+      "type": "object",
+      "descricao": "Resumo dos valores totais dos débitos por grupo e o total geral",
+      "properties": {
+        "segurados": { "type": "number" },
+        "patronal": { "type": "number" },
+        "contribuicoes_sociais": { "type": "number" },
+        "outras_entidades_e_fundos": { "type": "number" },
+        "irrf": { "type": "number" },
+        "csrf": { "type": "number" },
+        "total_geral_debitos": { "type": "number" }
+      }
+    }
+  },
+  "exemplo": {
+    "nome": "PEERS CONSULTING + TECHNOLOGY",
+    "cnpj": "12.345.678/0001-10",
+    "periodo_de_apuracao": "06/2025",
+    "data_hora_da_transmissao": "11/07/2025 11:40:21",
+    "numero_do_recibo": "0000050004326341343",
+    "debitos": [
+      {
+        "grupo": "Contribuição Previdenciária Segurados",
+        "codigo_receita": "1082-01",
+        "descricao_codigo": "CP Segurados – Empregados/Avulso",
+        "pa_debito": "06/2025",
+        "valor_original": 1119555.51,
+        "deducoes": {
+          "salario_familia": 18514.19,
+          "salario_maternidade": 45361.71,
+          "retencoes": 1055679.61
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 0.00
+      },
+      {
+        "grupo": "Contribuição Previdenciária Segurados",
+        "codigo_receita": "1099-01",
+        "descricao_codigo": "CP Segurados – Contribuintes Individuais – 11%",
+        "pa_debito": "06/2025",
+        "valor_original": 897.31,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 897.31
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 0.00
+      },
+      {
+        "grupo": "Contribuição Previdenciária Patronal",
+        "codigo_receita": "1138-01",
+        "descricao_codigo": "CP Patronal – Empregados/Avulsos",
+        "pa_debito": "06/2025",
+        "valor_original": 671188.27,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 270657.57
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 400530.70
+      },
+      {
+        "grupo": "Contribuição Previdenciária Patronal",
+        "codigo_receita": "1138-04",
+        "descricao_codigo": "CP Patronal – Contribuintes Individuais",
+        "pa_debito": "06/2025",
+        "valor_original": 4718.00,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 4718.00
+      },
+      {
+        "grupo": "Contribuição Previdenciária Patronal",
+        "codigo_receita": "1162-01",
+        "descricao_codigo": "CP Patronal – Retenção Lei 9711/98 – CNPJ Prest.",
+        "pa_debito": "06/2025",
+        "valor_original": 6827.78,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 6827.78
+      },
+      {
+        "grupo": "Contribuição Previdenciária Patronal",
+        "codigo_receita": "1162-01",
+        "descricao_codigo": "CP Patronal – Retenção Lei 9711/98 – CNPJ Prest. (Proc. SCP)",
+        "pa_debito": "06/2025",
+        "valor_original": 745.95,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 745.95
+      },
+      {
+        "grupo": "Contribuição Previdenciária Patronal",
+        "codigo_receita": "1646-01",
+        "descricao_codigo": "CP Patronal – GIILRAT Ajustado",
+        "pa_debito": "06/2025",
+        "valor_original": 419365.07,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 419365.07
+      },
+      {
+        "grupo": "Contribuições Sociais",
+        "codigo_receita": "2985-06",
+        "descricao_codigo": "CP Patronal – CPRB e Civil-CEI",
+        "pa_debito": "06/2025",
+        "valor_original": 1876637.59,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 1876637.59
+      },
+      {
+        "grupo": "Contribuição para Outras Entidades e Fundos",
+        "codigo_receita": "1170-01",
+        "descricao_codigo": "CP Terceiros – Salário Educação",
+        "pa_debito": "06/2025",
+        "valor_original": 338727.48,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 338727.48
+      },
+      {
+        "grupo": "Contribuição para Outras Entidades e Fundos",
+        "codigo_receita": "1176-01",
+        "descricao_codigo": "CP Terceiros – INCRA",
+        "pa_debito": "06/2025",
+        "valor_original": 27098.12,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 27098.12
+      },
+      {
+        "grupo": "Contribuição para Outras Entidades e Fundos",
+        "codigo_receita": "1181-01",
+        "descricao_codigo": "CP Terceiros – SENAI",
+        "pa_debito": "06/2025",
+        "valor_original": 135490.96,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 135490.96
+      },
+      {
+        "grupo": "Contribuição para Outras Entidades e Fundos",
+        "codigo_receita": "1184-01",
+        "descricao_codigo": "CP Terceiros – SESI",
+        "pa_debito": "06/2025",
+        "valor_original": 203236.47,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 203236.47
+      },
+      {
+        "grupo": "Contribuição para Outras Entidades e Fundos",
+        "codigo_receita": "1200-01",
+        "descricao_codigo": "CP Terceiros – SEBRAE",
+        "pa_debito": "06/2025",
+        "valor_original": 81294.54,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 81294.54
+      },
+      {
+        "grupo": "IRRF",
+        "codigo_receita": "0561-07",
+        "descricao_codigo": "IRRF – Rend. Trib. Assal. País/Aus no Ext. a Serv. País",
+        "pa_debito": "06/2025",
+        "valor_original": 461304.94,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 461304.94
+      },
+      {
+        "grupo": "IRRF",
+        "codigo_receita": "1708-06",
+        "descricao_codigo": "IRRF – Remuneração Serviços Prestados por PJ",
+        "pa_debito": "06/2025",
+        "valor_original": 2859.30,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 2859.30
+      },
+      {
+        "grupo": "IRRF",
+        "codigo_receita": "3208-06",
+        "descricao_codigo": "IRRF – Aluguéis e Royalties pagos a PF",
+        "pa_debito": "06/2025",
+        "valor_original": 9628.63,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 9628.63
+      },
+      {
+        "grupo": "CSRF",
+        "codigo_receita": "5952-07",
+        "descricao_codigo": "Retenção de Contribuições Pagas PJ a PJ de Direito Privado",
+        "pa_debito": "06/2025",
+        "valor_original": 9376.72,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 9376.72
+      },
+      {
+        "grupo": "CSRF",
+        "codigo_receita": "5987-07",
+        "descricao_codigo": "CSLL – Retenção Pagas PJ a PJ de Direito Privado",
+        "pa_debito": "06/2025",
+        "valor_original": 183.45,
+        "deducoes": {
+          "salario_familia": 0.00,
+          "salario_maternidade": 0.00,
+          "retencoes": 0.00
+        },
+        "pagamentos": 0.00,
+        "saldo_a_pagar": 183.45
+      }
+    ],
+    "resumo_geral_dos_debitos": {
+      "segurados": 0.00,
+      "patronal": 831187.50,
+      "contribuicoes_sociais": 1876637.59,
+      "outras_entidades_e_fundos": 785847.57,
+      "irrf": 473792.87,
+      "csrf": 9560.17,
+      "total_geral_debitos": 3976025.70
+    }
+  }
+}

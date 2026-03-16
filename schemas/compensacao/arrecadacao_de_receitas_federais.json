@@ -1,0 +1,69 @@
+{
+    "metadados": {
+        "cnpj": {
+            "type": "string",
+            "descricao": "Cadastro Nacional da Pessoa Jurídica da empresa responsável pela arrecadação. O formato é XX.XXX.XXX/XXXX-XX"
+        },
+        "razao_social": {
+            "type": "string",
+            "descricao": "Nome empresarial da pessoa jurídica"
+        },
+        "periodo_de_apuracao": {
+            "type": "string",
+            "descricao": "Mês e ano referente ao período de apuração da receita. O formato é MM/AAAA e o mês deve estar entre 1 e 12."
+        },
+        "data_de_vencimento": {
+            "type": "string",
+            "descricao": "Data limite para pagamento do documento. O formato é DD-MM-AAAA"
+        },
+        "numero_do_documento": {
+            "type": "string",
+            "descricao": "Identificador único do documento de arrecadação. O formato é XX.XX.XXXXX.XXXXXXX-X"
+        },
+        "valor_total_do_documento": {
+            "type": "float",
+            "descricao": "Valor total a ser pago conforme o documento"
+        },
+        "composicao_do_documento_de_arrecadacao": [
+            {
+                "codigo": "0000",
+                "denominacao": "Descrição genérica do código de arrecadação",
+                "principal": 0.00,
+                "multa": 0.00,
+                "juros": 0.00,
+                "total": 0.00
+            }
+        ],
+        "totais": {
+            "principal_total": 0.00,
+            "multa_total": 0.00,
+            "juros_total": 0.00,
+            "total_final": 0.00
+        },
+        "descricao": "Detalhamento dos códigos, denominações e valores que compõem o documento"
+    },
+    "exemplo": {
+        "cnpj": "12.345.678/0001-90",
+        "razao_social": "Empresa Exemplo Ltda",
+        "periodo_de_apuracao": "05/2024",
+        "data_de_vencimento": "06-10-2024",
+        "numero_do_documento": "01.02.65495.1234567-007",
+        "valor_total_do_documento": 15000,
+        "composicao_do_documento_de_arrecadacao": [
+            {
+                "codigo": "0561",
+                "denominacao": "IRRF - RENDIMENTO DO TRABALHO ASSALARIADO 07 IRRF - RD TRB ASSAL PAÍS/AUS NO EXT A SERV PAÍS PA 06/2025 Vencimento 18/07/2025",
+                "principal": 150.76,
+                "multa": 2.48,
+                "juros": 0.00,
+                "total": 153.24
+            }
+        ],
+        "totais": {
+            "principal_total": 150.76,
+            "multa_total": 2.48,
+            "juros_total": 0.00,
+            "total_final": 153.24
+        }
+    }
+}

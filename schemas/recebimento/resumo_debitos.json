@@ -1,0 +1,253 @@
+{
+  "metadados": {
+    "cnpj": {
+      "type": "string",
+      "descricao": "Cadastro Nacional da Pessoa Jurídica do contribuinte. O formato é XX.XXX.XXX/XXXX-XX"
+    },
+    "nome": {
+      "type": "string",
+      "descricao": "Nome empresarial registrado do contribuinte"
+    },
+    "periodo_de_apuracao": {
+      "type": "string",
+      "descricao": "Período de apuração dos débitos. Formato MM/AAAA"
+    },
+    "data_hora_da_transmissao": {
+      "type": "string",
+      "descricao": "Data e hora em que a declaração foi transmitida. Formato DD/MM/AAAA HH:mm:ss"
+    },
+    "numero_do_recibo": {
+      "type": "string",
+      "descricao": "Número do recibo da transmissão fornecido pela Receita Federal"
+    },
+    "debitos": {
+      "type": "array",
+      "descricao": "Lista de débitos declarados no relatório agrupados por natureza (segurados, patronal, sociais, terceiros, IRRF, CSRF, etc.)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "grupo": {
+            "type": "string",
+            "descricao": "Categoria de contribuição ou tributo ao qual o débito pertence"
+          },
+          "itens": {
+            "type": "array",
+            "descricao": "Detalhamento dos débitos dentro de cada grupo",
+            "items": {
+              "type": "object",
+              "properties": {
+                "codigo": {
+                  "type": "string",
+                  "descricao": "Código da receita do débito"
+                },
+                "descricao": {
+                  "type": "string",
+                  "descricao": "Descrição da natureza do débito"
+                },
+                "pa_debito": {
+                  "type": "string",
+                  "descricao": "Período de apuração associado ao débito"
+                },
+                "valor_original": {
+                  "type": "number",
+                  "descricao": "Valor total original declarado do débito"
+                },
+                "creditos_vinculados": {
+                  "type": "number",
+                  "descricao": "Valor de créditos vinculados a esse débito"
+                },
+                "saldo_devedor": {
+                  "type": "number",
+                  "descricao": "Saldo restante do débito após aplicação de créditos"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "cnpj": "12.345.678/0001-10",
+    "nome": "PEERS CONSULTING + TECHNOLOGY",
+    "periodo_de_apuracao": "06/2025",
+    "data_hora_da_transmissao": "11/07/2025 11:40:21",
+    "numero_do_recibo": "0000050000362341343",
+    "debitos": [
+      {
+        "grupo": "CONTRIBUIÇÃO PREVIDENCIÁRIA SEGURADOS",
+        "itens": [
+          {
+            "codigo": "1082-01",
+            "descricao": "CP SEGURADOS - EMPREGADOS/AVULSO",
+            "pa_debito": "06/2025",
+            "valor_original": 1119555.51,
+            "creditos_vinculados": 1119555.51,
+            "saldo_devedor": 0.00
+          },
+          {
+            "codigo": "1099-01",
+            "descricao": "CP SEGURADOS - CONTRIBUINTES INDIVIDUAIS - 11%",
+            "pa_debito": "06/2025",
+            "valor_original": 897.31,
+            "creditos_vinculados": 897.31,
+            "saldo_devedor": 0.00
+          }
+        ]
+      },
+      {
+        "grupo": "CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL",
+        "itens": [
+          {
+            "codigo": "1138-01",
+            "descricao": "CP PATRONAL - EMPREGADOS/AVULSOS",
+            "pa_debito": "06/2025",
+            "valor_original": 671188.27,
+            "creditos_vinculados": 270657.57,
+            "saldo_devedor": 400530.70
+          },
+          {
+            "codigo": "1138-04",
+            "descricao": "CP PATRONAL - CONTRIBUINTES INDIVIDUAIS",
+            "pa_debito": "06/2025",
+            "valor_original": 4718.00,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 4718.00
+          },
+          {
+            "codigo": "1162-01",
+            "descricao": "CP PATRONAL - RETENÇÃO LEI 9711/98 - CNPJ Prest. Incomp./SCP: 00.973.749/0017-82",
+            "pa_debito": "06/2025",
+            "valor_original": 6827.78,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 6827.78
+          },
+          {
+            "codigo": "1162-01",
+            "descricao": "CP PATRONAL - RETENÇÃO LEI 9711/98 - CNPJ Prest. Incomp./SCP: 16.328.205/0009-98",
+            "pa_debito": "06/2025",
+            "valor_original": 745.95,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 745.95
+          },
+          {
+            "codigo": "1646-01",
+            "descricao": "CP PATRONAL - GIILRAT AJUSTADO",
+            "pa_debito": "06/2025",
+            "valor_original": 419365.07,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 419365.07
+          }
+        ]
+      },
+      {
+        "grupo": "CONTRIBUIÇÕES SOCIAIS",
+        "itens": [
+          {
+            "codigo": "2985-06",
+            "descricao": "CP PATRONAL - CPRB - C CIVIL-CEI APÓS 30/11/2015",
+            "pa_debito": "06/2025",
+            "valor_original": 1876637.59,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 1876637.59
+          }
+        ]
+      },
+      {
+        "grupo": "CONTRIBUIÇÃO PARA OUTRAS ENTIDADES E FUNDOS",
+        "itens": [
+          {
+            "codigo": "1170-01",
+            "descricao": "CP TERCEIROS - SALÁRIO EDUCAÇÃO",
+            "pa_debito": "06/2025",
+            "valor_original": 338727.48,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 338727.48
+          },
+          {
+            "codigo": "1176-01",
+            "descricao": "CP TERCEIROS - INCRA",
+            "pa_debito": "06/2025",
+            "valor_original": 27098.12,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 27098.12
+          },
+          {
+            "codigo": "1181-01",
+            "descricao": "CP TERCEIROS - SENAI",
+            "pa_debito": "06/2025",
+            "valor_original": 135490.96,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 135490.96
+          },
+          {
+            "codigo": "1184-01",
+            "descricao": "CP TERCEIROS - SESI",
+            "pa_debito": "06/2025",
+            "valor_original": 203236.47,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 203236.47
+          },
+          {
+            "codigo": "1200-01",
+            "descricao": "CP TERCEIROS - SEBRAE",
+            "pa_debito": "06/2025",
+            "valor_original": 81294.54,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 81294.54
+          }
+        ]
+      },
+      {
+        "grupo": "IRRF",
+        "itens": [
+          {
+            "codigo": "0561-07",
+            "descricao": "IRRF - RD TRB ASSAL PAÍS/AUS NO EXT A SERV PAÍS",
+            "pa_debito": "06/2025",
+            "valor_original": 461304.94,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 461304.94
+          },
+          {
+            "codigo": "1708-06",
+            "descricao": "IRRF - REMUNER SERV PRESTADOS POR PJ",
+            "pa_debito": "06/2025",
+            "valor_original": 2859.30,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 2859.30
+          },
+          {
+            "codigo": "3208-06",
+            "descricao": "IRRF - ALUG E ROYALTIES PAGOS A PF",
+            "pa_debito": "06/2025",
+            "valor_original": 9628.63,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 9628.63
+          }
+        ]
+      },
+      {
+        "grupo": "CSRF",
+        "itens": [
+          {
+            "codigo": "5952-07",
+            "descricao": "RET DE CONTRIBUIÇÕES PAGT PJ A PJ DE DIR PRIV",
+            "pa_debito": "06/2025",
+            "valor_original": 9376.72,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 9376.72
+          },
+          {
+            "codigo": "5987-07",
+            "descricao": "CSLL - RETENÇÃO PAGT PJ A PJ DE DIR PRIVADO",
+            "pa_debito": "06/2025",
+            "valor_original": 183.45,
+            "creditos_vinculados": 0.00,
+            "saldo_devedor": 183.45
+          }
+        ]
+      }
+    ]
+  }
+}

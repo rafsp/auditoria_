@@ -1,0 +1,163 @@
+{
+    "metadados":{
+    "cnpj": {
+        "type": "string",
+        "descricao": "Cadastro Nacional da Pessoa Jurídica do contribuinte. O formato é XX.XXX.XXX/XXXX-XX"
+    },
+    "nome": {
+        "type": "string",
+        "descricao": "Nome empresarial registrado do contribuinte"
+    },
+    "periodo_de_apuracao": {
+        "type": "string",
+        "descricao": "Período de apuração dos débitos e créditos. Formato MM/AAAA"
+    },
+    "data_hora_da_transmissao": {
+        "type": "string",
+        "descricao": "Data e hora em que a declaração foi transmitida. Formato DD/MM/AAAA HH:mm:ss"
+    },
+    "numero_do_recibo": {
+        "type": "string",
+        "descricao": "Número do recibo da transmissão fornecido pela Receita Federal"
+    },
+    "deducoes": {
+        "type": "array",
+        "descricao": "Lista de deduções e créditos utilizados para compensação dos débitos",
+        "items": {
+        "type": "object",
+        "properties": {
+            "categoria": {
+            "type": "string",
+            "descricao": "Categoria da dedução ou crédito"
+            },
+            "valor_informado": {
+            "type": "number",
+            "descricao": "Valor informado da dedução ou crédito"
+            },
+            "valor_utilizado": {
+            "type": "number",
+            "descricao": "Valor efetivamente utilizado para compensação"
+            },
+            "saldo_disponivel": {
+            "type": "number",
+            "descricao": "Saldo disponível remanescente após utilização"
+            },
+            "codigo_receita": {
+            "type": "string",
+            "descricao": "Código da receita associada à dedução ou crédito (quando aplicável)"
+            },
+            "debito_declarado": {
+            "type": "number",
+            "descricao": "Valor do débito declarado para a receita associada (quando aplicável)"
+            },
+            "codigos_receita_debitos_declarados_valores_utilizados": {
+            "type":"array",
+            "descricao": "Detalhamento dos códigos de receita, débitos declarados e valores utilizados (quando aplicável)",
+            "items": {
+                "type": "object",
+                "properties": {
+                "codigo_receita": {
+                    "type": "string",
+                    "descricao": "Código da receita"
+                },
+                "descricao_codigo": {
+                    "type": "string",
+                    "descricao": "Descrição do código da receita"
+                },
+                "debito_declarado": {
+                    "type": "number",
+                    "descricao": "Valor do débito declarado para o código de receita"
+                },
+                "valor_utilizado": {
+                    "type": "number",
+                    "descricao": "Valor utilizado para compensação referente ao código de receita"
+                }
+                }
+            }
+            }
+        }
+        }
+    },
+    "resumo_geral_dos_creditos_utilizados": {
+        "type": "object",
+        "descricao": "Resumo dos valores totais utilizados por categoria e o total geral",
+        "properties": {
+        "salario_familia": {
+            "type": "number",
+            "descricao": "Total utilizado referente ao salário família"
+        },
+        "salario_maternidade": {
+            "type": "number",
+            "descricao": "Total utilizado referente ao salário maternidade"
+        },
+        "retencao_lei_9711": {
+            "type": "number",
+            "descricao": "Total utilizado referente à retenção da Lei 9711"
+        },
+        "total_de_creditos_utilizados": {
+            "type": "number",
+            "descricao": "Soma total dos créditos utilizados"
+        }
+        }
+    }
+    },
+    "exemplo":{
+        "nome": "PEERS CONSULTING + TECHNOLOGY",
+        "cnpj": "12.345.678/0001-10",
+        "periodo_de_apuracao": "06/2025",
+        "data_hora_da_transmissao": "11/07/2025 11:40:21",
+        "numero_do_recibo": "0000050004326341343",
+        "deducoes": [
+            {
+            "categoria": "deducao_salario_familia",
+            "valor_informado": 18514.19,
+            "valor_utilizado": 18514.19,
+            "saldo_disponivel": 0.00,
+            "codigo_receita": "108201 - cp segurados – empregados/avulso",
+            "debito_declarado": 1119555.51
+            },
+            {
+            "categoria": "deducao_salario_maternidade",
+            "valor_informado": 45361.71,
+            "valor_utilizado": 45361.71,
+            "saldo_disponivel": 0.00,
+            "codigo_receita": "108201 - cp segurados – empregados/avulso",
+            "debito_declarado": 1119555.51
+            },
+            {
+            "categoria": "credito_retencao_lei_9711",
+            "valor_informado": 1327234.49,
+            "valor_utilizado": 1327234.49,
+            "saldo_disponivel": 0.00,
+            "codigos_receita_debitos_declarados_valores_utilizados": [
+                {
+                "codigo_receita": "108201",
+                "descricao_codigo":"cp segurados – empregados/avulso",
+                "debito_declarado": 1119555.51,
+                "valor_utilizado": 1055679.61
+                },
+                {
+                "codigo_receita": "109901",
+                "descricao_codigo":"cp segurados – contribuintes individuais – 11%",
+                "debito_declarado": 897.31,
+                "valor_utilizado": 897.31
+                },
+                {
+                "codigo_receita": "113801",
+                "descricao_codigo":"cp patronal – empregados/avulso",
+                "debito_declarado": 671188.27,
+                "valor_utilizado": 270657.57
+                }
+            ]
+            }
+        ],
+        "resumo_geral_dos_creditos_utilizados": {
+            "salario_familia": 18514.19,
+            "salario_maternidade": 45361.71,
+            "retencao_lei_9711": 1327234.49,
+            "total_de_creditos_utilizados": 1391110.39
+        }
+
+    }
+}
+
