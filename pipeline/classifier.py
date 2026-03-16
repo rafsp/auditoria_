@@ -116,25 +116,51 @@ def _parse_llm_json(raw: str) -> list[dict]:
     return result
 
 
-MAX_CLASSIFY_CHARS = 6000  # Primeiros 6000 chars bastam pra identificar tipos
+MAX_CLASSIFY_CHARS = 8000  # Total de chars para classificação (amostrado)
+SAMPLE_SIZE = 2500         # Chars por amostra (início, meio, fim)
+
+
+def _sample_text_for_classify(text: str, max_chars: int = MAX_CLASSIFY_CHARS) -> str:
+    """
+    Amostra inteligente do texto para classificação.
+    Pega início + meio + fim para capturar títulos de todos os documentos
+    num PDF multi-documento (ex: Guia FGTS + Comprovante + Detalhe num único arquivo).
+    """
+    if len(text) <= max_chars:
+        return text
+
+    part_size = max_chars // 3
+    start = text[:part_size]
+    mid_point = len(text) // 2
+    middle = text[mid_point - part_size // 2 : mid_point + part_size // 2]
+    end = text[-part_size:]
+
+    sampled = (
+        start
+        + "\n\n[... seção intermediária do documento ...]\n\n"
+        + middle
+        + "\n\n[... seção final do documento ...]\n\n"
+        + end
+    )
+    return sampled
 
 
 def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> list[dict]:
     """
     Classifica documento(s) a partir do texto OCR.
-    Trunca texto para classificação (títulos estão no início).
+    Usa amostragem inteligente (início+meio+fim) para PDFs multi-documento.
     Se required_docs for passado e houver tipos faltantes, faz 2ª tentativa.
     """
     prompts = _load_prompts()
     sanitized = sanitize_text(ocr_text)
 
-    # Trunca para classificação — só precisa dos cabeçalhos/títulos
+    # Amostragem inteligente para classificação
     text_for_classify = sanitized
     truncated = False
     if len(sanitized) > MAX_CLASSIFY_CHARS:
-        text_for_classify = sanitized[:MAX_CLASSIFY_CHARS] + "\n\n[... texto truncado para classificação ...]"
+        text_for_classify = _sample_text_for_classify(sanitized)
         truncated = True
-        logger.info(f"Texto truncado para classificação: {len(sanitized)} → {MAX_CLASSIFY_CHARS} chars")
+        logger.info(f"Texto amostrado para classificação: {len(sanitized)} → {len(text_for_classify)} chars (início+meio+fim)")
 
     prompt = prompts["doc_classification"].format(documento=text_for_classify)
 

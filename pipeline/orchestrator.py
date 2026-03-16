@@ -213,10 +213,30 @@ def process_batch(batch_id: int, callback=None):
                 # Passa required_docs para re-tentativa inteligente
                 classifications = classify_document(doc.ocr_text, required_docs=required_docs)
                 if classifications:
+                    # Primeiro tipo vai pro doc original
                     doc.doc_type = classifications[0]["type"]
                     doc.status = ProcessingStatus.CLASSIFYING
                     session.commit()
                     logger.info(f"Classificação OK: {doc.original_filename} → {doc.doc_type}")
+
+                    # Se o PDF contém múltiplos documentos, cria docs virtuais
+                    if len(classifications) > 1:
+                        for extra in classifications[1:]:
+                            extra_type = extra["type"]
+                            if extra_type == "outro_documento":
+                                continue
+                            # Cria doc virtual com mesmo OCR text mas tipo diferente
+                            virtual_doc = Document(
+                                batch_id=batch.id,
+                                original_filename=f"{doc.original_filename} [{extra_type}]",
+                                blob_path=doc.blob_path,
+                                doc_type=extra_type,
+                                ocr_text=doc.ocr_text,
+                                status=ProcessingStatus.CLASSIFYING,
+                            )
+                            session.add(virtual_doc)
+                            session.commit()
+                            logger.info(f"Doc virtual criado: {virtual_doc.original_filename} → {extra_type}")
             except Exception as e:
                 doc.status = ProcessingStatus.FAILED
                 doc.error_message = str(e)
@@ -228,7 +248,11 @@ def process_batch(batch_id: int, callback=None):
         session.commit()
         _notify(ProcessingStatus.EXTRACTING, "Extraindo dados estruturados...")
 
-        for doc in batch.documents:
+        # Recarrega docs (inclui virtuais criados na classificação)
+        session.refresh(batch)
+        all_docs = list(batch.documents)
+
+        for doc in all_docs:
             if doc.status == ProcessingStatus.FAILED or not doc.doc_type:
                 continue
             try:
