@@ -1,0 +1,363 @@
+{
+  "metadados": {
+    "competencia": {
+      "type": "string",
+      "descricao": "Mês/ano de referência do arquivo (ex: '03/2026'). Extrair do nome do arquivo ou cabeçalho."
+    },
+    "ano": {
+      "type": "number",
+      "descricao": "Ano de referência (ex: 2026)"
+    },
+    "mes_vigente": {
+      "type": "string",
+      "descricao": "Última aba mensal presente no arquivo, representando o mês de processamento atual (ex: '03 MAR')"
+    },
+    "total_participantes": {
+      "type": "number",
+      "descricao": "Número total de participantes listados (extrair do cabeçalho das abas mensais)"
+    },
+    "dados_bancarios": {
+      "banco": {
+        "type": "string",
+        "descricao": "Nome do banco para depósito (ex: 'Banco Santander')"
+      },
+      "agencia": {
+        "type": "string",
+        "descricao": "Agência bancária (ex: '0001')"
+      },
+      "conta_corrente": {
+        "type": "string",
+        "descricao": "Número da conta corrente (ex: '13.033.231-5')"
+      },
+      "descricao_deposito": {
+        "type": "string",
+        "descricao": "Texto descritivo do depósito (ex: 'Projeto Open Insurance')"
+      }
+    },
+    "anomalias": {
+      "type": "array",
+      "descricao": "Erros #REF! ou inconsistências encontrados no documento.",
+      "items": {
+        "tipo": { "type": "string", "descricao": "Tipo da anomalia: '#REF!', 'soma_inconsistente', 'outro'" },
+        "localizacao": { "type": "string", "descricao": "Onde ocorreu (ex: 'Resumo - CICLO 02')" },
+        "descricao": { "type": "string" }
+      }
+    }
+  },
+
+  "quantum": {
+    "type": "object",
+    "descricao": "Aba auxiliar com a razão de proporcionalidade do custeio. Alimenta todas as abas mensais.",
+    "cenarios": {
+      "type": "array",
+      "descricao": "Cenários de cálculo presentes (ex: CENÁRIO 01-2026, CENÁRIO 02-2026). Cada cenário tem uma base de referência diferente.",
+      "items": {
+        "identificador": { "type": "string", "descricao": "Ex: 'CENÁRIO 01-2026'" },
+        "base_referencia": { "type": "string", "descricao": "Descrição da base de cálculo (ex: 'Ajuste de Patrimônio Líquido - base Portal Susep ref: jun/25')" },
+        "total_patrimonio": { "type": "number", "descricao": "Somatório do Patrimônio Líquido de todos os participantes" },
+        "total_proporcionalidade": { "type": "number", "descricao": "Deve ser próximo de 1.0 (100%)" }
+      }
+    },
+    "participantes": {
+      "type": "array",
+      "descricao": "Lista completa de participantes com sua classe e proporcionalidade por cenário.",
+      "items": {
+        "classe": {
+          "type": "string",
+          "descricao": "Classificação do participante: S1, S2, S3, SANDBOX ou SPOC"
+        },
+        "numero": {
+          "type": "number",
+          "descricao": "Número sequencial do participante na lista principal"
+        },
+        "numero_saida": {
+          "type": "number",
+          "descricao": "Número de saída (terceira coluna do QUANTUM), quando presente — indica participante em processo de desligamento"
+        },
+        "nome": {
+          "type": "string",
+          "descricao": "Razão social completa do participante"
+        },
+        "cenario_1": {
+          "patrimonio_liquido": { "type": "number", "descricao": "Valor do PL no Cenário 01" },
+          "proporcionalidade": { "type": "number", "descricao": "Fração do custeio no Cenário 01 (ex: 0.000778...)" }
+        },
+        "cenario_2": {
+          "patrimonio_liquido": { "type": "number", "descricao": "Valor do PL no Cenário 02. null se não aplicável." },
+          "proporcionalidade": { "type": "number", "descricao": "Fração do custeio no Cenário 02. null se não aplicável." }
+        }
+      }
+    }
+  },
+
+  "meses": {
+    "type": "array",
+    "descricao": "Uma entrada por aba mensal presente no arquivo (01 JAN a 12 DEZ). O arquivo acumula abas conforme o ano avança.",
+    "items": {
+      "mes": {
+        "type": "string",
+        "descricao": "Identificador da aba (ex: '01 JAN', '02 FEV', '03 MAR')"
+      },
+      "numero_mes": {
+        "type": "number",
+        "descricao": "Número ordinal do mês (1 a 12)"
+      },
+      "totais": {
+        "total_nf": { "type": "number", "descricao": "Valor total das Notas Fiscais emitidas no mês" },
+        "total_nd": { "type": "number", "descricao": "Valor total das Notas de Débito emitidas no mês" },
+        "valor_nf_base": { "type": "number", "descricao": "Valor base da NF antes de ajustes (campo 'Nota Fiscal' do cabeçalho)" },
+        "valor_nd_base": { "type": "number", "descricao": "Valor base da ND antes de ajustes (campo 'Nota de Débito' do cabeçalho)" },
+        "ciclo": { "type": "number", "descricao": "Número do ciclo de cobrança. 0 indica ciclo ainda não definido." },
+        "desconto_valor_caixa": { "type": "number", "descricao": "Desconto aplicado por valor em caixa" },
+        "multa_juros": { "type": "number", "descricao": "Valor de multa e juros do período" }
+      },
+      "taxas": {
+        "irrf": { "type": "number", "descricao": "Alíquota de IRRF aplicada (ex: 0.015 = 1,5%)" },
+        "pcc": { "type": "number", "descricao": "Alíquota de PCC aplicada (ex: 0.0465 = 4,65%)" }
+      },
+      "participantes": {
+        "type": "array",
+        "descricao": "Uma linha por participante com os valores de NF e ND do mês. Deduplicar por nome.",
+        "items": {
+          "nome": {
+            "type": "string",
+            "descricao": "Razão social do participante — chave de deduplicação"
+          },
+          "quantum": {
+            "type": "number",
+            "descricao": "Fração de proporcionalidade aplicada no mês (vinda do QUANTUM)"
+          },
+          "nota_fiscal": {
+            "valor_base": { "type": "number", "descricao": "Valor da NF antes de ajustes" },
+            "ajustes": { "type": "number", "descricao": "Ajustes aplicados sobre a NF (positivo ou negativo)" },
+            "valor_final": { "type": "number", "descricao": "Valor final emitido na NF" },
+            "numero_nf": { "type": "string", "descricao": "Número da NF (ex: 'NF6594')" },
+            "cod_cliente": { "type": "string", "descricao": "Código do cliente no sistema" },
+            "bruto_nfe": { "type": "number", "descricao": "Valor bruto da NF-e (arredondado)" },
+            "irrf": { "type": "number", "descricao": "Valor de IRRF retido" },
+            "pcc": { "type": "number", "descricao": "Valor de PCC retido" },
+            "liquido": { "type": "number", "descricao": "Valor líquido a receber (bruto - IRRF - PCC)" },
+            "referencia_arquivo": { "type": "string", "descricao": "Nome do arquivo de referência da NFE (ex: '26_01_ALFA PREVIDÊNCIA E VIDA S.A._NFE')" }
+          },
+          "nota_debito": {
+            "valor_base": { "type": "number", "descricao": "Valor de ND calculado antes de ajustes" },
+            "ajustes_entrantes": { "type": "number", "descricao": "Ajustes de entrada na ND" },
+            "ajustes": { "type": "number", "descricao": "Ajustes aplicados sobre a ND" },
+            "valor_final": { "type": "number", "descricao": "Valor total da ND emitida" },
+            "numero_nd": { "type": "string", "descricao": "Número da ND (ex: 'ND5435')" },
+            "cod_cliente": { "type": "string", "descricao": "Código do cliente no sistema" },
+            "devido_no_mes": { "type": "number", "descricao": "Valor devido no mês" },
+            "multa_juros_devidos": { "type": "number", "descricao": "Multa e juros devidos, se houver" },
+            "valor_total": { "type": "number", "descricao": "Valor total da ND incluindo multa/juros" },
+            "valor_por_extenso": { "type": "string", "descricao": "Valor total escrito por extenso em português" },
+            "referencia_nfe": { "type": "string", "descricao": "Arquivo de referência NFE associado à ND" },
+            "referencia_nd": { "type": "string", "descricao": "Arquivo de referência da própria ND" }
+          }
+        }
+      }
+    }
+  },
+
+  "rateio_oidf": {
+    "type": "object",
+    "descricao": "Aba de rateio da afiliação OIDF — custo fixo dividido em cotas entre participantes.",
+    "valor_estimado": { "type": "number", "descricao": "Valor estimado total do rateio OIDF" },
+    "total_cotas": { "type": "number", "descricao": "Total de cotas distribuídas entre participantes" },
+    "valor_por_cota": { "type": "number", "descricao": "Valor de cada cota (valor_estimado / total_cotas)" },
+    "valor_final": { "type": "number", "descricao": "Valor final apurado. null se ainda não calculado." },
+    "participantes": {
+      "type": "array",
+      "descricao": "Um registro por participante com sua adesão e valor de cota.",
+      "items": {
+        "nome": { "type": "string", "descricao": "Razão social — chave de deduplicação" },
+        "adesao": { "type": "string", "descricao": "'SIM' ou 'NÃO'" },
+        "cotas": { "type": "number", "descricao": "Número de cotas do participante (0 se não aderiu)" },
+        "valor_inicial": { "type": "number", "descricao": "Valor calculado antes de ajuste final" },
+        "valor_final": { "type": "number", "descricao": "Valor final após ajuste. 0 se ainda não apurado." },
+        "ajuste": { "type": "number", "descricao": "Diferença entre valor final e inicial (negativo indica desconto)" }
+      }
+    }
+  },
+
+  "resumo": {
+    "type": "object",
+    "descricao": "Aba Resumo com consolidação de todos os ciclos do ano.",
+    "ciclos": {
+      "type": "array",
+      "descricao": "Um registro por ciclo de cobrança. Valores #REF! devem ser registrados como null.",
+      "items": {
+        "ano": { "type": "number", "descricao": "Ano do ciclo (ex: 1 = 2026)" },
+        "numero": { "type": "number", "descricao": "Número do ciclo dentro do ano" },
+        "medicao": { "type": "number", "descricao": "Valor de medição do ciclo. null se #REF!" },
+        "nf_rateio": { "type": "number", "descricao": "Valor da NF de rateio. null se #REF!" },
+        "nd_rateio": { "type": "number", "descricao": "Valor da ND de rateio. null se #REF!" },
+        "total_rateio": { "type": "number", "descricao": "Total NF + ND do rateio. null se #REF!" },
+        "nf_empresas": { "type": "number", "descricao": "NF de empresas específicas. null se #REF!" },
+        "nd_empresas": { "type": "number", "descricao": "ND de empresas específicas. null se #REF!" },
+        "multa": { "type": "number", "descricao": "Multa do ciclo. null se #REF!" },
+        "nd_total": { "type": "number", "descricao": "Total de ND do ciclo. null se #REF!" },
+        "total_geral": { "type": "number", "descricao": "Total geral do ciclo. null se #REF!" },
+        "tipo_ajuste": { "type": "string", "descricao": "Tipo de ajuste especial (ex: 'Alfa', 'Devolução de caixa às participantes'). null se não houver." },
+        "observacao": { "type": "string", "descricao": "Texto descritivo do ciclo (ex: 'Parcela entrada Alfa após faturamento/Cancelamento NF HDI'). null se não houver." }
+      }
+    }
+  },
+
+  "exemplo": {
+    "metadados": {
+      "competencia": "03/2026",
+      "ano": 2026,
+      "mes_vigente": "03 MAR",
+      "total_participantes": 66,
+      "dados_bancarios": {
+        "banco": "Banco Santander",
+        "agencia": "0001",
+        "conta_corrente": "13.033.231-5",
+        "descricao_deposito": "Projeto Open Insurance"
+      },
+      "anomalias": [
+        { "tipo": "#REF!", "localizacao": "Resumo - múltiplos ciclos", "descricao": "Valores #REF! em NF Rateio, ND Rateio e demais colunas do Resumo" }
+      ]
+    },
+    "quantum": {
+      "cenarios": [
+        {
+          "identificador": "CENÁRIO 01-2026",
+          "base_referencia": "Ajuste de Patrimônio Líquido - base Portal Susep ref: jun/25",
+          "total_patrimonio": 111830564633.89,
+          "total_proporcionalidade": 1.0
+        },
+        {
+          "identificador": "CENÁRIO 02-2026",
+          "base_referencia": "Ajuste de Patrimônio Líquido - base Portal Susep ref: dez/25 (e movimentações societárias)",
+          "total_patrimonio": 108555223753.73,
+          "total_proporcionalidade": 1.0
+        }
+      ],
+      "participantes": [
+        {
+          "classe": "S2",
+          "numero": 1,
+          "numero_saida": null,
+          "nome": "ALFA PREVIDÊNCIA E VIDA S.A.",
+          "cenario_1": { "patrimonio_liquido": 87090050, "proporcionalidade": 0.000778767864448426 },
+          "cenario_2": { "patrimonio_liquido": 93250229, "proporcionalidade": 0.0008590118998929988 }
+        },
+        {
+          "classe": "SANDBOX",
+          "numero": 36,
+          "numero_saida": null,
+          "nome": "NEO SEGURADORA S.A.",
+          "cenario_1": { "patrimonio_liquido": 5376920.61, "proporcionalidade": 4.808095736261982e-05 },
+          "cenario_2": { "patrimonio_liquido": 5803416.92, "proporcionalidade": 5.346050350525547e-05 }
+        }
+      ]
+    },
+    "meses": [
+      {
+        "mes": "01 JAN",
+        "numero_mes": 1,
+        "totais": {
+          "total_nf": 851108.29,
+          "total_nd": 3692546.91,
+          "valor_nf_base": 851108.29,
+          "valor_nd_base": 2841438.62,
+          "ciclo": 0,
+          "desconto_valor_caixa": 0,
+          "multa_juros": 0
+        },
+        "taxas": { "irrf": 0.015, "pcc": 0.0465 },
+        "participantes": [
+          {
+            "nome": "ALFA PREVIDÊNCIA E VIDA S.A.",
+            "quantum": 0.000778767864448426,
+            "nota_fiscal": {
+              "valor_base": 662.8157854176517,
+              "ajustes": 0,
+              "valor_final": 662.8157854176517,
+              "numero_nf": "NF6594",
+              "cod_cliente": "12265",
+              "bruto_nfe": 662.8157854176517,
+              "irrf": 0,
+              "pcc": 30.820934021920802,
+              "liquido": 631.9948513957308,
+              "referencia_arquivo": "26_01_ALFA PREVIDÊNCIA E VIDA S.A._NFE"
+            },
+            "nota_debito": {
+              "valor_base": 2212.821086058683,
+              "ajustes_entrantes": 0,
+              "ajustes": 4968.340384615384,
+              "valor_final": 7181.1614706740675,
+              "numero_nd": "ND5435",
+              "cod_cliente": "12265",
+              "devido_no_mes": 7181.1614706740675,
+              "multa_juros_devidos": 0,
+              "valor_total": 7181.1614706740675,
+              "valor_por_extenso": "sete mil cento e oitenta e um reais e dezesseis centavos",
+              "referencia_nfe": "26_01_ALFA PREVIDÊNCIA E VIDA S.A._NFE",
+              "referencia_nd": "26_01_ALFA PREVIDÊNCIA E VIDA S.A._ND_"
+            }
+          }
+        ]
+      }
+    ],
+    "rateio_oidf": {
+      "valor_estimado": 322942.125,
+      "total_cotas": 65,
+      "valor_por_cota": 4968.340384615384,
+      "valor_final": null,
+      "participantes": [
+        {
+          "nome": "ALFA PREVIDÊNCIA E VIDA S.A.",
+          "adesao": "SIM",
+          "cotas": 1,
+          "valor_inicial": 4968.340384615384,
+          "valor_final": 0,
+          "ajuste": -4968.340384615384
+        },
+        {
+          "nome": "NOW SEGUROS S.A.",
+          "adesao": "NÃO",
+          "cotas": 0,
+          "valor_inicial": 0,
+          "valor_final": 0,
+          "ajuste": 0
+        }
+      ]
+    },
+    "resumo": {
+      "ciclos": [
+        {
+          "ano": 1,
+          "numero": 1,
+          "medicao": 3477495,
+          "nf_rateio": null,
+          "nd_rateio": null,
+          "total_rateio": null,
+          "nf_empresas": null,
+          "nd_empresas": null,
+          "multa": null,
+          "nd_total": null,
+          "total_geral": null,
+          "tipo_ajuste": "Alfa",
+          "observacao": "Parcela entrada Alfa após faturamento/Cancelamento NF HDI"
+        },
+        {
+          "ano": 1,
+          "numero": 3,
+          "medicao": 2373909,
+          "nf_rateio": null,
+          "nd_rateio": null,
+          "total_rateio": null,
+          "nf_empresas": null,
+          "nd_empresas": null,
+          "multa": null,
+          "nd_total": 1282450.07,
+          "total_geral": null,
+          "tipo_ajuste": "Alfa",
+          "observacao": "Devolução parcela Alfa às participantes"
+        }
+      ]
+    }
+  }
+}
