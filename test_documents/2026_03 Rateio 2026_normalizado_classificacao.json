@@ -1,0 +1,293 @@
+{
+  "process": "rateio",
+  "process_label": "Rateio",
+  "score": 0.6842105263157895,
+  "required_coverage": 0.75,
+  "optional_coverage": 0.3333333333333333,
+  "field_evaluations": [
+    {
+      "field_path": "metadados.competencia",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.ano",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Ano extraído do nome do arquivo"
+    },
+    {
+      "field_path": "metadados.mes_vigente",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "'03 MAR'"
+    },
+    {
+      "field_path": "metadados.total_participantes",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Número de participantes pode ser contado"
+    },
+    {
+      "field_path": "quantum.participantes",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Contém participantes e suas informações no QUANTUM"
+    },
+    {
+      "field_path": "quantum.cenarios",
+      "required": false,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "rateio_oidf.valor_estimado",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "| Valor estimado | 322942.125 |"
+    },
+    {
+      "field_path": "rateio_oidf.total_cotas",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "| Total de cotas | 65 |"
+    },
+    {
+      "field_path": "rateio_oidf.participantes",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Participantes listados na aba Rateio OIDF"
+    },
+    {
+      "field_path": "resumo.ciclos",
+      "required": false,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "meses",
+      "required": false,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Contém várias abas mensais (01 JAN, 02 FEV, 03 MAR)"
+    }
+  ],
+  "reasoning": "Os dados da planilha fornecem informações suficientes sobre a aba 'Rateio OIDF' e a aba 'QUANTUM', permitindo preencher campos sobre participantes e valores associados. No entanto, a competência e o número total de participantes não estão claramente especificados na planilha. Os meses são bem definidos nas abas mensais, mas as informações detalhadas sobre os ciclos e cenários de quantificação estão ausentes.",
+  "process_scores": [
+    {
+      "process_key": "rateio",
+      "process_label": "Rateio",
+      "score": 0.6842105263157895,
+      "required_coverage": 0.75,
+      "optional_coverage": 0.3333333333333333,
+      "schema_results": [
+        {
+          "process_key": "rateio",
+          "schema_file": "SCHEMA_teste_rateio_v2.json",
+          "coverage_score": 0.6842105263157895,
+          "required_coverage": 0.75,
+          "optional_coverage": 0.3333333333333333,
+          "field_evaluations": [
+            {
+              "field_path": "metadados.competencia",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.ano",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Ano extraído do nome do arquivo"
+            },
+            {
+              "field_path": "metadados.mes_vigente",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "'03 MAR'"
+            },
+            {
+              "field_path": "metadados.total_participantes",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Número de participantes pode ser contado"
+            },
+            {
+              "field_path": "quantum.participantes",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Contém participantes e suas informações no QUANTUM"
+            },
+            {
+              "field_path": "quantum.cenarios",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "rateio_oidf.valor_estimado",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "| Valor estimado | 322942.125 |"
+            },
+            {
+              "field_path": "rateio_oidf.total_cotas",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "| Total de cotas | 65 |"
+            },
+            {
+              "field_path": "rateio_oidf.participantes",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Participantes listados na aba Rateio OIDF"
+            },
+            {
+              "field_path": "resumo.ciclos",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "meses",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Contém várias abas mensais (01 JAN, 02 FEV, 03 MAR)"
+            }
+          ],
+          "reasoning": "Os dados da planilha fornecem informações suficientes sobre a aba 'Rateio OIDF' e a aba 'QUANTUM', permitindo preencher campos sobre participantes e valores associados. No entanto, a competência e o número total de participantes não estão claramente especificados na planilha. Os meses são bem definidos nas abas mensais, mas as informações detalhadas sobre os ciclos e cenários de quantificação estão ausentes."
+        }
+      ]
+    },
+    {
+      "process_key": "medicao",
+      "process_label": "Medição",
+      "score": 0.0,
+      "required_coverage": 0.0,
+      "optional_coverage": 0.0,
+      "schema_results": [
+        {
+          "process_key": "medicao",
+          "schema_file": "SCHEMA_teste_medicao_v5.json",
+          "coverage_score": 0.0,
+          "required_coverage": 0.0,
+          "optional_coverage": 0.0,
+          "field_evaluations": [
+            {
+              "field_path": "metadados.titulo",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.descricao_geral",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.total_geral_orcado",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.orcado",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.realizado",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.delta",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.ciclos",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            }
+          ],
+          "reasoning": "Os dados da planilha não contém informações relevantes para preencher nenhum dos campos do schema JSON fornecido. Não há menção a valores orçados ou realizados, titulos, descrições ou detalhamentos necessários para a construção do relatório. Em suma, a planilha parece estar relacionada a um outro tipo de fiscalização ou auditoria, então todos os campos obrigatórios estão ausentes."
+        }
+      ]
+    }
+  ],
+  "summarized": true,
+  "metadata": {
+    "model": "gpt-4o-mini",
+    "base_url": "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/",
+    "schemas_loaded": {
+      "medicao": [
+        "SCHEMA_teste_medicao_v5.json"
+      ],
+      "rateio": [
+        "SCHEMA_teste_rateio_v2.json"
+      ]
+    },
+    "md_chars_original": 147225,
+    "md_chars_used": 2673,
+    "summarize_threshold": 100000,
+    "schemas_evaluated": 2,
+    "tokens": {
+      "input_total": 76720,
+      "output_total": 2288,
+      "grand_total": 79008
+    },
+    "source": {
+      "md_file": "2026_03 Rateio 2026_normalizado.md",
+      "md_size_kb": 152.4
+    }
+  }
+}

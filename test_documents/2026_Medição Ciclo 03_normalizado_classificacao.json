@@ -1,0 +1,272 @@
+{
+  "process": "medicao",
+  "process_label": "Medição",
+  "score": 0.6111111111111112,
+  "required_coverage": 0.6111111111111112,
+  "optional_coverage": 0.0,
+  "field_evaluations": [
+    {
+      "field_path": "metadados.titulo",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "ORÇADO X REALIZADO"
+    },
+    {
+      "field_path": "metadados.descricao_geral",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Estes números retratam o que foi efetivamente realizado nos meses de referência."
+    },
+    {
+      "field_path": "metadados.total_geral_orcado",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "TOTAL | 46473711.20"
+    },
+    {
+      "field_path": "metadados.resumo_periodo.orcado",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.resumo_periodo.realizado",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.resumo_periodo.delta",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.ciclos",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.itens_orcamentarios",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "COMPONENTES, SERVIÇOS"
+    }
+  ],
+  "reasoning": "A planilha contém informações diretas sobre o título, a descrição geral e o total orçado. Porém, os campos de resumo do período têm valores que podem ser inferidos, mas não estão explicitamente listados. Itens orçamentários importantes estão claramente descritos por nomes, mas a lista de ciclos e o saldo previsto para o próximo ano não possuem informações diretamente acessíveis na planilha.",
+  "process_scores": [
+    {
+      "process_key": "medicao",
+      "process_label": "Medição",
+      "score": 0.6111111111111112,
+      "required_coverage": 0.6111111111111112,
+      "optional_coverage": 0.0,
+      "schema_results": [
+        {
+          "process_key": "medicao",
+          "schema_file": "SCHEMA_teste_medicao_v5.json",
+          "coverage_score": 0.6111111111111112,
+          "required_coverage": 0.6111111111111112,
+          "optional_coverage": 0.0,
+          "field_evaluations": [
+            {
+              "field_path": "metadados.titulo",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "ORÇADO X REALIZADO"
+            },
+            {
+              "field_path": "metadados.descricao_geral",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Estes números retratam o que foi efetivamente realizado nos meses de referência."
+            },
+            {
+              "field_path": "metadados.total_geral_orcado",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "TOTAL | 46473711.20"
+            },
+            {
+              "field_path": "metadados.resumo_periodo.orcado",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.realizado",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.delta",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.ciclos",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "COMPONENTES, SERVIÇOS"
+            }
+          ],
+          "reasoning": "A planilha contém informações diretas sobre o título, a descrição geral e o total orçado. Porém, os campos de resumo do período têm valores que podem ser inferidos, mas não estão explicitamente listados. Itens orçamentários importantes estão claramente descritos por nomes, mas a lista de ciclos e o saldo previsto para o próximo ano não possuem informações diretamente acessíveis na planilha."
+        }
+      ]
+    },
+    {
+      "process_key": "rateio",
+      "process_label": "Rateio",
+      "score": 0.5333333333333333,
+      "required_coverage": 0.7,
+      "optional_coverage": 0.2,
+      "schema_results": [
+        {
+          "process_key": "rateio",
+          "schema_file": "SCHEMA_teste_rateio_v2.json",
+          "coverage_score": 0.5333333333333333,
+          "required_coverage": 0.7,
+          "optional_coverage": 0.2,
+          "field_evaluations": [
+            {
+              "field_path": "metadados.competencia",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Medição Ciclo 03-2026"
+            },
+            {
+              "field_path": "metadados.ano",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Medição Ciclo 03-2026"
+            },
+            {
+              "field_path": "metadados.mes_vigente",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Medição Ciclo 03-2026"
+            },
+            {
+              "field_path": "metadados.total_participantes",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.anomalias",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Nenhuma anomalia encontrada."
+            },
+            {
+              "field_path": "quantum",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "meses",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "rateio_oidf",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "resumo",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            }
+          ],
+          "reasoning": "Os dados da planilha permitem confirmar três campos obrigatórios: 'competencia', 'ano', e 'mes_vigente', com base na referência clara da Medição Ciclo 03-2026. O campo 'total_participantes' foi inferido pelo contexto, enquanto os demais campos obrigatórios e opcionais relevantes não foram encontrados."
+        }
+      ]
+    }
+  ],
+  "summarized": true,
+  "metadata": {
+    "model": "gpt-4o-mini",
+    "base_url": "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/",
+    "schemas_loaded": {
+      "medicao": [
+        "SCHEMA_teste_medicao_v5.json"
+      ],
+      "rateio": [
+        "SCHEMA_teste_rateio_v2.json"
+      ]
+    },
+    "md_chars_original": 127786,
+    "md_chars_used": 2118,
+    "summarize_threshold": 100000,
+    "schemas_evaluated": 2,
+    "tokens": {
+      "input_total": 60317,
+      "output_total": 1929,
+      "grand_total": 62246
+    },
+    "source": {
+      "md_file": "2026_Medição Ciclo 03_normalizado.md",
+      "md_size_kb": 132.1
+    }
+  }
+}

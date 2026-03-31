@@ -1,0 +1,2192 @@
+{
+  "metadados": {
+    "titulo": "Orçado X Realizado",
+    "descricao_geral": "Estes números retratam o que foi efetivamente realizado nos meses de referência, com exceção do mês atual que se refere à previsão para o próximo período. A explicação dos delta acumulado se dará em agendas do CDOI previstas para falar do tema.",
+    "total_geral_orcado": 46473711.203765385,
+    "resumo_periodo": {
+      "orcado": 11280094.969214391,
+      "realizado": 11294777.740914213,
+      "delta": 14682.771699821576,
+      "saldo_ano_seguinte": 35178933.462851174
+    },
+    "ciclos": [
+      {
+        "numero": "CICLO 01 - JAN",
+        "orcado": 3797816.484663667,
+        "medicao": 4015489.034999999,
+        "delta": 217672.55033633206
+      },
+      {
+        "numero": "CICLO 02 - FEV",
+        "orcado": 3556528.609884058,
+        "medicao": 3612949.715914213,
+        "delta": 56421.10603015497
+      },
+      {
+        "numero": "CICLO 03 - MAR",
+        "orcado": 3925749.8746666666,
+        "medicao": 3666338.9899999998,
+        "delta": -259410.88466666685
+      },
+      {
+        "numero": "CICLO 04 - ABR",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 05 - MAI",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 06 - JUN",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 07 - JUL",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 08 - AGO",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 09 - SET",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 10 - OUT",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 11 - NOV",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      },
+      {
+        "numero": "CICLO 12 - DEZ",
+        "orcado": 0,
+        "medicao": 0,
+        "delta": 0
+      }
+    ],
+    "itens_orcamentarios": [
+      {
+        "nome": "TOTAL",
+        "total_orcado": 46473711.203765385,
+        "resumo_periodo": {
+          "orcado": 11280094.969214391,
+          "realizado": 11294777.740914213,
+          "delta": 14682.771699821576,
+          "saldo_ano_seguinte": 35178933.462851174
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 3797816.484663667,
+            "medicao": 4015489.034999999,
+            "delta": 217672.55033633206
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 3556528.609884058,
+            "medicao": 3612949.715914213,
+            "delta": 56421.10603015497
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 3925749.8746666666,
+            "medicao": 3666338.9899999998,
+            "delta": -259410.88466666685
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "COMPONENTES",
+        "total_orcado": 32644551.62476539,
+        "resumo_periodo": {
+          "orcado": 9084574.05921439,
+          "realizado": 9145485.880914213,
+          "delta": 60911.82169982232,
+          "saldo_ano_seguinte": 24559339.903851174
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 2973653.204663667,
+            "medicao": 3215404.244999999,
+            "delta": 241751.04033633228
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 2868194.529884058,
+            "medicao": 2929379.2059142133,
+            "delta": 61184.67603015527
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 3242726.324666667,
+            "medicao": 3000702.4299999997,
+            "delta": -242023.8946666671
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "DIRETÓRIO DE PARTICIPANTES",
+        "total_orcado": 9196532,
+        "resumo_periodo": {
+          "orcado": 2299133,
+          "realizado": 2482193.8200000003,
+          "delta": 183060.8200000003,
+          "saldo_ano_seguinte": 6714338.18
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 766377.6666666666,
+            "medicao": 803517.96,
+            "delta": 37140.293333333335
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 766377.6666666666,
+            "medicao": 707127,
+            "delta": -59250.66666666663
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 766377.6666666666,
+            "medicao": 971548.8600000001,
+            "delta": 205171.19333333347
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SUSTENTAÇÃO",
+        "total_orcado": 9196532,
+        "resumo_periodo": {
+          "orcado": 2299133,
+          "realizado": 2482193.8200000003,
+          "delta": 183060.8200000003,
+          "saldo_ano_seguinte": 6714338.18
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 766377.6666666666,
+            "medicao": 803517.96,
+            "delta": 37140.293333333335
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 766377.6666666666,
+            "medicao": 707127,
+            "delta": -59250.66666666663
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 766377.6666666666,
+            "medicao": 971548.8600000001,
+            "delta": 205171.19333333347
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 01",
+            "orcado": 244020,
+            "medicao": 61005,
+            "delta": -183015
+          }
+        ],
+        "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização no valor orçado e montante não repassado no ciclo 02-26. Há previsão de contemplar a nacionalização a partir do ciclo 07.",
+        "itens": [
+          {
+            "nome": "SUSTENTAÇÃO",
+            "total_orcado": 1864000,
+            "resumo_periodo": {
+              "orcado": 1864000,
+              "realizado": 1728654.4,
+              "delta": -143345.6,
+              "saldo_ano_seguinte": 0
+            },
+            "ciclos": [],
+            "detalhamento_diferencas": "Linha variável conforme o volume de horas mensais. A alocação de recursos ocorrerá de forma gradual, sendo o primeiro mês dedicado ao planejamento, estruturação e organização das atividades.",
+            "fornecedores": "MJV",
+            "subitens": []
+          }
+        ],
+        "fornecedores": "DATAGROUP"
+      },
+      {
+        "nome": "MOTOR DE CONFORMIDADE",
+        "total_orcado": 8436196,
+        "resumo_periodo": {
+          "orcado": 2109049,
+          "realizado": 2191281.9,
+          "delta": 82232.8999999999,
+          "saldo_ano_seguinte": 6244914.1
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 703016.3333333334,
+            "medicao": 719289.86,
+            "delta": 16273.526666666614
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 703016.3333333334,
+            "medicao": 620014.86,
+            "delta": -83001.47333333339
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 703016.3333333334,
+            "medicao": 851977.18,
+            "delta": 148960.84666666668
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "RECURSOS N2",
+        "total_orcado": 4328913,
+        "resumo_periodo": {
+          "orcado": 1059450,
+          "realizado": 1060274.16,
+          "delta": 824.1599999999162,
+          "saldo_ano_seguinte": 3268638.84
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SUPORTE N2",
+        "total_orcado": 4328913,
+        "resumo_periodo": {
+          "orcado": 1059450,
+          "realizado": 1060274.16,
+          "delta": 824.1599999999162,
+          "saldo_ano_seguinte": 3268638.84
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 353150,
+            "medicao": 353424.72,
+            "delta": 274.71999999997206
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA que teve resultado maior que o previsto.",
+        "itens": []
+      },
+      {
+        "nome": "SQUAD HUB",
+        "total_orcado": 3951879.5652173916,
+        "resumo_periodo": {
+          "orcado": 958383.5652173914,
+          "realizado": 995944,
+          "delta": 37560.434782608645,
+          "saldo_ano_seguinte": 2955935.5652173916
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 341218,
+            "medicao": 328024,
+            "delta": -13194
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 264989.5652173913,
+            "medicao": 373352,
+            "delta": 108362.4347826087
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 352176,
+            "medicao": 294568,
+            "delta": -57608
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "CERTIFICADOS ICP PARA MOP",
+        "total_orcado": 5000,
+        "resumo_periodo": {
+          "orcado": 5000,
+          "realizado": 0,
+          "delta": -5000,
+          "saldo_ano_seguinte": 5000
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "A adoção da certificação FAPI para o MOP encontra-se em fase de reavaliação de viabilidade técnica e necessidade pelo GT de Tecnologia.Previsão de conclusão da viabilidade técnica: 27/02.",
+        "itens": []
+      },
+      {
+        "nome": "CERTIFICAÇÕES FAPI PARA MOP",
+        "total_orcado": 24869.5652173913,
+        "resumo_periodo": {
+          "orcado": 24869.565217391304,
+          "realizado": 0,
+          "delta": -24869.565217391304,
+          "saldo_ano_seguinte": 24869.5652173913
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "A adoção da certificação FAPI para o MOP encontra-se em fase de reavaliação de viabilidade técnica e necessidade pelo GT de Tecnologia.Previsão de conclusão da viabilidade técnica: 27/02.",
+        "itens": []
+      },
+      {
+        "nome": "PCM E PORTAIS (INSTITUCIONAL, DESENVOLVEDOR E CHATBOT) - SUSTENTAÇÃO",
+        "total_orcado": 2044280,
+        "resumo_periodo": {
+          "orcado": 483952,
+          "realizado": 509815,
+          "delta": 25863,
+          "saldo_ano_seguinte": 1534465
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 175224,
+            "medicao": 170567,
+            "delta": -4657
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 125160,
+            "medicao": 194584,
+            "delta": 69424
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 183568,
+            "medicao": 144664,
+            "delta": -38904
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "Linha variável de acordo com horas/mês.",
+        "itens": []
+      },
+      {
+        "nome": "MOP - SUSTENTAÇÃO",
+        "total_orcado": 1877730,
+        "resumo_periodo": {
+          "orcado": 444562,
+          "realizado": 486129,
+          "delta": 41567,
+          "saldo_ano_seguinte": 1391601
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 160994,
+            "medicao": 157457,
+            "delta": -3537
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 114960,
+            "medicao": 178768,
+            "delta": 63808
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 168608,
+            "medicao": 149904,
+            "delta": -18704
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "Linha variável de acordo com horas/mês.",
+        "itens": []
+      },
+      {
+        "nome": "RECURSOS INFRA E DEVOPS",
+        "total_orcado": 2549153.76,
+        "resumo_periodo": {
+          "orcado": 596137.44,
+          "realizado": 524165.95999999996,
+          "delta": -71971.47999999998,
+          "saldo_ano_seguinte": 2024987.8
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 201917.52000000002,
+            "medicao": 187649.91999999998,
+            "delta": -14267.600000000035
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 182687.28,
+            "medicao": 169886.15999999997,
+            "delta": -12801.120000000024
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 211532.64,
+            "medicao": 166629.88,
+            "delta": -44902.76000000001
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "INCIDENT MANAGER, CHANGE MANAGEMENT E AGILISTA",
+        "total_orcado": 1026104.48,
+        "resumo_periodo": {
+          "orcado": 239959.84,
+          "realizado": 222929.95999999996,
+          "delta": -17029.880000000034,
+          "saldo_ano_seguinte": 803174.52
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 81276.72,
+            "medicao": 76454.4,
+            "delta": -4822.320000000007
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 73536.07999999999,
+            "medicao": 79895.76,
+            "delta": 6359.680000000008
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 85147.04000000001,
+            "medicao": 66579.8,
+            "delta": -18567.240000000005
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "Linha variável de acordo com horas/mês.",
+        "itens": []
+      },
+      {
+        "nome": "SUSTENTAÇÃO INFRA",
+        "total_orcado": 1523049.28,
+        "resumo_periodo": {
+          "orcado": 356177.6,
+          "realizado": 301236,
+          "delta": -54941.59999999998,
+          "saldo_ano_seguinte": 1221813.28
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 120640.8,
+            "medicao": 111195.52,
+            "delta": -9445.279999999999
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 109151.20000000001,
+            "medicao": 89990.4,
+            "delta": -19160.800000000017
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 126385.6,
+            "medicao": 100050.08,
+            "delta": -26335.520000000004
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": "Linha variável de acordo com horas/mês.",
+        "itens": []
+      },
+      {
+        "nome": "JORNADAS",
+        "total_orcado": 1864000,
+        "resumo_periodo": {
+          "orcado": 426000,
+          "realizado": 135345.6,
+          "delta": -290654.4,
+          "saldo_ano_seguinte": 1728654.4
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 142000,
+            "medicao": 105096.96,
+            "delta": -36903.03999999999
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 142000,
+            "medicao": 0,
+            "delta": -142000
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 142000,
+            "medicao": 30248.64,
+            "delta": -111751.36
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 05 - MAI",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 06 - JUN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 07 - JUL",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 08 - AGO",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 09 - SET",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 10 - OUT",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 11 - NOV",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 12 - DEZ",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SERVIÇOS E INFRAESTRUTURA CLOUD PARA DR",
+        "total_orcado": 190000,
+        "resumo_periodo": {
+          "orcado": 190000,
+          "realizado": 190000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Os Serviços e Infraestrutura Cloud para DR serão contratados no modelo pay as you go. A entrada em operação ocorrerá de forma cadenciada, conforme a ativação progressiva dos serviços, com previsão de início a partir de agosto 2026",
+        "itens": [],
+        "fornecedores": "MICROSOFT"
+      },
+      {
+        "nome": "SERVIÇOS E APLICAÇÃO CLOUD",
+        "total_orcado": 2421270,
+        "resumo_periodo": {
+          "orcado": 2421270,
+          "realizado": 1983289.1600000001,
+          "delta": -438980.83999999997,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Orçamento estimado para serviços em nuvem de infraestrutura. Os recursos provisionados são baseados em modelo de cobrança sob demanda/volumetria",
+        "fornecedores": "MICROSOFT - AZURE",
+        "itens": []
+      },
+      {
+        "nome": "LICENÇAS",
+        "total_orcado": 874400,
+        "resumo_periodo": {
+          "orcado": 874400,
+          "realizado": 506837.1240857864,
+          "delta": -367562.8759142136,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 320166.938608,
+            "medicao": 79472.184,
+            "delta": -240694.754608
+          },
+          {
+            "numero": "CICLO 02",
+            "orcado": 275628.638608,
+            "medicao": 26490.728,
+            "delta": -249137.910608
+          },
+          {
+            "numero": "CICLO 03",
+            "orcado": 26490.728,
+            "medicao": 14758.77,
+            "delta": -11731.958
+          },
+          {
+            "numero": "CICLO 04",
+            "orcado": 26490.728,
+            "medicao": 15981.39,
+            "delta": -10509.338
+          }
+        ],
+        "detalhamento_diferencas": "",
+        "fornecedores": null,
+        "itens": []
+      },
+      {
+        "nome": "MICROSOFT DEFENDER FOR OFFICE 365",
+        "total_orcado": 14000,
+        "resumo_periodo": {
+          "orcado": 14000,
+          "realizado": 13285.62,
+          "delta": -714.38,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Provisionamento de recursos para contratação das Licenças Microsoft em modelo de contratação pay as you go. Tema será pauta da reunião do CDOI do dia com previsão de contratação em março de 2026",
+        "fornecedores": "MICROSOFT",
+        "itens": []
+      },
+      {
+        "nome": "MICROSOFT DEFENDER FOR ENDPOINT PLAN 2",
+        "total_orcado": 28800,
+        "resumo_periodo": {
+          "orcado": 28800,
+          "realizado": 28767.63,
+          "delta": -32.37,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Provisionamento de recursos para contratação das Licenças Microsoft em modelo de contratação pay as you go. Tema será pauta da reunião do CDOI do dia com previsão de contratação em março de 2026",
+        "fornecedores": "MICROSOFT",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO GITHUB ADVANCED SECURITY",
+        "total_orcado": 140000,
+        "resumo_periodo": {
+          "orcado": 140000,
+          "realizado": 39301.83163093064,
+          "delta": -100698.16836906936,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Provisionamento realizado no ciclo 02-26, R$100.698,17, com a cotação do dólar de R$ 5,3798 (16/01/2025) e tributação aplicável. Diferença cambial será aplicada na medição posterior a realização do pagamento",
+        "fornecedores": "GITHUB",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO TENABLE",
+        "total_orcado": 145000,
+        "resumo_periodo": {
+          "orcado": 145000,
+          "realizado": 0,
+          "delta": -145000,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Licenciamento em modelo de subscrição anual, com próxima renovação prevista para julho de 2026",
+        "fornecedores": "DROPREAL",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO FERRAMENTA ASSINATURA DIGITAL",
+        "total_orcado": 15000,
+        "resumo_periodo": {
+          "orcado": 15000,
+          "realizado": 15000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Contratação será revisada pelo GT de Segurança conforme deliberação em CDOI em 23/01/2026 - Memorando 006/2026",
+        "fornecedores": null,
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO MICROSOFT 365 - GOVERNANÇA",
+        "total_orcado": 44000,
+        "resumo_periodo": {
+          "orcado": 44000,
+          "realizado": 35874.32,
+          "delta": -8125.68,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Itens tecnológicos tem atualização de necessidades, otimização e negociação sistemática, com isso algumas linhas orçamentárias são utilizadas de forma divergente ao previsto",
+        "fornecedores": "MICROSOFT  INGRAM",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO - SERVIÇOS DE IA",
+        "total_orcado": 36000,
+        "resumo_periodo": {
+          "orcado": 36000,
+          "realizado": 36000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Licenças em modelo de contratação pay as you go em análise e discussão no GT de Tecnologia. Previsão de contratação até Abril de 2026",
+        "fornecedores": "MICROSOFT",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO ATLASSIAN",
+        "total_orcado": 70000,
+        "resumo_periodo": {
+          "orcado": 70000,
+          "realizado": 0,
+          "delta": -70000,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Licenciamento em modelo de subscrição anual, com próxima renovação prevista para junho de 2026",
+        "fornecedores": "ATLASSIAN",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO GITHUB ENTERPRISE",
+        "total_orcado": 80000,
+        "resumo_periodo": {
+          "orcado": 80000,
+          "realizado": 30204.20245485581,
+          "delta": -49795.79754514419,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Provisionamento realizado no ciclo 02-26, R$49.796,80, com a cotação do dólar de R$ 5,3798 (16/01/2025) e tributação aplicável. Diferença cambial será aplicada na medição posterior a realização do pagamento",
+        "fornecedores": "GITHUB",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO DYNATRACE",
+        "total_orcado": 232000,
+        "resumo_periodo": {
+          "orcado": 232000,
+          "realizado": 0,
+          "delta": -232000,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": "DYNATRACE",
+        "itens": []
+      },
+      {
+        "nome": "LICENCIAMENTO GPT MAKER",
+        "total_orcado": 12000,
+        "resumo_periodo": {
+          "orcado": 12000,
+          "realizado": 10809,
+          "delta": -1191,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "Assinatura realizada até o momento tem custo inferior ao previsto",
+        "fornecedores": "GPTMAKER",
+        "itens": []
+      },
+      {
+        "nome": "PROGRAMA INTEGRADO DE SEGURANÇA",
+        "total_orcado": 1491275.7,
+        "resumo_periodo": {
+          "orcado": 1491275.7,
+          "realizado": 901454.7749999999,
+          "delta": -589820.925,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": null,
+        "itens": []
+      },
+      {
+        "nome": "SUSTENTAÇÃO (CONTRATO DROPREAL)",
+        "total_orcado": 966275.7,
+        "resumo_periodo": {
+          "orcado": 966275.7,
+          "realizado": 726425.7,
+          "delta": -239850,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": "DROPREAL",
+        "itens": []
+      },
+      {
+        "nome": "ORDENS DE SERVIÇO",
+        "total_orcado": 150000,
+        "resumo_periodo": {
+          "orcado": 150000,
+          "realizado": 122971.2,
+          "delta": -271028.8,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": "DROPREAL",
+        "itens": []
+      },
+      {
+        "nome": "AFILIAÇÃO OIDF",
+        "total_orcado": 351000,
+        "resumo_periodo": {
+          "orcado": 351000,
+          "realizado": 28057.875,
+          "delta": -322942.125,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": "OIDF",
+        "itens": []
+      },
+      {
+        "nome": "EVENTOS DE CYBERSEGURANÇA",
+        "total_orcado": 24000,
+        "resumo_periodo": {
+          "orcado": 24000,
+          "realizado": 24000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": null,
+        "itens": []
+      },
+      {
+        "nome": "SERVICE DESK",
+        "total_orcado": 876924.1195479999,
+        "resumo_periodo": {
+          "orcado": 876924.1195479999,
+          "realizado": 698081.7895480001,
+          "delta": -178842.32999999996,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [],
+        "detalhamento_diferencas": "",
+        "fornecedores": null,
+        "itens": []
+      },
+      {
+        "nome": "PLATAFORMA DE DISPUTAS",
+        "total_orcado": 244020,
+        "resumo_periodo": {
+          "orcado": 244020,
+          "realizado": 61005,
+          "delta": -183015,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 244020,
+            "medicao": 61005,
+            "delta": -183015
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "PRIVACIDADE DE DADOS",
+        "total_orcado": 139386.48,
+        "resumo_periodo": {
+          "orcado": 139386.48,
+          "realizado": 34476,
+          "delta": -104910.48,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 139386.48,
+            "medicao": 34476,
+            "delta": -104910.48
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "DPO AS A SERVICE",
+        "total_orcado": 139386.48,
+        "resumo_periodo": {
+          "orcado": 139386.48,
+          "realizado": 34476,
+          "delta": -104910.48,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 139386.48,
+            "medicao": 34476,
+            "delta": -104910.48
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "FVP",
+        "total_orcado": 5000,
+        "resumo_periodo": {
+          "orcado": 5000,
+          "realizado": 5000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 5000,
+            "medicao": 5000,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "CERTIFICADOS ICP",
+        "total_orcado": 5000,
+        "resumo_periodo": {
+          "orcado": 5000,
+          "realizado": 5000,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 5000,
+            "medicao": 5000,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "MOCK OPIN",
+        "total_orcado": 404514,
+        "resumo_periodo": {
+          "orcado": 404514,
+          "realizado": 99000,
+          "delta": -305514,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 404514,
+            "medicao": 99000,
+            "delta": -305514
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SERVIÇOS",
+        "total_orcado": 12917910.34,
+        "resumo_periodo": {
+          "orcado": 12917910.34,
+          "realizado": 2195520.91,
+          "delta": -10722389.43,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 12917910.34,
+            "medicao": 2195520.91,
+            "delta": -10722389.43
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SECRETARIADO",
+        "total_orcado": 6026463.48,
+        "resumo_periodo": {
+          "orcado": 6026463.48,
+          "realizado": 1490592,
+          "delta": -4531871.48,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 6026463.48,
+            "medicao": 1490592,
+            "delta": -4531871.48
+          }
+        ],
+        "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA que teve resultado maior que o previsto",
+        "itens": []
+      },
+      {
+        "nome": "RECURSOS DEDICADOS",
+        "total_orcado": 1751954.66,
+        "resumo_periodo": {
+          "orcado": 1751954.66,
+          "realizado": 431349.70999999996,
+          "delta": -1324604.95,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 1751954.66,
+            "medicao": 431349.70999999996,
+            "delta": -1324604.95
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "CONSELHEIRO INDEPENDENTE",
+        "total_orcado": 271570.7,
+        "resumo_periodo": {
+          "orcado": 271570.7,
+          "realizado": 66483.47,
+          "delta": -204087.23,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 271570.7,
+            "medicao": 66483.47,
+            "delta": -204087.23
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "CTO - TECNOLOGIA E OPERAÇÕES",
+        "total_orcado": 1480383.96,
+        "resumo_periodo": {
+          "orcado": 1480383.96,
+          "realizado": 364866.24,
+          "delta": -1115517.72,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 1480383.96,
+            "medicao": 364866.24,
+            "delta": -1115517.72
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "ASSISTÊNCIAS",
+        "total_orcado": 534350,
+        "resumo_periodo": {
+          "orcado": 534350,
+          "realizado": 106100,
+          "delta": -428250,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 534350,
+            "medicao": 106100,
+            "delta": -428250
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "JURÍDICO",
+        "total_orcado": 210850,
+        "resumo_periodo": {
+          "orcado": 210850,
+          "realizado": 25850,
+          "delta": -185000,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 210850,
+            "medicao": 25850,
+            "delta": -185000
+          }
+        ],
+        "detalhamento_diferencas": "Provisão de recursos para contratação a contratação de assessoria jurídica para avaliação e revisão do contrato de nacionalização da Raidiam. Tema será pautado na agenda de CDOI do dia 27/02/2026.",
+        "itens": []
+      },
+      {
+        "nome": "COMUNICAÇÃO",
+        "total_orcado": 323500,
+        "resumo_periodo": {
+          "orcado": 323500,
+          "realizado": 80250,
+          "delta": -243250,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 323500,
+            "medicao": 80250,
+            "delta": -243250
+          }
+        ],
+        "detalhamento_diferencas": "Recursos destinados para serviços de clipping, redação e redes sociais",
+        "itens": []
+      },
+      {
+        "nome": "EVENTOS",
+        "total_orcado": 145000,
+        "resumo_periodo": {
+          "orcado": 145000,
+          "realizado": 36250,
+          "delta": -108750,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 145000,
+            "medicao": 36250,
+            "delta": -108750
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "REUNIÕES",
+        "total_orcado": 80000,
+        "resumo_periodo": {
+          "orcado": 80000,
+          "realizado": 20000,
+          "delta": -60000,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 80000,
+            "medicao": 20000,
+            "delta": -60000
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "OUTROS",
+        "total_orcado": 5000,
+        "resumo_periodo": {
+          "orcado": 5000,
+          "realizado": 1250,
+          "delta": -3750,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 5000,
+            "medicao": 1250,
+            "delta": -3750
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "SEGUROS",
+        "total_orcado": 131229.2,
+        "resumo_periodo": {
+          "orcado": 131229.2,
+          "realizado": 131229.2,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 131229.2,
+            "medicao": 131229.2,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "D&O",
+        "total_orcado": 131229.2,
+        "resumo_periodo": {
+          "orcado": 131229.2,
+          "realizado": 131229.2,
+          "delta": 0,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 131229.2,
+            "medicao": 131229.2,
+            "delta": 0
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      },
+      {
+        "nome": "CONTINGÊNCIA",
+        "total_orcado": 911249.239,
+        "resumo_periodo": {
+          "orcado": 911249.239,
+          "realizado": 0,
+          "delta": -911249.239,
+          "saldo_ano_seguinte": 0
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01",
+            "orcado": 911249.239,
+            "medicao": 0,
+            "delta": -911249.239
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": []
+      }
+    ]
+  }
+}

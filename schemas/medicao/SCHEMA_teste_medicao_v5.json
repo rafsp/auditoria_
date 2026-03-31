@@ -1,0 +1,550 @@
+{
+  "metadados": {
+    "titulo": {
+      "type": "string",
+      "descricao": "Título principal do documento ou relatório"
+    },
+    "descricao_geral": {
+      "type": "string",
+      "descricao": "Descrição geral explicando o conteúdo e contexto do relatório"
+    },
+    "total_geral_orcado": {
+      "type": "number",
+      "descricao": "Valor total orçado para o período"
+    },
+    "resumo_periodo": {
+      "orcado": {
+        "type": "number",
+        "descricao": "Valor orçado no período de referência"
+      },
+      "realizado": {
+        "type": "number",
+        "descricao": "Valor efetivamente realizado no período"
+      },
+      "delta": {
+        "type": "number",
+        "descricao": "Diferença entre o valor realizado e o orçado"
+      },
+      "saldo_ano_seguinte": {
+        "type": "number",
+        "descricao": "Saldo previsto para o próximo ano"
+      }
+    },
+    "ciclos": {
+      "type": "array",
+      "descricao": "Lista de todos os ciclos presentes na planilha (ex: CICLO 01 = JAN, CICLO 02 = FEV...). Extraia TODOS os ciclos visíveis, não apenas o primeiro.",
+      "items": {
+        "numero": {
+          "type": "string",
+          "descricao": "Identificador do ciclo conforme aparece na planilha (ex: 'CICLO 01', 'CICLO 02'). Use o mês associado como label se disponível (ex: 'CICLO 01 - JAN')."
+        },
+        "orcado": {
+          "type": "number",
+          "descricao": "Valor orçado para o ciclo"
+        },
+        "medicao": {
+          "type": "number",
+          "descricao": "Valor medido ou realizado no ciclo. Pode aparecer como MEDIÇÃO ou REALIZADO conforme o ciclo."
+        },
+        "delta": {
+          "type": "number",
+          "descricao": "Diferença entre medição e orçamento no ciclo. Valores #REF! devem ser registrados como null."
+        }
+      }
+    },
+    "itens_orcamentarios": {
+      "type": "array",
+      "descricao": "Lista de grupos orçamentários de primeiro nível (ex: COMPONENTES, SERVIÇOS, CONTINGÊNCIA). Linhas em MAIÚSCULAS ou sem marcador 'fixo' na coluna de tipo.",
+      "items": {
+        "nome": {
+          "type": "string",
+          "descricao": "Nome do grupo orçamentário (geralmente em maiúsculas)"
+        },
+        "total_orcado": {
+          "type": "number",
+          "descricao": "Valor total orçado para o grupo"
+        },
+        "resumo_periodo": {
+          "orcado": {
+            "type": "number"
+          },
+          "realizado": {
+            "type": "number"
+          },
+          "delta": {
+            "type": "number"
+          },
+          "saldo_ano_seguinte": {
+            "type": "number"
+          }
+        },
+        "ciclos": {
+          "type": "array",
+          "descricao": "Todos os ciclos do grupo. Mesma estrutura do ciclos raiz. Valores #REF! = null.",
+          "items": {
+            "numero": {
+              "type": "string"
+            },
+            "orcado": {
+              "type": "number"
+            },
+            "medicao": {
+              "type": "number"
+            },
+            "delta": {
+              "type": "number"
+            }
+          }
+        },
+        "detalhamento_diferencas": {
+          "type": "string",
+          "descricao": "Texto da coluna 'Detalhamento das linhas com diferenças para este Ciclo' para o grupo"
+        },
+        "itens": {
+          "type": "array",
+          "descricao": "Itens de segundo nível dentro do grupo (ex: Componente A, Serviço A). Linhas SEM marcador 'fixo' e sem ser o cabeçalho do grupo.",
+          "items": {
+            "nome": {
+              "type": "string"
+            },
+            "total_orcado": {
+              "type": "number"
+            },
+            "resumo_periodo": {
+              "orcado": {
+                "type": "number"
+              },
+              "realizado": {
+                "type": "number"
+              },
+              "delta": {
+                "type": "number"
+              },
+              "saldo_ano_seguinte": {
+                "type": "number"
+              }
+            },
+            "ciclos": {
+              "type": "array",
+              "descricao": "Todos os ciclos do item. Valores #REF! = null.",
+              "items": {
+                "numero": {
+                  "type": "string"
+                },
+                "orcado": {
+                  "type": "number"
+                },
+                "medicao": {
+                  "type": "number"
+                },
+                "delta": {
+                  "type": "number"
+                }
+              }
+            },
+            "detalhamento_diferencas": {
+              "type": "string"
+            },
+            "fornecedores": {
+              "type": "string",
+              "descricao": "Conteúdo da coluna 'Fornecedores' para o item, quando presente"
+            },
+            "subitens": {
+              "type": "array",
+              "descricao": "Linhas de custo fixo vinculadas ao item pai. Na planilha, aparecem imediatamente abaixo do item e têm o marcador 'fixo' na primeira coluna.",
+              "items": {
+                "nome": {
+                  "type": "string"
+                },
+                "total_orcado": {
+                  "type": "number"
+                },
+                "resumo_periodo": {
+                  "orcado": {
+                    "type": "number"
+                  },
+                  "realizado": {
+                    "type": "number"
+                  },
+                  "delta": {
+                    "type": "number"
+                  },
+                  "saldo_ano_seguinte": {
+                    "type": "number"
+                  }
+                },
+                "ciclos": {
+                  "type": "array",
+                  "items": {
+                    "numero": {
+                      "type": "string"
+                    },
+                    "orcado": {
+                      "type": "number"
+                    },
+                    "medicao": {
+                      "type": "number"
+                    },
+                    "delta": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "detalhamento_diferencas": {
+                  "type": "string"
+                },
+                "fornecedores": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exemplo": {
+    "_instrucoes_hierarquia": [
+      "Grupos de 1º nível: linhas em MAIÚSCULAS (COMPONENTES, SERVIÇOS, CONTINGÊNCIA). São exatamente 3.",
+      "Itens de 2º nível: linhas em Title Case logo abaixo do grupo (Diretório de Participantes, Motor de Conformidade, Recursos N2, etc.). NÃO elevá-los a grupo de 1º nível.",
+      "Subitens de 3º nível: linhas com marcador 'fixo' na 1ª coluna, imediatamente após o item pai.",
+      "Ciclos futuros sem medição (valores zerados na planilha) → orcado/medicao/delta = null"
+    ],
+    "titulo": "ORÇADO X REALIZADO",
+    "descricao_geral": "Estes números retratam o que foi efetivamente realizado nos meses de referência.",
+    "total_geral_orcado": 46473711.2,
+    "resumo_periodo": {
+      "orcado": 11280094.97,
+      "realizado": 11294777.74,
+      "delta": 14682.77,
+      "saldo_ano_seguinte": 35178933.46
+    },
+    "ciclos": [
+      {
+        "numero": "CICLO 01 - JAN",
+        "orcado": 3797816.48,
+        "medicao": 4015489.03,
+        "delta": 217672.55
+      },
+      {
+        "numero": "CICLO 02 - FEV",
+        "orcado": 3556528.61,
+        "medicao": 3612949.72,
+        "delta": 56421.11
+      },
+      {
+        "numero": "CICLO 03 - MAR",
+        "orcado": 3925749.87,
+        "medicao": 3666338.99,
+        "delta": -259410.88
+      },
+      {
+        "numero": "CICLO 04 - ABR",
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      }
+    ],
+    "itens_orcamentarios": [
+      {
+        "nome": "COMPONENTES",
+        "_nota": "Grupo de 1º nível. Itens de 2º nível: Diretório de Participantes, Motor de Conformidade, Recursos N2, Squad Hub, etc.",
+        "total_orcado": 32644551.62,
+        "resumo_periodo": {
+          "orcado": 9084574.06,
+          "realizado": 9145485.88,
+          "delta": 60911.82,
+          "saldo_ano_seguinte": 24559339.9
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 2973653.2,
+            "medicao": 3215404.24,
+            "delta": 241751.04
+          },
+          {
+            "numero": "CICLO 02 - FEV",
+            "orcado": 2868194.53,
+            "medicao": 2929379.21,
+            "delta": 61184.68
+          },
+          {
+            "numero": "CICLO 03 - MAR",
+            "orcado": 3242726.32,
+            "medicao": 3000702.43,
+            "delta": -242023.89
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": null,
+            "medicao": null,
+            "delta": null
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": [
+          {
+            "nome": "Diretório de Participantes",
+            "_nota": "Item de 2º nível (Title Case). NÃO é grupo de 1º nível.",
+            "total_orcado": 9196532,
+            "resumo_periodo": {
+              "orcado": 2299133,
+              "realizado": 2482193.82,
+              "delta": 183060.82,
+              "saldo_ano_seguinte": 6714338.18
+            },
+            "ciclos": [
+              {
+                "numero": "CICLO 01 - JAN",
+                "orcado": 766377.67,
+                "medicao": 803517.96,
+                "delta": 37140.29
+              },
+              {
+                "numero": "CICLO 02 - FEV",
+                "orcado": 766377.67,
+                "medicao": 707127.0,
+                "delta": -59250.67
+              },
+              {
+                "numero": "CICLO 03 - MAR",
+                "orcado": 766377.67,
+                "medicao": 971548.86,
+                "delta": 205171.19
+              },
+              {
+                "numero": "CICLO 04 - ABR",
+                "orcado": null,
+                "medicao": null,
+                "delta": null
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "_nota": "Subitem de 3º nível: marcador 'fixo' na 1ª coluna, logo após Diretório de Participantes",
+                "total_orcado": 9196532,
+                "resumo_periodo": {
+                  "orcado": 2299133,
+                  "realizado": 2482193.82,
+                  "delta": 183060.82,
+                  "saldo_ano_seguinte": 6714338.18
+                },
+                "ciclos": [
+                  {
+                    "numero": "CICLO 01 - JAN",
+                    "orcado": 766377.67,
+                    "medicao": 803517.96,
+                    "delta": 37140.29
+                  },
+                  {
+                    "numero": "CICLO 04 - ABR",
+                    "orcado": null,
+                    "medicao": null,
+                    "delta": null
+                  }
+                ],
+                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização no valor orçado.",
+                "fornecedores": "RAIDIAM"
+              }
+            ]
+          },
+          {
+            "nome": "Motor de Conformidade",
+            "total_orcado": 8436196,
+            "resumo_periodo": {
+              "orcado": 2109049,
+              "realizado": 2191281.9,
+              "delta": 82232.9,
+              "saldo_ano_seguinte": 6244914.1
+            },
+            "ciclos": [
+              {
+                "numero": "CICLO 01 - JAN",
+                "orcado": 703016.33,
+                "medicao": 719289.86,
+                "delta": 16273.53
+              },
+              {
+                "numero": "CICLO 04 - ABR",
+                "orcado": null,
+                "medicao": null,
+                "delta": null
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": 8436196,
+                "resumo_periodo": {
+                  "orcado": 2109049,
+                  "realizado": 2191281.9,
+                  "delta": 82232.9,
+                  "saldo_ano_seguinte": 6244914.1
+                },
+                "ciclos": [
+                  {
+                    "numero": "CICLO 01 - JAN",
+                    "orcado": 703016.33,
+                    "medicao": 719289.86,
+                    "delta": 16273.53
+                  },
+                  {
+                    "numero": "CICLO 04 - ABR",
+                    "orcado": null,
+                    "medicao": null,
+                    "delta": null
+                  }
+                ],
+                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização.",
+                "fornecedores": "RAIDIAM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "SERVIÇOS",
+        "_nota": "Grupo de 1º nível. Itens de 2º nível: Secretariado, Recursos Dedicados, Assessorias, etc.",
+        "total_orcado": 12917910.34,
+        "resumo_periodo": {
+          "orcado": 2195520.91,
+          "realizado": 2149291.86,
+          "delta": -46229.05,
+          "saldo_ano_seguinte": 9708344.32
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 824163.28,
+            "medicao": 800084.79,
+            "delta": -24078.49
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": null,
+            "medicao": null,
+            "delta": null
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": [
+          {
+            "nome": "Secretariado",
+            "total_orcado": 6026463.48,
+            "resumo_periodo": {
+              "orcado": 1490592,
+              "realizado": 1493050.71,
+              "delta": 2458.71,
+              "saldo_ano_seguinte": 4533412.77
+            },
+            "ciclos": [
+              {
+                "numero": "CICLO 01 - JAN",
+                "orcado": 496864,
+                "medicao": 497683.57,
+                "delta": 819.57
+              },
+              {
+                "numero": "CICLO 04 - ABR",
+                "orcado": null,
+                "medicao": null,
+                "delta": null
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Secretariado",
+                "total_orcado": 6026463.48,
+                "resumo_periodo": {
+                  "orcado": 1490592,
+                  "realizado": 1493050.71,
+                  "delta": 2458.71,
+                  "saldo_ano_seguinte": 4533412.77
+                },
+                "ciclos": [
+                  {
+                    "numero": "CICLO 01 - JAN",
+                    "orcado": 496864,
+                    "medicao": 497683.57,
+                    "delta": 819.57
+                  },
+                  {
+                    "numero": "CICLO 04 - ABR",
+                    "orcado": null,
+                    "medicao": null,
+                    "delta": null
+                  }
+                ],
+                "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA.",
+                "fornecedores": "PEERS"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "CONTINGÊNCIA",
+        "_nota": "Grupo de 1º nível. Item de 2º nível: Necessidades adicionais projeto.",
+        "total_orcado": 911249.24,
+        "resumo_periodo": {
+          "orcado": 0,
+          "realizado": 0,
+          "delta": 0,
+          "saldo_ano_seguinte": 911249.24
+        },
+        "ciclos": [
+          {
+            "numero": "CICLO 01 - JAN",
+            "orcado": 0,
+            "medicao": 0,
+            "delta": 0
+          },
+          {
+            "numero": "CICLO 04 - ABR",
+            "orcado": null,
+            "medicao": null,
+            "delta": null
+          }
+        ],
+        "detalhamento_diferencas": null,
+        "itens": [
+          {
+            "nome": "Necessidades adicionais projeto",
+            "total_orcado": 911249.24,
+            "resumo_periodo": {
+              "orcado": 0,
+              "realizado": 0,
+              "delta": 0,
+              "saldo_ano_seguinte": 911249.24
+            },
+            "ciclos": [
+              {
+                "numero": "CICLO 01 - JAN",
+                "orcado": 0,
+                "medicao": 0,
+                "delta": 0
+              },
+              {
+                "numero": "CICLO 04 - ABR",
+                "orcado": null,
+                "medicao": null,
+                "delta": null
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": []
+          }
+        ]
+      }
+    ]
+  }
+}
