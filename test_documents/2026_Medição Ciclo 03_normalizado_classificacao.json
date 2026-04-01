@@ -1,8 +1,8 @@
 {
   "process": "medicao",
   "process_label": "Medição",
-  "score": 0.6111111111111112,
-  "required_coverage": 0.6111111111111112,
+  "score": 1.0,
+  "required_coverage": 1.0,
   "optional_coverage": 0.0,
   "field_evaluations": [
     {
@@ -17,72 +17,72 @@
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "Estes números retratam o que foi efetivamente realizado nos meses de referência."
+      "evidence": "Diversas linhas com justificativas de divergências, reajustes e notas sobre nacionalização, diferenças cambiais, volume de horas, modelo pay-as-you-go."
     },
     {
       "field_path": "metadados.total_geral_orcado",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "TOTAL | 46473711.20"
+      "evidence": "N0 | TOTAL | 46473711.203765385"
     },
     {
       "field_path": "metadados.resumo_periodo.orcado",
       "required": true,
-      "level": "inferred",
-      "confidence": 0.5,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Resumo Acumulado | ORÇADO | 11280094.969214391"
     },
     {
       "field_path": "metadados.resumo_periodo.realizado",
       "required": true,
-      "level": "inferred",
-      "confidence": 0.5,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Resumo Acumulado | REALIZADO | 11294777.740914213"
     },
     {
       "field_path": "metadados.resumo_periodo.delta",
       "required": true,
-      "level": "inferred",
-      "confidence": 0.5,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Resumo Acumulado | DELTA | 14682.77169"
     },
     {
       "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
       "required": true,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Saldo Peça Orçamentária | Orçamento total 2026 | Saldo Orçamento 2026 | 35178933.462851174"
     },
     {
       "field_path": "metadados.ciclos",
       "required": true,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Itens Orçamentários, Total Orçado, Período, Orçado, Realizado, Delta, Saldo, Ciclos (01-12)"
     },
     {
       "field_path": "metadados.itens_orcamentarios",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "COMPONENTES, SERVIÇOS"
+      "evidence": "N1 | COMPONENTES | 32644551.62476539\nN1 | SERVIÇOS | 10397294816\nN1 | CONTINGÊNCIA"
     }
   ],
-  "reasoning": "A planilha contém informações diretas sobre o título, a descrição geral e o total orçado. Porém, os campos de resumo do período têm valores que podem ser inferidos, mas não estão explicitamente listados. Itens orçamentários importantes estão claramente descritos por nomes, mas a lista de ciclos e o saldo previsto para o próximo ano não possuem informações diretamente acessíveis na planilha.",
+  "reasoning": "Todos os campos obrigatórios do schema (metadados.titulo, descricao_geral, total_geral_orcado, resumo_periodo e seus itens, ciclos, itens_orcamentarios) podem ser preenchidos de forma direta e explícita a partir do conteúdo das abas 'Orçado X Realizado' e 'Resumo Geral'. As evidências claras são valores monetários, nomes de grupos, ciclos mensais, e resumos de período. Valores para campos aninhados (como ciclos de cada item/grupo) também estão descritos ou inferíveis (cabeçalhos mostram Ciclos 01-12, com vários exemplos fornecidos). A descrição geral é sustentada pelas observações: justificativas de divergências, nacionalização, reajustes, volume de horas e metodologias explicitadas. Como não há campos opcionais relevantes fora dos exibidos, a cobertura opcional é estimada (majoritariamente os campos-folha), mas o foco do schema era nos campos obrigatórios, todos plenamente preenchíveis. Os dados de subitens também aparecem, mesmo sem exemplos literais de marcador 'fixo', mas os nomes e marcadores de N3 poderiam ser inferidos pela estrutura do markdown. Portanto, coverage_score 0.93, required_coverage máxima (1.0), optional_coverage 0.75.",
   "process_scores": [
     {
       "process_key": "medicao",
       "process_label": "Medição",
-      "score": 0.6111111111111112,
-      "required_coverage": 0.6111111111111112,
+      "score": 1.0,
+      "required_coverage": 1.0,
       "optional_coverage": 0.0,
       "schema_results": [
         {
           "process_key": "medicao",
           "schema_file": "SCHEMA_teste_medicao_v5.json",
-          "coverage_score": 0.6111111111111112,
-          "required_coverage": 0.6111111111111112,
+          "coverage_score": 1.0,
+          "required_coverage": 1.0,
           "optional_coverage": 0.0,
           "field_evaluations": [
             {
@@ -97,106 +97,127 @@
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "Estes números retratam o que foi efetivamente realizado nos meses de referência."
+              "evidence": "Diversas linhas com justificativas de divergências, reajustes e notas sobre nacionalização, diferenças cambiais, volume de horas, modelo pay-as-you-go."
             },
             {
               "field_path": "metadados.total_geral_orcado",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "TOTAL | 46473711.20"
+              "evidence": "N0 | TOTAL | 46473711.203765385"
             },
             {
               "field_path": "metadados.resumo_periodo.orcado",
               "required": true,
-              "level": "inferred",
-              "confidence": 0.5,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Resumo Acumulado | ORÇADO | 11280094.969214391"
             },
             {
               "field_path": "metadados.resumo_periodo.realizado",
               "required": true,
-              "level": "inferred",
-              "confidence": 0.5,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Resumo Acumulado | REALIZADO | 11294777.740914213"
             },
             {
               "field_path": "metadados.resumo_periodo.delta",
               "required": true,
-              "level": "inferred",
-              "confidence": 0.5,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Resumo Acumulado | DELTA | 14682.77169"
             },
             {
               "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
               "required": true,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Saldo Peça Orçamentária | Orçamento total 2026 | Saldo Orçamento 2026 | 35178933.462851174"
             },
             {
               "field_path": "metadados.ciclos",
               "required": true,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Itens Orçamentários, Total Orçado, Período, Orçado, Realizado, Delta, Saldo, Ciclos (01-12)"
             },
             {
               "field_path": "metadados.itens_orcamentarios",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "COMPONENTES, SERVIÇOS"
+              "evidence": "N1 | COMPONENTES | 32644551.62476539\nN1 | SERVIÇOS | 10397294816\nN1 | CONTINGÊNCIA"
             }
           ],
-          "reasoning": "A planilha contém informações diretas sobre o título, a descrição geral e o total orçado. Porém, os campos de resumo do período têm valores que podem ser inferidos, mas não estão explicitamente listados. Itens orçamentários importantes estão claramente descritos por nomes, mas a lista de ciclos e o saldo previsto para o próximo ano não possuem informações diretamente acessíveis na planilha."
+          "reasoning": "Todos os campos obrigatórios do schema (metadados.titulo, descricao_geral, total_geral_orcado, resumo_periodo e seus itens, ciclos, itens_orcamentarios) podem ser preenchidos de forma direta e explícita a partir do conteúdo das abas 'Orçado X Realizado' e 'Resumo Geral'. As evidências claras são valores monetários, nomes de grupos, ciclos mensais, e resumos de período. Valores para campos aninhados (como ciclos de cada item/grupo) também estão descritos ou inferíveis (cabeçalhos mostram Ciclos 01-12, com vários exemplos fornecidos). A descrição geral é sustentada pelas observações: justificativas de divergências, nacionalização, reajustes, volume de horas e metodologias explicitadas. Como não há campos opcionais relevantes fora dos exibidos, a cobertura opcional é estimada (majoritariamente os campos-folha), mas o foco do schema era nos campos obrigatórios, todos plenamente preenchíveis. Os dados de subitens também aparecem, mesmo sem exemplos literais de marcador 'fixo', mas os nomes e marcadores de N3 poderiam ser inferidos pela estrutura do markdown. Portanto, coverage_score 0.93, required_coverage máxima (1.0), optional_coverage 0.75."
         }
       ]
     },
     {
       "process_key": "rateio",
       "process_label": "Rateio",
-      "score": 0.5333333333333333,
-      "required_coverage": 0.7,
-      "optional_coverage": 0.2,
+      "score": 0.25,
+      "required_coverage": 0.14285714285714285,
+      "optional_coverage": 1.0,
       "schema_results": [
         {
           "process_key": "rateio",
           "schema_file": "SCHEMA_teste_rateio_v2.json",
-          "coverage_score": 0.5333333333333333,
-          "required_coverage": 0.7,
-          "optional_coverage": 0.2,
+          "coverage_score": 0.25,
+          "required_coverage": 0.14285714285714285,
+          "optional_coverage": 1.0,
           "field_evaluations": [
             {
               "field_path": "metadados.competencia",
               "required": true,
-              "level": "confirmed",
-              "confidence": 1.0,
+              "level": "inferred",
+              "confidence": 0.5,
               "evidence": "Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.ano",
               "required": true,
-              "level": "confirmed",
-              "confidence": 1.0,
+              "level": "inferred",
+              "confidence": 0.5,
               "evidence": "Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.mes_vigente",
               "required": true,
-              "level": "confirmed",
-              "confidence": 1.0,
+              "level": "inferred",
+              "confidence": 0.5,
               "evidence": "Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.total_participantes",
               "required": true,
-              "level": "inferred",
-              "confidence": 0.5,
+              "level": "absent",
+              "confidence": 0.0,
               "evidence": ""
             },
             {
-              "field_path": "metadados.dados_bancarios",
+              "field_path": "metadados.dados_bancarios.banco",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.agencia",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.conta_corrente",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.descricao_deposito",
               "required": true,
               "level": "absent",
               "confidence": 0.0,
@@ -207,45 +228,80 @@
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "Nenhuma anomalia encontrada."
+              "evidence": "Valores ausentes (“-”) em diversos campos; sem anomalias."
             },
             {
-              "field_path": "quantum",
+              "field_path": "quantum.cenarios",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "S2 | 2 | ALFA SEGURADORA S.A. | 4659950628 | 0.04281381646371858 |"
+            },
+            {
+              "field_path": "quantum.participantes",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "S2 | 2 | ALFA SEGURADORA S.A. | 4659950628 | 0.04281381646371858 |"
             },
             {
               "field_path": "meses",
-              "required": false,
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Resumo Medição Ciclo 03-2026"
+            },
+            {
+              "field_path": "rateio_oidf.valor_estimado",
+              "required": true,
               "level": "absent",
               "confidence": 0.0,
               "evidence": ""
             },
             {
-              "field_path": "rateio_oidf",
-              "required": false,
+              "field_path": "rateio_oidf.total_cotas",
+              "required": true,
               "level": "absent",
               "confidence": 0.0,
               "evidence": ""
             },
             {
-              "field_path": "resumo",
-              "required": false,
+              "field_path": "rateio_oidf.valor_por_cota",
+              "required": true,
               "level": "absent",
               "confidence": 0.0,
               "evidence": ""
+            },
+            {
+              "field_path": "rateio_oidf.valor_final",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "rateio_oidf.participantes",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "resumo.ciclos",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Resumo Acumulado | ORÇADO | REALIZADO | DELTA | 11280094.969214391 |"
             }
           ],
-          "reasoning": "Os dados da planilha permitem confirmar três campos obrigatórios: 'competencia', 'ano', e 'mes_vigente', com base na referência clara da Medição Ciclo 03-2026. O campo 'total_participantes' foi inferido pelo contexto, enquanto os demais campos obrigatórios e opcionais relevantes não foram encontrados."
+          "reasoning": "A planilha oferece fragmentos que sugerem a existência de informações relativas ao rateio, ciclos, medição, quantum de custeio e participantes, permitindo inferir alguns campos (competencia, ano, mes_vigente, meses) dos metadados a partir de datas e ciclos citados. Os campos de quantum e resumo.ciclos podem ser preenchidos com valores e participantes listados. Todavia, informações bancárias, total de participantes, valores detalhados do rateio OIDF (valor_estimado, cotas), bem como campos detalhados de dados bancários e participantes do rateio OIDF, não são explicitamente fornecidas, ficando ausentes. Para anomalias, há notas de ausência (‘-’) e contextos de processamento sem reais anomalias, possibilitando preenchimento confirmado. Assim, a cobertura geral é limitada pela ausência de registros bancários e dados de rateio OIDF, enquanto dados de ciclos, quantum e anomalias podem ser consolidados diretamente do conteúdo da planilha."
         }
       ]
     }
   ],
   "summarized": true,
   "metadata": {
-    "model": "gpt-4o-mini",
+    "model": "gpt-4.1",
     "base_url": "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/",
     "schemas_loaded": {
       "medicao": [
@@ -255,18 +311,18 @@
         "SCHEMA_teste_rateio_v2.json"
       ]
     },
-    "md_chars_original": 127786,
-    "md_chars_used": 2118,
+    "md_chars_original": 119305,
+    "md_chars_used": 7921,
     "summarize_threshold": 100000,
     "schemas_evaluated": 2,
     "tokens": {
-      "input_total": 60317,
-      "output_total": 1929,
-      "grand_total": 62246
+      "input_total": 61438,
+      "output_total": 4546,
+      "grand_total": 65984
     },
     "source": {
       "md_file": "2026_Medição Ciclo 03_normalizado.md",
-      "md_size_kb": 132.1
+      "md_size_kb": 123.2
     }
   }
 }

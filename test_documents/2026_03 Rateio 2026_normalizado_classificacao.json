@@ -1,199 +1,297 @@
 {
   "process": "rateio",
   "process_label": "Rateio",
-  "score": 0.6842105263157895,
-  "required_coverage": 0.75,
-  "optional_coverage": 0.3333333333333333,
+  "score": 0.5454545454545454,
+  "required_coverage": 0.5333333333333333,
+  "optional_coverage": 0.6666666666666666,
   "field_evaluations": [
     {
       "field_path": "metadados.competencia",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Abas mensais presentes: 01 JAN, 02 FEV, 03 MAR"
+    },
+    {
+      "field_path": "metadados.ano",
       "required": true,
       "level": "absent",
       "confidence": 0.0,
       "evidence": ""
     },
     {
-      "field_path": "metadados.ano",
+      "field_path": "metadados.mes_vigente",
       "required": true,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "Ano extraído do nome do arquivo"
-    },
-    {
-      "field_path": "metadados.mes_vigente",
-      "required": true,
-      "level": "confirmed",
-      "confidence": 1.0,
-      "evidence": "'03 MAR'"
+      "evidence": "Abas mensais presentes: 01 JAN, 02 FEV, 03 MAR"
     },
     {
       "field_path": "metadados.total_participantes",
       "required": true,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "Número de participantes pode ser contado"
+      "evidence": "Cabeçalhos: Participantes nas abas mensais, valores amostra"
+    },
+    {
+      "field_path": "metadados.dados_bancarios.banco",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.dados_bancarios.agencia",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.dados_bancarios.conta_corrente",
+      "required": true,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.dados_bancarios.descricao_deposito",
+      "required": false,
+      "level": "absent",
+      "confidence": 0.0,
+      "evidence": ""
+    },
+    {
+      "field_path": "metadados.anomalias",
+      "required": false,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Observações: Nenhuma anomalia encontrada"
+    },
+    {
+      "field_path": "quantum.cenarios",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Cabeçalho: Cenário; Observações: incorporações societárias"
     },
     {
       "field_path": "quantum.participantes",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "Contém participantes e suas informações no QUANTUM"
+      "evidence": "Cabeçalho QUANTUM: Participantes, Classe, Segmento... amostras de linhas"
     },
     {
-      "field_path": "quantum.cenarios",
-      "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "field_path": "meses",
+      "required": true,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Abas: 01 JAN, 02 FEV, 03 MAR; Linhas de participantes, valores por mês"
     },
     {
       "field_path": "rateio_oidf.valor_estimado",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "| Valor estimado | 322942.125 |"
+      "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... valor inicial 4968.340384615384, ajuste, total cotas"
     },
     {
       "field_path": "rateio_oidf.total_cotas",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "| Total de cotas | 65 |"
+      "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... cotas 1, valor de cota presente"
+    },
+    {
+      "field_path": "rateio_oidf.valor_por_cota",
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Rateio OIDF: Valor inicial/cotas; amostras present"
+    },
+    {
+      "field_path": "rateio_oidf.valor_final",
+      "required": false,
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... valor final 0"
     },
     {
       "field_path": "rateio_oidf.participantes",
       "required": true,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "Participantes listados na aba Rateio OIDF"
+      "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... NOW SEGUROS... colunas cotas, adesão, valores"
     },
     {
       "field_path": "resumo.ciclos",
-      "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
-    },
-    {
-      "field_path": "meses",
-      "required": false,
-      "level": "confirmed",
-      "confidence": 1.0,
-      "evidence": "Contém várias abas mensais (01 JAN, 02 FEV, 03 MAR)"
+      "required": true,
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Resumo: Observação de ciclo, mistura de valores reais e #REF!"
     }
   ],
-  "reasoning": "Os dados da planilha fornecem informações suficientes sobre a aba 'Rateio OIDF' e a aba 'QUANTUM', permitindo preencher campos sobre participantes e valores associados. No entanto, a competência e o número total de participantes não estão claramente especificados na planilha. Os meses são bem definidos nas abas mensais, mas as informações detalhadas sobre os ciclos e cenários de quantificação estão ausentes.",
+  "reasoning": "O schema testa preenchimento de rateio financeiro detalhado. Os dados da planilha fornecem evidências diretas para campos chave ligados às abas 'quantum', 'meses' e 'rateio_oidf'. Campos como 'participantes', valores, cenários, totais mensais e cotas são claramente presentes, suportando preenchimento dos required correspondentes.\nCampos metadados de banco, agência, conta corrente, e descrição de depósito estão ausentes na planilha, pois não há referência a dados bancários. Mês vigente, competência e totais de participantes podem ser inferidos do contexto das abas mensais, mas não aparecem explicitamente.\nA área 'resumo' de ciclos contém detalhes de medição, notação sobre anomalias (nenhuma encontrada) e valores mistos, mas sem os nomes exatos do ciclo ou ano, apenas inferência do ciclo número.\nNo geral, há ótima cobertura das abas rateio, quantum e meses, mas ausência total dos dados bancários reduz o coverage dos campos required. A granularidade dos registros e cabeçalhos permite extração confiável dos campos de rateio, quantum e resumo, mas algumas informações de metadados exigiriam inferência (datas, ano, mês vigente).",
   "process_scores": [
     {
       "process_key": "rateio",
       "process_label": "Rateio",
-      "score": 0.6842105263157895,
-      "required_coverage": 0.75,
-      "optional_coverage": 0.3333333333333333,
+      "score": 0.5454545454545454,
+      "required_coverage": 0.5333333333333333,
+      "optional_coverage": 0.6666666666666666,
       "schema_results": [
         {
           "process_key": "rateio",
           "schema_file": "SCHEMA_teste_rateio_v2.json",
-          "coverage_score": 0.6842105263157895,
-          "required_coverage": 0.75,
-          "optional_coverage": 0.3333333333333333,
+          "coverage_score": 0.5454545454545454,
+          "required_coverage": 0.5333333333333333,
+          "optional_coverage": 0.6666666666666666,
           "field_evaluations": [
             {
               "field_path": "metadados.competencia",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Abas mensais presentes: 01 JAN, 02 FEV, 03 MAR"
+            },
+            {
+              "field_path": "metadados.ano",
               "required": true,
               "level": "absent",
               "confidence": 0.0,
               "evidence": ""
             },
             {
-              "field_path": "metadados.ano",
+              "field_path": "metadados.mes_vigente",
               "required": true,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Ano extraído do nome do arquivo"
-            },
-            {
-              "field_path": "metadados.mes_vigente",
-              "required": true,
-              "level": "confirmed",
-              "confidence": 1.0,
-              "evidence": "'03 MAR'"
+              "evidence": "Abas mensais presentes: 01 JAN, 02 FEV, 03 MAR"
             },
             {
               "field_path": "metadados.total_participantes",
               "required": true,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Número de participantes pode ser contado"
+              "evidence": "Cabeçalhos: Participantes nas abas mensais, valores amostra"
+            },
+            {
+              "field_path": "metadados.dados_bancarios.banco",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.agencia",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.conta_corrente",
+              "required": true,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.dados_bancarios.descricao_deposito",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.anomalias",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Observações: Nenhuma anomalia encontrada"
+            },
+            {
+              "field_path": "quantum.cenarios",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Cabeçalho: Cenário; Observações: incorporações societárias"
             },
             {
               "field_path": "quantum.participantes",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "Contém participantes e suas informações no QUANTUM"
+              "evidence": "Cabeçalho QUANTUM: Participantes, Classe, Segmento... amostras de linhas"
             },
             {
-              "field_path": "quantum.cenarios",
-              "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "field_path": "meses",
+              "required": true,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Abas: 01 JAN, 02 FEV, 03 MAR; Linhas de participantes, valores por mês"
             },
             {
               "field_path": "rateio_oidf.valor_estimado",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "| Valor estimado | 322942.125 |"
+              "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... valor inicial 4968.340384615384, ajuste, total cotas"
             },
             {
               "field_path": "rateio_oidf.total_cotas",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "| Total de cotas | 65 |"
+              "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... cotas 1, valor de cota presente"
+            },
+            {
+              "field_path": "rateio_oidf.valor_por_cota",
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Rateio OIDF: Valor inicial/cotas; amostras present"
+            },
+            {
+              "field_path": "rateio_oidf.valor_final",
+              "required": false,
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... valor final 0"
             },
             {
               "field_path": "rateio_oidf.participantes",
               "required": true,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "Participantes listados na aba Rateio OIDF"
+              "evidence": "Rateio OIDF: ALFA PREVIDÊNCIA... NOW SEGUROS... colunas cotas, adesão, valores"
             },
             {
               "field_path": "resumo.ciclos",
-              "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
-            },
-            {
-              "field_path": "meses",
-              "required": false,
-              "level": "confirmed",
-              "confidence": 1.0,
-              "evidence": "Contém várias abas mensais (01 JAN, 02 FEV, 03 MAR)"
+              "required": true,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Resumo: Observação de ciclo, mistura de valores reais e #REF!"
             }
           ],
-          "reasoning": "Os dados da planilha fornecem informações suficientes sobre a aba 'Rateio OIDF' e a aba 'QUANTUM', permitindo preencher campos sobre participantes e valores associados. No entanto, a competência e o número total de participantes não estão claramente especificados na planilha. Os meses são bem definidos nas abas mensais, mas as informações detalhadas sobre os ciclos e cenários de quantificação estão ausentes."
+          "reasoning": "O schema testa preenchimento de rateio financeiro detalhado. Os dados da planilha fornecem evidências diretas para campos chave ligados às abas 'quantum', 'meses' e 'rateio_oidf'. Campos como 'participantes', valores, cenários, totais mensais e cotas são claramente presentes, suportando preenchimento dos required correspondentes.\nCampos metadados de banco, agência, conta corrente, e descrição de depósito estão ausentes na planilha, pois não há referência a dados bancários. Mês vigente, competência e totais de participantes podem ser inferidos do contexto das abas mensais, mas não aparecem explicitamente.\nA área 'resumo' de ciclos contém detalhes de medição, notação sobre anomalias (nenhuma encontrada) e valores mistos, mas sem os nomes exatos do ciclo ou ano, apenas inferência do ciclo número.\nNo geral, há ótima cobertura das abas rateio, quantum e meses, mas ausência total dos dados bancários reduz o coverage dos campos required. A granularidade dos registros e cabeçalhos permite extração confiável dos campos de rateio, quantum e resumo, mas algumas informações de metadados exigiriam inferência (datas, ano, mês vigente)."
         }
       ]
     },
     {
       "process_key": "medicao",
       "process_label": "Medição",
-      "score": 0.0,
+      "score": 0.05263157894736842,
       "required_coverage": 0.0,
-      "optional_coverage": 0.0,
+      "optional_coverage": 0.07692307692307693,
       "schema_results": [
         {
           "process_key": "medicao",
           "schema_file": "SCHEMA_teste_medicao_v5.json",
-          "coverage_score": 0.0,
+          "coverage_score": 0.05263157894736842,
           "required_coverage": 0.0,
-          "optional_coverage": 0.0,
+          "optional_coverage": 0.07692307692307693,
           "field_evaluations": [
             {
               "field_path": "metadados.titulo",
@@ -257,16 +355,289 @@
               "level": "absent",
               "confidence": 0.0,
               "evidence": ""
+            },
+            {
+              "field_path": "metadados.ciclos[].numero",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Ciclo, Data Emissão, Vencimento, 01 JAN, 02 FEV, 03 MAR"
+            },
+            {
+              "field_path": "metadados.ciclos[].orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.ciclos[].medicao",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.ciclos[].delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].nome",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Razão da Proporcionalidade do Custeio, Societárias, Classe"
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].total_orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].resumo_periodo.orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].resumo_periodo.realizado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].resumo_periodo.delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].resumo_periodo.saldo_ano_seguinte",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].ciclos[].numero",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "01 JAN, 02 FEV, 03 MAR"
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].ciclos[].orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].ciclos[].medicao",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].ciclos[].delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].detalhamento_diferencas",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].nome",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "ALFA PREVIDÊNCIA E VIDA S.A., BRADESCO SEGUROS S.A., etc."
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].total_orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.realizado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.saldo_ano_seguinte",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].numero",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Data Emissão, Vencimento, Ciclo"
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].medicao",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].detalhamento_diferencas",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].fornecedores",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].nome",
+              "required": false,
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "NOW SEGUROS S.A., ALFA PREVIDÊNCIA E VIDA S.A. (Rateio OIDF, Adesão)"
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].total_orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].resumo_periodo.orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].resumo_periodo.realizado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].resumo_periodo.delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].resumo_periodo.saldo_ano_seguinte",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].ciclos[].numero",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].ciclos[].orcado",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].ciclos[].medicao",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].ciclos[].delta",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].detalhamento_diferencas",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
+            },
+            {
+              "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].fornecedores",
+              "required": false,
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
             }
           ],
-          "reasoning": "Os dados da planilha não contém informações relevantes para preencher nenhum dos campos do schema JSON fornecido. Não há menção a valores orçados ou realizados, titulos, descrições ou detalhamentos necessários para a construção do relatório. Em suma, a planilha parece estar relacionada a um outro tipo de fiscalização ou auditoria, então todos os campos obrigatórios estão ausentes."
+          "reasoning": "A planilha traz nomes de participantes, valores monetários, datas e ciclos, permitindo inferir nomes de grupos (itens_orcamentarios[].nome), ciclos (01 JAN, 02 FEV, 03 MAR), e itens (nomes das empresas), mas NÃO há valores explícitos de orçado, realizado, delta, saldo, ou títulos/descrições. Os campos numéricos são percentuais ou valores líquidos/nota fiscal, não orçamentos. Não há hierarquia explícita (N0/N1/N2), nem detalhamento de diferenças, nem fornecedores claros exceto nomes de empresas como itens/subitens. Assim, apenas campos de nomes/ciclo podem ser inferidos, mas NENHUM campo required possui valor. Quase todos os campos numéricos dependem de valores ausentes. O coverage_score reflete isso: só campos opcionais de nomes/ciclo podem ser inferidos, required = 0."
         }
       ]
     }
   ],
   "summarized": true,
   "metadata": {
-    "model": "gpt-4o-mini",
+    "model": "gpt-4.1",
     "base_url": "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/",
     "schemas_loaded": {
       "medicao": [
@@ -276,18 +647,18 @@
         "SCHEMA_teste_rateio_v2.json"
       ]
     },
-    "md_chars_original": 147225,
-    "md_chars_used": 2673,
+    "md_chars_original": 144550,
+    "md_chars_used": 5521,
     "summarize_threshold": 100000,
     "schemas_evaluated": 2,
     "tokens": {
-      "input_total": 76720,
-      "output_total": 2288,
-      "grand_total": 79008
+      "input_total": 78158,
+      "output_total": 6338,
+      "grand_total": 84496
     },
     "source": {
       "md_file": "2026_03 Rateio 2026_normalizado.md",
-      "md_size_kb": 152.4
+      "md_size_kb": 149.4
     }
   }
 }

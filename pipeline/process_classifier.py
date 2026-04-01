@@ -112,7 +112,7 @@ SUPPORTED_PROCESSES: dict[str, str] = {
 # Defaults idênticos ao sheet_preprocessor.py
 AUTH_TOKEN = None   # None → az cli
 BASE_URL   = "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/"
-MODEL      = "gpt-4o-mini"
+MODEL      = "gpt-4.1"
 
 # MDs acima deste limite passam pela etapa de sumário antes da classificação.
 # ~100k chars ≈ 25k tokens — deixa margem confortável para schema + prompt.

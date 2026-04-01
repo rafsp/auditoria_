@@ -92,6 +92,11 @@ def extrair_posicional(caminho: str, max_linhas: int = MAX_LINHAS_ABA) -> dict:
     for nome_aba in wb.sheetnames:
         ws = wb[nome_aba]
 
+        # --- Ignora abas ocultas (hidden / veryHidden) ---
+        if ws.sheet_state in ("hidden", "veryHidden"):
+            logger.info(f"  Aba oculta ignorada: '{nome_aba}' (state={ws.sheet_state})")
+            continue
+
         # --- Expande células mescladas ---
         merged = {}
         for merge_range in ws.merged_cells.ranges:

@@ -32,7 +32,8 @@
     },
     "ciclos": {
       "type": "array",
-      "descricao": "Lista de todos os ciclos presentes na planilha (ex: CICLO 01 = JAN, CICLO 02 = FEV...). Extraia TODOS os ciclos visíveis, não apenas o primeiro.",
+      "descricao": "Lista de todos os ciclos presentes na planilha. Extraia TODOS os ciclos visíveis, não apenas o primeiro.",
+      "_extraction_notes": "Extraia TODOS os ciclos visíveis na planilha, mesmo que apenas os primeiros tenham medição preenchida. Ciclos sem dados = orcado/medicao/delta = null.",
       "items": {
         "numero": {
           "type": "string",
@@ -54,7 +55,8 @@
     },
     "itens_orcamentarios": {
       "type": "array",
-      "descricao": "Lista de grupos orçamentários de primeiro nível (ex: COMPONENTES, SERVIÇOS, CONTINGÊNCIA). Linhas em MAIÚSCULAS ou sem marcador 'fixo' na coluna de tipo.",
+      "descricao": "Lista de todos os grupos orçamentários de primeiro nível presentes na planilha. Identificados por linhas em MAIÚSCULAS na coluna de nome.",
+      "_extraction_notes": "Extraia TODOS os grupos de 1º nível e TODOS os itens de 2º nível encontrados na planilha — o número de grupos e itens varia por planilha. O exemplo mostra apenas alguns, mas a planilha real pode ter mais. Não pare ao terminar os itens do exemplo.",
       "items": {
         "nome": {
           "type": "string",
@@ -205,11 +207,13 @@
   },
   "exemplo": {
     "_instrucoes_hierarquia": [
-      "Grupos de 1º nível: linhas em MAIÚSCULAS (COMPONENTES, SERVIÇOS, CONTINGÊNCIA). São exatamente 3.",
-      "Itens de 2º nível: linhas em Title Case logo abaixo do grupo (Diretório de Participantes, Motor de Conformidade, Recursos N2, etc.). NÃO elevá-los a grupo de 1º nível.",
-      "Subitens de 3º nível: linhas com marcador 'fixo' na 1ª coluna, imediatamente após o item pai.",
-      "Ciclos futuros sem medição (valores zerados na planilha) → orcado/medicao/delta = null"
+      "REGRA PRIMÁRIA — coluna 'Hierarquia': se a planilha contiver uma coluna chamada 'Hierarquia' (ou 'hierarquia') com valores como N0, N1, N2, N3, use esses valores para determinar o nível de cada linha: N0=total geral (ignorar), N1=grupo de 1º nível (itens_orcamentarios), N2=item de 2º nível (itens[]), N3=subitem de 3º nível (subitens[]). Esta coluna tem prioridade sobre qualquer outra heurística.",
+      "REGRA SECUNDÁRIA (sem coluna Hierarquia): Grupos de 1º nível = linhas cujo nome está em MAIÚSCULAS. Itens de 2º nível = linhas em Title Case imediatamente dentro de um grupo. Subitens de 3º nível = linhas com marcador 'fixo' na 1ª coluna imediatamente após o item pai.",
+      "Extraia TODOS os grupos (N1/MAIÚSCULAS), TODOS os itens (N2/Title Case) e TODOS os subitens (N3/fixo) visíveis na planilha — a quantidade varia por planilha.",
+      "Ciclos: extraia TODOS os ciclos visíveis na planilha em cada nível. Ciclos sem dados preenchidos → orcado/medicao/delta = null.",
+      "ATENÇÃO CRÍTICA: O exemplo abaixo usa nomes fictícios (ex: 'Item Alfa', 'Item Beta') APENAS para ilustrar a estrutura JSON. Na planilha real cada grupo terá MUITO MAIS itens. Extraia TODOS os itens visíveis — NÃO pare quando os itens do exemplo acabarem."
     ],
+    "metadados": {
     "titulo": "ORÇADO X REALIZADO",
     "descricao_geral": "Estes números retratam o que foi efetivamente realizado nos meses de referência.",
     "total_geral_orcado": 46473711.2,
@@ -238,42 +242,45 @@
         "medicao": 3666338.99,
         "delta": -259410.88
       },
-      {
-        "numero": "CICLO 04 - ABR",
-        "orcado": null,
-        "medicao": null,
-        "delta": null
-      }
+      { "numero": "CICLO 04 - ABR", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 05 - MAI", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 06 - JUN", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 07 - JUL", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 08 - AGO", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 09 - SET", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 10 - OUT", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 11 - NOV", "orcado": null, "medicao": null, "delta": null },
+      { "numero": "CICLO 12 - DEZ", "orcado": null, "medicao": null, "delta": null }
     ],
     "itens_orcamentarios": [
       {
-        "nome": "COMPONENTES",
-        "_nota": "Grupo de 1º nível. Itens de 2º nível: Diretório de Participantes, Motor de Conformidade, Recursos N2, Squad Hub, etc.",
-        "total_orcado": 32644551.62,
+        "nome": "GRUPO ALFA",
+        "_nota": "Exemplo de grupo de 1º nível (MAIÚSCULAS). Na planilha real use o nome exato que aparece.",
+        "total_orcado": 20000000,
         "resumo_periodo": {
-          "orcado": 9084574.06,
-          "realizado": 9145485.88,
-          "delta": 60911.82,
-          "saldo_ano_seguinte": 24559339.9
+          "orcado": 5000000,
+          "realizado": 5100000,
+          "delta": 100000,
+          "saldo_ano_seguinte": 15000000
         },
         "ciclos": [
           {
             "numero": "CICLO 01 - JAN",
-            "orcado": 2973653.2,
-            "medicao": 3215404.24,
-            "delta": 241751.04
+            "orcado": 1666667,
+            "medicao": 1700000,
+            "delta": 33333
           },
           {
             "numero": "CICLO 02 - FEV",
-            "orcado": 2868194.53,
-            "medicao": 2929379.21,
-            "delta": 61184.68
+            "orcado": 1666667,
+            "medicao": 1710000,
+            "delta": 43333
           },
           {
             "numero": "CICLO 03 - MAR",
-            "orcado": 3242726.32,
-            "medicao": 3000702.43,
-            "delta": -242023.89
+            "orcado": 1666667,
+            "medicao": 1690000,
+            "delta": 23333
           },
           {
             "numero": "CICLO 04 - ABR",
@@ -285,33 +292,33 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
-            "nome": "Diretório de Participantes",
-            "_nota": "Item de 2º nível (Title Case). NÃO é grupo de 1º nível.",
-            "total_orcado": 9196532,
+            "_nota": "EXEMPLO PARCIAL — este grupo terá MUITO MAIS itens na planilha real. Extraia TODOS os itens Title Case visíveis.",
+            "nome": "Item Alfa (nome fictício — substitua pelo nome real da planilha)",
+            "total_orcado": 5000000,
             "resumo_periodo": {
-              "orcado": 2299133,
-              "realizado": 2482193.82,
-              "delta": 183060.82,
-              "saldo_ano_seguinte": 6714338.18
+              "orcado": 1250000,
+              "realizado": 1300000,
+              "delta": 50000,
+              "saldo_ano_seguinte": 3750000
             },
             "ciclos": [
               {
                 "numero": "CICLO 01 - JAN",
-                "orcado": 766377.67,
-                "medicao": 803517.96,
-                "delta": 37140.29
+                "orcado": 416667,
+                "medicao": 433333,
+                "delta": 16666
               },
               {
                 "numero": "CICLO 02 - FEV",
-                "orcado": 766377.67,
-                "medicao": 707127.0,
-                "delta": -59250.67
+                "orcado": 416667,
+                "medicao": 420000,
+                "delta": 3333
               },
               {
                 "numero": "CICLO 03 - MAR",
-                "orcado": 766377.67,
-                "medicao": 971548.86,
-                "delta": 205171.19
+                "orcado": 416667,
+                "medicao": 446667,
+                "delta": 30000
               },
               {
                 "numero": "CICLO 04 - ABR",
@@ -321,24 +328,24 @@
               }
             ],
             "detalhamento_diferencas": null,
-            "fornecedores": null,
+            "fornecedores": "FORNECEDOR X",
             "subitens": [
               {
-                "nome": "Sustentação",
-                "_nota": "Subitem de 3º nível: marcador 'fixo' na 1ª coluna, logo após Diretório de Participantes",
-                "total_orcado": 9196532,
+                "_nota": "Subitem de 3º nível: marcador 'fixo' na 1ª coluna.",
+                "nome": "Subitem Alfa",
+                "total_orcado": 5000000,
                 "resumo_periodo": {
-                  "orcado": 2299133,
-                  "realizado": 2482193.82,
-                  "delta": 183060.82,
-                  "saldo_ano_seguinte": 6714338.18
+                  "orcado": 1250000,
+                  "realizado": 1300000,
+                  "delta": 50000,
+                  "saldo_ano_seguinte": 3750000
                 },
                 "ciclos": [
                   {
                     "numero": "CICLO 01 - JAN",
-                    "orcado": 766377.67,
-                    "medicao": 803517.96,
-                    "delta": 37140.29
+                    "orcado": 416667,
+                    "medicao": 433333,
+                    "delta": 16666
                   },
                   {
                     "numero": "CICLO 04 - ABR",
@@ -347,26 +354,27 @@
                     "delta": null
                   }
                 ],
-                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização no valor orçado.",
-                "fornecedores": "RAIDIAM"
+                "detalhamento_diferencas": "Texto explicativo da diferença",
+                "fornecedores": "FORNECEDOR X"
               }
             ]
           },
           {
-            "nome": "Motor de Conformidade",
-            "total_orcado": 8436196,
+            "_nota": "Item Beta — apenas mais um exemplo de estrutura. Haverá MUITOS OUTROS itens na planilha.",
+            "nome": "Item Beta (nome fictício — substitua pelo nome real da planilha)",
+            "total_orcado": 3000000,
             "resumo_periodo": {
-              "orcado": 2109049,
-              "realizado": 2191281.9,
-              "delta": 82232.9,
-              "saldo_ano_seguinte": 6244914.1
+              "orcado": 750000,
+              "realizado": 800000,
+              "delta": 50000,
+              "saldo_ano_seguinte": 2250000
             },
             "ciclos": [
               {
                 "numero": "CICLO 01 - JAN",
-                "orcado": 703016.33,
-                "medicao": 719289.86,
-                "delta": 16273.53
+                "orcado": 250000,
+                "medicao": 266667,
+                "delta": 16667
               },
               {
                 "numero": "CICLO 04 - ABR",
@@ -377,53 +385,26 @@
             ],
             "detalhamento_diferencas": null,
             "fornecedores": null,
-            "subitens": [
-              {
-                "nome": "Sustentação",
-                "total_orcado": 8436196,
-                "resumo_periodo": {
-                  "orcado": 2109049,
-                  "realizado": 2191281.9,
-                  "delta": 82232.9,
-                  "saldo_ano_seguinte": 6244914.1
-                },
-                "ciclos": [
-                  {
-                    "numero": "CICLO 01 - JAN",
-                    "orcado": 703016.33,
-                    "medicao": 719289.86,
-                    "delta": 16273.53
-                  },
-                  {
-                    "numero": "CICLO 04 - ABR",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
-                  }
-                ],
-                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização.",
-                "fornecedores": "RAIDIAM"
-              }
-            ]
+            "subitens": []
           }
         ]
       },
       {
-        "nome": "SERVIÇOS",
-        "_nota": "Grupo de 1º nível. Itens de 2º nível: Secretariado, Recursos Dedicados, Assessorias, etc.",
-        "total_orcado": 12917910.34,
+        "nome": "GRUPO BETA",
+        "_nota": "Exemplo de segundo grupo de 1º nível (MAIÚSCULAS). Na planilha real use o nome exato que aparece.",
+        "total_orcado": 8000000,
         "resumo_periodo": {
-          "orcado": 2195520.91,
-          "realizado": 2149291.86,
-          "delta": -46229.05,
-          "saldo_ano_seguinte": 9708344.32
+          "orcado": 2000000,
+          "realizado": 1950000,
+          "delta": -50000,
+          "saldo_ano_seguinte": 6000000
         },
         "ciclos": [
           {
             "numero": "CICLO 01 - JAN",
-            "orcado": 824163.28,
-            "medicao": 800084.79,
-            "delta": -24078.49
+            "orcado": 666667,
+            "medicao": 650000,
+            "delta": -16667
           },
           {
             "numero": "CICLO 04 - ABR",
@@ -435,20 +416,21 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
-            "nome": "Secretariado",
-            "total_orcado": 6026463.48,
+            "_nota": "EXEMPLO PARCIAL — este grupo terá MUITO MAIS itens na planilha real. Extraia TODOS os itens Title Case visíveis.",
+            "nome": "Item Gama (nome fictício — substitua pelo nome real da planilha)",
+            "total_orcado": 2000000,
             "resumo_periodo": {
-              "orcado": 1490592,
-              "realizado": 1493050.71,
-              "delta": 2458.71,
-              "saldo_ano_seguinte": 4533412.77
+              "orcado": 500000,
+              "realizado": 510000,
+              "delta": 10000,
+              "saldo_ano_seguinte": 1500000
             },
             "ciclos": [
               {
                 "numero": "CICLO 01 - JAN",
-                "orcado": 496864,
-                "medicao": 497683.57,
-                "delta": 819.57
+                "orcado": 166667,
+                "medicao": 170000,
+                "delta": 3333
               },
               {
                 "numero": "CICLO 04 - ABR",
@@ -458,23 +440,23 @@
               }
             ],
             "detalhamento_diferencas": null,
-            "fornecedores": null,
+            "fornecedores": "FORNECEDOR Y",
             "subitens": [
               {
-                "nome": "Secretariado",
-                "total_orcado": 6026463.48,
+                "nome": "Subitem Gama",
+                "total_orcado": 2000000,
                 "resumo_periodo": {
-                  "orcado": 1490592,
-                  "realizado": 1493050.71,
-                  "delta": 2458.71,
-                  "saldo_ano_seguinte": 4533412.77
+                  "orcado": 500000,
+                  "realizado": 510000,
+                  "delta": 10000,
+                  "saldo_ano_seguinte": 1500000
                 },
                 "ciclos": [
                   {
                     "numero": "CICLO 01 - JAN",
-                    "orcado": 496864,
-                    "medicao": 497683.57,
-                    "delta": 819.57
+                    "orcado": 166667,
+                    "medicao": 170000,
+                    "delta": 3333
                   },
                   {
                     "numero": "CICLO 04 - ABR",
@@ -483,22 +465,22 @@
                     "delta": null
                   }
                 ],
-                "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA.",
-                "fornecedores": "PEERS"
+                "detalhamento_diferencas": "Texto explicativo",
+                "fornecedores": "FORNECEDOR Y"
               }
             ]
           }
         ]
       },
       {
-        "nome": "CONTINGÊNCIA",
-        "_nota": "Grupo de 1º nível. Item de 2º nível: Necessidades adicionais projeto.",
-        "total_orcado": 911249.24,
+        "nome": "GRUPO GAMA",
+        "_nota": "Exemplo de terceiro grupo de 1º nível. Pode ter valores zerados. Na planilha real use o nome exato.",
+        "total_orcado": 500000,
         "resumo_periodo": {
           "orcado": 0,
           "realizado": 0,
           "delta": 0,
-          "saldo_ano_seguinte": 911249.24
+          "saldo_ano_seguinte": 500000
         },
         "ciclos": [
           {
@@ -517,13 +499,14 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
-            "nome": "Necessidades adicionais projeto",
-            "total_orcado": 911249.24,
+            "_nota": "EXEMPLO PARCIAL — extraia TODOS os itens Title Case do grupo. Quantidade varia por planilha.",
+            "nome": "Item Épsilon (nome fictício — substitua pelo nome real da planilha)",
+            "total_orcado": 900000,
             "resumo_periodo": {
               "orcado": 0,
               "realizado": 0,
               "delta": 0,
-              "saldo_ano_seguinte": 911249.24
+              "saldo_ano_seguinte": 900000
             },
             "ciclos": [
               {
@@ -546,5 +529,15 @@
         ]
       }
     ]
+  }
+  },
+
+  "_section_threshold": 0.7,
+  "_section_hints": [
+    ["Estes números retratam", 8],
+    ["ORÇADO X REALIZADO",    6]
+  ],
+  "_section_field_map": {
+    "Orçado X Realizado": ["metadados"]
   }
 }

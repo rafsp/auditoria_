@@ -101,16 +101,24 @@ logger = logging.getLogger("json_builder")
 # ---------------------------------------------------------------------------
 
 BASE_URL    = "https://azu-fd-ep-peershub-dev-fvgfatb6c6dufkhk.z01.azurefd.net/api/"
-MODEL       = "gpt-4o-mini"
+MODEL       = "gpt-4.1"
 SCHEMAS_DIR = Path("schemas")
 
-MAX_EXTRACT_CHARS = 10_000
-CONTEXT_BUDGET    = 6_000
+MAX_EXTRACT_CHARS = 55_000   # threshold: MDs menores que isso vão direto para extração sem chunking
+MAX_CHUNK_CHARS   = 30_000   # budget de dados por chamada LLM em seções grandes (controla tamanho do output)
+CONTEXT_BUDGET    = 10_000   # chars máximos do bloco de contexto fixo injetado/chunk
 MAX_RETRIES       = 3
 RETRY_BACKOFF     = 2.0
 
 # Chaves do schema que são controle/metadados internos — nunca enviadas à LLM
-_SCHEMA_CONTROL_KEYS: set[str] = {"exemplo", "_section_hints", "_section_threshold", "_section_field_map"}
+# como campos a preencher (mas podem ser extraídas antes do strip para instruções).
+_SCHEMA_CONTROL_KEYS: set[str] = {
+    "exemplo",
+    "_section_hints",
+    "_section_threshold",
+    "_section_field_map",
+    "_field_hints",           # instruções por campo — extraídas antes do strip
+}
 
 # Seções cujo conteúdo é injetado como contexto fixo em todos os chunks
 # mesmo que não sejam a seção principal de dados.
@@ -373,25 +381,76 @@ def _select_relevant_sections(
 # Chunking de seções
 # ---------------------------------------------------------------------------
 
+def _detect_table_header(lines: list[str]) -> list[str]:
+    """
+    Detecta o cabeçalho de uma tabela Markdown dentro de uma seção.
+
+    Retorna as linhas do cabeçalho (linha de colunas + linha separadora
+    `|---|---`). Se não houver tabela, retorna lista vazia.
+
+    Necessário para que sub-blocos gerados por `_split_section_by_lines`
+    carreguem o contexto de colunas — sem isso a LLM de chunks intermediários
+    não sabe que está dentro de uma tabela de participantes e retorna [].
+    """
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        # Linha de cabeçalho: começa e termina com | mas não é separador
+        if stripped.startswith("|") and not stripped.startswith("|---"):
+            # Verifica se a próxima linha é o separador |---|---|
+            if i + 1 < len(lines) and lines[i + 1].strip().startswith("|---"):
+                return [lines[i], lines[i + 1]]
+    return []
+
+
 def _split_section_by_lines(section: dict, max_chars: int) -> list[dict]:
-    lines       = section["content"].split("\n")
-    header_line = lines[0]
-    body_lines  = lines[1:]
+    """
+    Divide uma seção grande em sub-blocos respeitando `max_chars`.
+
+    Cada sub-bloco recebe:
+      - O cabeçalho da seção (linha ##)
+      - O cabeçalho da tabela Markdown detectado na seção (colunas + separador)
+      - Um subconjunto das linhas de dados
+
+    Injetar o cabeçalho da tabela em cada sub-bloco garante que a LLM
+    entenda a estrutura de colunas mesmo em chunks intermediários, resolvendo
+    o problema de participantes ausentes nas abas mensais do Rateio.
+    """
+    lines            = section["content"].split("\n")
+    section_header   = lines[0]          # ex: ## 01 JAN
+    body_lines       = lines[1:]
+
+    # Detecta cabeçalho de tabela Markdown (colunas + separador)
+    table_header = _detect_table_header(body_lines)
+    table_header_set = set(table_header)   # para deduplicação no loop
+
+    # Tamanho fixo do prefixo injetado em cada sub-bloco
+    prefix_lines = [section_header] + table_header
+    prefix_len   = sum(len(l) + 1 for l in prefix_lines)
+
+    if table_header:
+        logger.info(
+            "Seção '%s': cabeçalho de tabela detectado (%d linhas → %d chars injetados/bloco)",
+            section["name"], len(table_header), prefix_len,
+        )
 
     sub_blocks: list[dict] = []
-    current     = [header_line]
-    current_len = len(header_line)
+    current     = list(prefix_lines)
+    current_len = prefix_len
 
     for line in body_lines:
-        if current_len + len(line) + 1 > max_chars and len(current) > 1:
+        # Não duplica linhas do cabeçalho de tabela já injetadas
+        if line in table_header_set:
+            continue
+
+        if current_len + len(line) + 1 > max_chars and len(current) > len(prefix_lines):
             sub_blocks.append({
                 "name":       section["name"],
                 "content":    "\n".join(current),
-                "start":      section["start"],
+                "start":      section.get("start", 0),
                 "is_partial": True,
             })
-            current     = [header_line, line]
-            current_len = len(header_line) + len(line) + 1
+            current     = list(prefix_lines) + [line]
+            current_len = prefix_len + len(line) + 1
         else:
             current.append(line)
             current_len += len(line) + 1
@@ -400,13 +459,14 @@ def _split_section_by_lines(section: dict, max_chars: int) -> list[dict]:
         sub_blocks.append({
             "name":       section["name"],
             "content":    "\n".join(current),
-            "start":      section["start"],
+            "start":      section.get("start", 0),
             "is_partial": len(sub_blocks) > 0,
         })
 
     logger.info(
-        "Seção '%s' (%s chars) subdividida em %d sub-blocos.",
+        "Seção '%s' (%s chars) subdividida em %d sub-blocos%s.",
         section["name"], f"{len(section['content']):,}", len(sub_blocks),
+        " (com header de tabela injetado)" if table_header else "",
     )
     return sub_blocks
 
@@ -475,11 +535,23 @@ def _infer_merge_strategy(schema_node: dict | list) -> dict:
                 "dedup_key":     _guess_dedup_key(items_def),
                 "item_strategy": _infer_merge_strategy(items_def),
             }
+        if t == "object":
+            # "type": "object" indica um sub-objeto estruturado — tratar como
+            # object (merge campo a campo) em vez de scalar. Isso corrige nós
+            # como `rateio_oidf`, `quantum`, `resumo` e `dados_bancarios` que
+            # têm "type": "object" mas contêm campos relevantes a mesclar.
+            fields = {}
+            for key, val in schema_node.items():
+                if key in _INTERNAL_CONTROL_KEYS or key in ("type", "descricao"):
+                    continue
+                fields[key] = _infer_merge_strategy(val)
+            return {"strategy": "object", "fields": fields}
+        # Todos os demais tipos primitivos (string, number, boolean) → scalar
         return {"strategy": "scalar"}
 
     fields = {}
     for key, val in schema_node.items():
-        if key in ("descricao", "exemplo", "_section_hints"):
+        if key in _INTERNAL_CONTROL_KEYS or key == "descricao":
             continue
         fields[key] = _infer_merge_strategy(val)
 
@@ -699,7 +771,7 @@ Você é um extrator de dados financeiros. Sua única função é ler o conteúd
 de uma planilha (fornecida em Markdown) e preencher um JSON seguindo \
 exatamente o schema e o exemplo fornecidos.
 
-REGRAS:
+REGRAS GERAIS:
 - Retorne EXCLUSIVAMENTE um JSON válido — sem markdown, sem texto fora do JSON
 - Preencha APENAS com dados da seção indicada em [SEÇÕES NESTE TRECHO]
 - Ignore completamente dados de outras seções que possam aparecer no contexto
@@ -708,6 +780,28 @@ REGRAS:
 - Valores #REF! devem ser registrados como null
 - Preserve todos os valores numéricos com precisão (não arredonde)
 - Strings por extenso (ex: valores monetários escritos) devem ser copiadas literalmente
+
+REGRAS PARA TRECHOS PARCIAIS (quando o conteúdo é parte de uma seção maior):
+- Cada chamada é INDEPENDENTE. Extraia TODOS os participantes/registros \
+visíveis nas linhas da tabela DESTE trecho, mesmo que o trecho comece no \
+meio de uma tabela (com cabeçalho injetado). Nunca omita registros com a \
+suposição de que já foram capturados em outro trecho — você não tem acesso \
+a outros trechos e deve extrair 100% do que está visível aqui.
+- Se o trecho começa com "## Nome da Seção" + cabeçalho de tabela + linhas \
+de dados, o array deve conter EXATAMENTE os registros dessas linhas.
+
+REGRAS DE NULIDADE (importantes para ciclos/períodos futuros):
+- Ciclos ou períodos futuros sem dados preenchidos na planilha (valores zerados \
+ou células vazias que representam o que ainda não ocorreu) devem receber null, \
+nunca 0. Use 0 apenas quando o valor real registrado na planilha for zero \
+(ex: contingência zerada intencionalmente no período).
+- Quando o schema indicar instrução específica de nulidade, ela prevalece.
+
+REGRAS TEMPORAIS (para campos de competência/período vigente):
+- Campos como "mes_vigente", "competencia" ou similares devem refletir o \
+período MAIS RECENTE presente no documento — não o primeiro. Se o documento \
+acumula abas de JAN a MAR, o mês vigente é MAR e a competência é o mês/ano \
+de MAR. Siga as instruções do schema se elas diferirem desta regra geral.
 """
 
 
@@ -716,18 +810,143 @@ def _build_extraction_prompt(
     metadados: dict,
     exemplo: dict,
     section_hint: str = "",
+    special_instructions: str = "",
 ) -> str:
     hint_block = (
         f"[SEÇÕES NESTE TRECHO: {section_hint}]\n\n" if section_hint else ""
     )
+    instructions_block = (
+        f"{special_instructions}\n\n" if special_instructions else ""
+    )
     return (
         f"{hint_block}"
+        f"{instructions_block}"
         f"## Conteúdo da planilha (Markdown)\n\n{text}\n\n"
         f"---\n\n"
         f"## Schema esperado\n\n```json\n{json.dumps(metadados, ensure_ascii=False, indent=2)}\n```\n\n"
         f"## Exemplo de saída\n\n```json\n{json.dumps(exemplo, ensure_ascii=False, indent=2)}\n```\n\n"
         f"Preencha o JSON com os dados do documento acima."
     )
+
+
+# ---------------------------------------------------------------------------
+# Limpeza recursiva de chaves de controle internas (Fix 1)
+# ---------------------------------------------------------------------------
+
+# Chaves de controle que podem aparecer em qualquer nível do schema ou exemplo.
+# Nunca devem ser enviadas à LLM como campos a preencher.
+# ATENÇÃO: _instrucoes_hierarquia, _extraction_notes e _nota são extraídas
+# ANTES do strip e injetadas como bloco de instruções explícito no prompt.
+_INTERNAL_CONTROL_KEYS: frozenset[str] = frozenset({
+    "_extraction_notes",
+    "_nota",
+    "_instrucoes_hierarquia",
+    "_section_hints",
+    "_section_threshold",
+    "_section_field_map",
+    "_field_hints",
+    "exemplo",
+    "descricao",    # chave descritiva do schema, não dado a extrair
+})
+
+
+def _strip_control_keys(obj: Any) -> Any:
+    """
+    Remove recursivamente todas as chaves de _INTERNAL_CONTROL_KEYS de dicts
+    em qualquer nível de profundidade.
+
+    Necessário porque _SCHEMA_CONTROL_KEYS só filtra o topo do schema.
+    Chaves como `_extraction_notes` dentro de `rateio_oidf` ou `_nota` dentro
+    de itens do `exemplo` chegam à LLM como campos a preencher, quebrando a
+    extração.
+    """
+    if isinstance(obj, dict):
+        return {
+            k: _strip_control_keys(v)
+            for k, v in obj.items()
+            if k not in _INTERNAL_CONTROL_KEYS
+        }
+    if isinstance(obj, list):
+        return [_strip_control_keys(item) for item in obj]
+    return obj
+
+
+# ---------------------------------------------------------------------------
+# Extração de instruções especiais do exemplo/schema (antes do strip)
+# ---------------------------------------------------------------------------
+
+def _extract_special_instructions(
+    exemplo:     dict,
+    schema:      dict,
+    field_hints: dict | None = None,
+) -> str:
+    """
+    Coleta instruções de extração do exemplo e do schema ANTES de _strip_control_keys.
+
+    Fontes (em ordem de aparição no bloco gerado):
+    1. exemplo._instrucoes_hierarquia → regras de hierarquia dos itens
+    2. field_hints                    → instruções por campo (do schema raiz,
+                                        passadas explicitamente pois já foram
+                                        removidas de extraction_schema)
+    3. _extraction_notes em nós do schema → dicas de formato/estrutura
+
+    Retorna bloco de texto formatado para injetar no prompt antes do conteúdo
+    da planilha, ou "" se não houver nenhuma instrução.
+
+    Como adicionar instruções no schema:
+      "_instrucoes_hierarquia" (em exemplo):
+        ["Grupos de 1º nível: MAIÚSCULAS. Itens de 2º nível: Title Case."]
+
+      "_field_hints" (no topo do schema):
+        {"metadados.mes_vigente": "Use a ÚLTIMA aba mensal do documento."}
+
+      "_extraction_notes" (em qualquer nó do schema):
+        "A tabela tem formato esparso — col 1 = nome, col 2 = adesão..."
+    """
+    blocks: list[str] = []
+
+    # 1. Instruções de hierarquia no topo do exemplo
+    hier = exemplo.get("_instrucoes_hierarquia") if isinstance(exemplo, dict) else None
+    if isinstance(hier, list) and hier:
+        blocks.append("## Instruções de hierarquia (obrigatórias)")
+        for rule in hier:
+            blocks.append(f"- {rule}")
+
+    # 2. _field_hints — instruções específicas por campo
+    effective_hints = field_hints or (
+        schema.get("_field_hints", {}) if isinstance(schema, dict) else {}
+    )
+    if isinstance(effective_hints, dict) and effective_hints:
+        if blocks:
+            blocks.append("")
+        blocks.append("## Instruções por campo")
+        for field_path, hint in effective_hints.items():
+            blocks.append(f"- `{field_path}`: {hint}")
+
+    # 3. _extraction_notes em qualquer nível do schema
+    notes = _collect_extraction_notes(schema)
+    if notes:
+        if blocks:
+            blocks.append("")
+        blocks.append("## Notas de extração")
+        for note in notes:
+            blocks.append(f"- {note}")
+
+    return "\n".join(blocks)
+
+
+def _collect_extraction_notes(node: Any) -> list[str]:
+    """Coleta todos os valores de _extraction_notes recursivamente no schema."""
+    notes: list[str] = []
+    if isinstance(node, dict):
+        if "_extraction_notes" in node and isinstance(node["_extraction_notes"], str):
+            notes.append(node["_extraction_notes"])
+        for v in node.values():
+            notes.extend(_collect_extraction_notes(v))
+    elif isinstance(node, list):
+        for item in node:
+            notes.extend(_collect_extraction_notes(item))
+    return notes
 
 
 # ---------------------------------------------------------------------------
@@ -772,9 +991,12 @@ def _filter_schema_for_sections(
     if not relevant:
         return extraction_schema
 
-    # metadados sempre incluído como âncora de contexto
-    relevant.add("metadados")
-
+    # "metadados" é incluído apenas quando explicitamente declarado no _section_field_map
+    # para a seção em questão. Seções como QUANTUM que só precisam extrair "quantum"
+    # não devem receber "metadados" como âncora, pois não têm informação temporal
+    # (mes_vigente, competencia) e causam hallucination no merge first-value-wins.
+    # Para incluir metadados em uma seção, declare-o explicitamente:
+    #   "JAN": ["meses", "metadados"]
     filtered = {k: v for k, v in extraction_schema.items() if k in relevant}
     return filtered
 
@@ -784,25 +1006,43 @@ def _filter_schema_for_sections(
 # ---------------------------------------------------------------------------
 
 def _extract_chunk(
-    client:      PeersBrainOpenAI,
-    model:       str,
-    text:        str,
-    metadados:   dict,
-    exemplo:     dict,
-    process_key: str,
-    chunk_label: str,
+    client:        PeersBrainOpenAI,
+    model:         str,
+    text:          str,
+    metadados:     dict,
+    exemplo:       dict,
+    process_key:   str,
+    chunk_label:   str,
+    field_hints:   dict | None = None,   # _field_hints do schema raiz, já extraídos
 ) -> dict:
-    # Filtra o exemplo para ter os mesmos campos de topo do schema enviado.
-    # Quando o schema é filtrado para uma seção específica (ex: só rateio_oidf),
-    # um exemplo com todos os campos confunde a LLM sobre o que preencher.
+    # 1. Filtra o exemplo para ter os mesmos campos de topo do schema enviado.
     schema_keys   = set(metadados.keys())
     exemplo_chunk = {k: v for k, v in exemplo.items() if k in schema_keys} if exemplo else {}
 
+    # 2. Extrai instruções especiais ANTES do strip.
+    #    Usa o `exemplo` completo (não o filtrado) porque _instrucoes_hierarquia
+    #    fica no topo do exemplo e não passa pelo filtro de schema_keys.
+    #    `field_hints` vem do schema raiz (stripped antes de chegar aqui, então
+    #    deve ser passado explicitamente pelo chamador).
+    special_instructions = _extract_special_instructions(
+        exemplo or {}, metadados, field_hints=field_hints or {},
+    )
+    if special_instructions:
+        logger.info("Chunk '%s': instruções especiais injetadas (%d chars).", chunk_label, len(special_instructions))
+
+    # 3. Remove chaves de controle internas de todos os níveis do schema e
+    #    do exemplo antes de enviar à LLM. Sem isso, _extraction_notes dentro
+    #    de rateio_oidf e _nota dentro dos itens do exemplo chegam à LLM como
+    #    campos a preencher, quebrando a extração.
+    schema_clean  = _strip_control_keys(metadados)
+    exemplo_clean = _strip_control_keys(exemplo_chunk)
+
     user_prompt = _build_extraction_prompt(
         text=text,
-        metadados=metadados,
-        exemplo=exemplo_chunk,
+        metadados=schema_clean,
+        exemplo=exemplo_clean,
         section_hint=chunk_label,
+        special_instructions=special_instructions,
     )
     try:
         raw    = _call_llm(client, model, _EXTRACTION_SYSTEM, user_prompt, chunk_label)
@@ -866,6 +1106,7 @@ def build_json(
     extraction_schema  = {k: v for k, v in schema.items() if k not in _SCHEMA_CONTROL_KEYS}
     exemplo            = schema.get("exemplo", {})
     section_field_map  = schema.get("_section_field_map", {})
+    field_hints        = schema.get("_field_hints", {})   # extraído antes do strip
     client            = PeersBrainOpenAI(auth_token=auth_token, base_url=base_url)
     sanitized         = _sanitize(markdown)
 
@@ -876,6 +1117,7 @@ def build_json(
             return _extract_chunk(
                 client, model, sanitized, extraction_schema, exemplo, process_key,
                 chunk_label=f"{process_key}/direto",
+                field_hints=field_hints,
             )
         except Exception as exc:
             logger.error("Extração direta falhou: %s", exc)
@@ -902,14 +1144,23 @@ def build_json(
         context_text = context_text[:CONTEXT_BUDGET] + "\n[... contexto truncado ...]"
         logger.warning("Contexto fixo truncado em %s chars.", f"{CONTEXT_BUDGET:,}")
 
+    # Injeta lista de seções do documento para que a LLM identifique
+    # o mês mais recente (es: "03 MAR" é o último de "01 JAN, 02 FEV, 03 MAR").
+    all_section_names = ", ".join(s["name"] for s in data_sections)
+    doc_sections_line = f"[SEÇÕES DO DOCUMENTO: {all_section_names}]\n\n"
+
     context_header = (
-        "[CONTEXTO FIXO — presente em todos os trechos]\n"
-        f"{context_text}\n"
-        "[FIM DO CONTEXTO FIXO]\n\n"
-    ) if context_text else ""
+        doc_sections_line
+        + (
+            "[CONTEXTO FIXO — presente em todos os trechos]\n"
+            f"{context_text}\n"
+            "[FIM DO CONTEXTO FIXO]\n\n"
+            if context_text else ""
+        )
+    )
 
     # 3. Chunking das seções selecionadas
-    data_budget = max(MAX_EXTRACT_CHARS - len(context_header), 2_000)
+    data_budget = max(MAX_CHUNK_CHARS - len(context_header), 2_000)
     chunks      = _group_into_chunks(data_sections, max_chars=data_budget)
 
     logger.info(
@@ -948,10 +1199,35 @@ def build_json(
             result = _extract_chunk(
                 client, model, full_text, chunk_schema, exemplo,
                 process_key, chunk_label,
+                field_hints=field_hints,
             )
             if result:
                 partial_results.append(result)
                 logger.info("Chunk %d: OK — %d campos.", i, len(result))
+                # Log de arrays para diagnóstico de merge (ex: participantes por mês)
+                for key, val in result.items():
+                    if isinstance(val, list):
+                        logger.info(
+                            "  Chunk %d | %s: %d item(s)",
+                            i, key, len(val),
+                        )
+                        for item in val:
+                            if isinstance(item, dict):
+                                sub_counts = {
+                                    k: len(v)
+                                    for k, v in item.items()
+                                    if isinstance(v, list)
+                                }
+                                id_keys = [
+                                    f"{k}={item[k]!r}"
+                                    for k in ("mes", "numero", "nome")
+                                    if k in item
+                                ]
+                                logger.info(
+                                    "    %s | arrays: %s",
+                                    ", ".join(id_keys) or "(sem chave id)",
+                                    sub_counts or "—",
+                                )
         except Exception as exc:
             logger.warning("Chunk %d falhou: %s — continuando.", i, exc)
 
@@ -1006,7 +1282,7 @@ def diagnose_md(doc_text: str, schema: dict | None = None) -> None:
 
     raw_ctx_len  = sum(len(s["content"]) for s in context_sections)
     ctx_injected = min(raw_ctx_len, CONTEXT_BUDGET)
-    data_budget  = max(MAX_EXTRACT_CHARS - ctx_injected - 80, 2_000)
+    data_budget  = max(MAX_CHUNK_CHARS - ctx_injected - 80, 2_000)
 
     print(f"\nSeções totais    : {len(all_sections)}")
     print(f"Seções contexto  : {[s['name'] for s in context_sections]}")
