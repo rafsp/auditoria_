@@ -617,14 +617,26 @@
     ]
   ],
   "_section_field_map": {
-    "QUANTUM": [
-      "quantum"
-    ],
-    "Rateio OIDF": [
-      "rateio_oidf"
-    ],
-    "Resumo": [
-      "resumo"
-    ]
+    "QUANTUM":     ["quantum"],
+    "Rateio OIDF": ["rateio_oidf"],
+    "Resumo":      ["resumo"],
+    "JAN": ["meses", "metadados"],
+    "FEV": ["meses", "metadados"],
+    "MAR": ["meses", "metadados"],
+    "ABR": ["meses", "metadados"],
+    "MAI": ["meses", "metadados"],
+    "JUN": ["meses", "metadados"],
+    "JUL": ["meses", "metadados"],
+    "AGO": ["meses", "metadados"],
+    "SET": ["meses", "metadados"],
+    "OUT": ["meses", "metadados"],
+    "NOV": ["meses", "metadados"],
+    "DEZ": ["meses", "metadados"]
+  },
+
+  "_field_hints": {
+    "metadados.mes_vigente": "Use a ÚLTIMA aba mensal presente no documento como mês vigente (ex: se existem abas 01 JAN, 02 FEV e 03 MAR, o valor é '03 MAR'). Não use a primeira aba.",
+    "metadados.competencia": "Formato MM/AAAA do ÚLTIMO mês presente no documento. Se a última aba é '03 MAR', competencia = '03/2026'. Não use o primeiro mês visível.",
+    "meses[].mes": "O valor de 'mes' DEVE ser exatamente igual ao nome da seção indicada em [SEÇÕES NESTE TRECHO: ...]. Se o trecho indica '01 JAN', use '01 JAN'. Se indica '02 FEV', use '02 FEV'. Nunca invente ou altere o formato — isso é crítico para o merge correto entre sub-blocos da mesma aba."
   }
 }

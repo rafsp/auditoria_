@@ -89,167 +89,167 @@
         "total_orcado": 32644551.62476539,
         "resumo_periodo": {
           "orcado": 9084574.05921439,
-          "realizado": 9145485.880914213,
-          "delta": 60911.82169982232,
+          "realizado": null,
+          "delta": null,
           "saldo_ano_seguinte": 24559339.903851174
         },
         "ciclos": [
           {
-            "numero": "CICLO 01 - JAN",
+            "numero": 1,
             "orcado": 2973653.204663667,
             "medicao": 3215404.244999999,
             "delta": 241751.04033633228
           },
           {
-            "numero": "CICLO 02 - FEV",
+            "numero": 2,
             "orcado": 2868194.529884058,
             "medicao": 2929379.2059142133,
             "delta": 61184.67603015527
           },
           {
-            "numero": "CICLO 03 - MAR",
+            "numero": 3,
             "orcado": 3242726.324666667,
             "medicao": 3000702.4299999997,
             "delta": -242023.8946666671
           },
           {
-            "numero": "CICLO 04 - ABR",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 4,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 05 - MAI",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 5,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 06 - JUN",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 6,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 07 - JUL",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 7,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 08 - AGO",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 8,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 09 - SET",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 9,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 10 - OUT",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 10,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 11 - NOV",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 11,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 12 - DEZ",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 12,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           }
         ],
         "detalhamento_diferencas": null,
         "itens": [
           {
             "nome": "Diretório de Participantes",
-            "total_orcado": 9196532,
+            "total_orcado": 9196532.0,
             "resumo_periodo": {
-              "orcado": 2299133,
-              "realizado": 2482193.8200000003,
-              "delta": 183060.8200000003,
+              "orcado": 2299133.0,
+              "realizado": null,
+              "delta": null,
               "saldo_ano_seguinte": 6714338.18
             },
             "ciclos": [
               {
-                "numero": "CICLO 01 - JAN",
+                "numero": 1,
                 "orcado": 766377.6666666666,
                 "medicao": 803517.96,
                 "delta": 37140.293333333335
               },
               {
-                "numero": "CICLO 02 - FEV",
+                "numero": 2,
                 "orcado": 766377.6666666666,
-                "medicao": 707127,
+                "medicao": 707127.0,
                 "delta": -59250.66666666663
               },
               {
-                "numero": "CICLO 03 - MAR",
+                "numero": 3,
                 "orcado": 766377.6666666666,
                 "medicao": 971548.8600000001,
                 "delta": 205171.19333333347
               },
               {
-                "numero": "CICLO 04 - ABR",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 05 - MAI",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 06 - JUN",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 07 - JUL",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 08 - AGO",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 09 - SET",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 10 - OUT",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 11 - NOV",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 12 - DEZ",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               }
             ],
             "detalhamento_diferencas": null,
@@ -257,173 +257,173 @@
             "subitens": [
               {
                 "nome": "Sustentação",
-                "total_orcado": 9196532,
+                "total_orcado": 9196532.0,
                 "resumo_periodo": {
-                  "orcado": 2299133,
-                  "realizado": 2482193.8200000003,
-                  "delta": 183060.8200000003,
+                  "orcado": 2299133.0,
+                  "realizado": null,
+                  "delta": null,
                   "saldo_ano_seguinte": 6714338.18
                 },
                 "ciclos": [
                   {
-                    "numero": "CICLO 01 - JAN",
+                    "numero": 1,
                     "orcado": 766377.6666666666,
                     "medicao": 803517.96,
                     "delta": 37140.293333333335
                   },
                   {
-                    "numero": "CICLO 02 - FEV",
+                    "numero": 2,
                     "orcado": 766377.6666666666,
-                    "medicao": 707127,
+                    "medicao": 707127.0,
                     "delta": -59250.66666666663
                   },
                   {
-                    "numero": "CICLO 03 - MAR",
+                    "numero": 3,
                     "orcado": 766377.6666666666,
                     "medicao": 971548.8600000001,
                     "delta": 205171.19333333347
                   },
                   {
-                    "numero": "CICLO 04 - ABR",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 05 - MAI",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 06 - JUN",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 07 - JUL",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 08 - AGO",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 09 - SET",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 10 - OUT",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 11 - NOV",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 12 - DEZ",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   }
                 ],
-                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização no valor orçado e montante não repassado no ciclo 02-26. Há previsão de contemplar a nacionalização a partir do ciclo 07.",
-                "fornecedores": "RAIDIAM"
+                "detalhamento_diferencas": null,
+                "fornecedores": null
               }
             ]
           },
           {
             "nome": "Motor de Conformidade",
-            "total_orcado": 8436196,
+            "total_orcado": 8436196.0,
             "resumo_periodo": {
-              "orcado": 2109049,
-              "realizado": 2191281.9,
-              "delta": 82232.8999999999,
+              "orcado": 2109049.0,
+              "realizado": null,
+              "delta": null,
               "saldo_ano_seguinte": 6244914.1
             },
             "ciclos": [
               {
-                "numero": "CICLO 01 - JAN",
+                "numero": 1,
                 "orcado": 703016.3333333334,
                 "medicao": 719289.86,
                 "delta": 16273.526666666614
               },
               {
-                "numero": "CICLO 02 - FEV",
+                "numero": 2,
                 "orcado": 703016.3333333334,
                 "medicao": 620014.86,
                 "delta": -83001.47333333339
               },
               {
-                "numero": "CICLO 03 - MAR",
+                "numero": 3,
                 "orcado": 703016.3333333334,
                 "medicao": 851977.18,
                 "delta": 148960.84666666668
               },
               {
-                "numero": "CICLO 04 - ABR",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 05 - MAI",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 06 - JUN",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 07 - JUL",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 08 - AGO",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 09 - SET",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 10 - OUT",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 11 - NOV",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 12 - DEZ",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               }
             ],
             "detalhamento_diferencas": null,
@@ -431,89 +431,3983 @@
             "subitens": [
               {
                 "nome": "Sustentação",
-                "total_orcado": 8436196,
+                "total_orcado": 8436196.0,
                 "resumo_periodo": {
-                  "orcado": 2109049,
-                  "realizado": 2191281.9,
-                  "delta": 82232.8999999999,
+                  "orcado": 2109049.0,
+                  "realizado": null,
+                  "delta": null,
                   "saldo_ano_seguinte": 6244914.1
                 },
                 "ciclos": [
                   {
-                    "numero": "CICLO 01 - JAN",
+                    "numero": 1,
                     "orcado": 703016.3333333334,
                     "medicao": 719289.86,
                     "delta": 16273.526666666614
                   },
                   {
-                    "numero": "CICLO 02 - FEV",
+                    "numero": 2,
                     "orcado": 703016.3333333334,
                     "medicao": 620014.86,
                     "delta": -83001.47333333339
                   },
                   {
-                    "numero": "CICLO 03 - MAR",
+                    "numero": 3,
                     "orcado": 703016.3333333334,
                     "medicao": 851977.18,
                     "delta": 148960.84666666668
                   },
                   {
-                    "numero": "CICLO 04 - ABR",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 05 - MAI",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 06 - JUN",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 07 - JUL",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 08 - AGO",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 09 - SET",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 10 - OUT",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 11 - NOV",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 12 - DEZ",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   }
                 ],
-                "detalhamento_diferencas": "Divergência apresentada devido a consideração da nacionalização no valor orçado e montante não repassado no ciclo 02-26. Há previsão de contemplar a nacionalização a partir do ciclo 07.",
-                "fornecedores": "RAIDIAM"
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Recursos N2",
+            "total_orcado": 4328913.0,
+            "resumo_periodo": {
+              "orcado": 1059450.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 3268638.84
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 353150.0,
+                "medicao": 353424.72,
+                "delta": 274.71999999997206
+              },
+              {
+                "numero": 2,
+                "orcado": 353150.0,
+                "medicao": 353424.72,
+                "delta": 274.71999999997206
+              },
+              {
+                "numero": 3,
+                "orcado": 353150.0,
+                "medicao": 353424.72,
+                "delta": 274.71999999997206
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Suporte N2",
+                "total_orcado": 4328913.0,
+                "resumo_periodo": {
+                  "orcado": 1059450.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 3268638.84
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 353150.0,
+                    "medicao": 353424.72,
+                    "delta": 274.71999999997206
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 353150.0,
+                    "medicao": 353424.72,
+                    "delta": 274.71999999997206
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 353150.0,
+                    "medicao": 353424.72,
+                    "delta": 274.71999999997206
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Squad Hub",
+            "total_orcado": 3951879.5652173916,
+            "resumo_periodo": {
+              "orcado": 958383.5652173914,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 2955935.5652173916
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 341218.0,
+                "medicao": 328024.0,
+                "delta": -13194.0
+              },
+              {
+                "numero": 2,
+                "orcado": 264989.5652173913,
+                "medicao": 373352.0,
+                "delta": 108362.4347826087
+              },
+              {
+                "numero": 3,
+                "orcado": 352176.0,
+                "medicao": 294568.0,
+                "delta": -57608.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Certificados ICP para MOP",
+                "total_orcado": 5000.0,
+                "resumo_periodo": {
+                  "orcado": 5000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 5000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 5000.0,
+                    "medicao": 0.0,
+                    "delta": -5000.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Certificações FAPI para MOP",
+                "total_orcado": 24869.5652173913,
+                "resumo_periodo": {
+                  "orcado": 24869.565217391304,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 24869.5652173913
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 24869.565217391304,
+                    "medicao": 0.0,
+                    "delta": -24869.565217391304
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
+                "total_orcado": 2044280.0,
+                "resumo_periodo": {
+                  "orcado": 483952.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1534465.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 175224.0,
+                    "medicao": 170567.0,
+                    "delta": -4657.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 125160.0,
+                    "medicao": 194584.0,
+                    "delta": 69424.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 183568.0,
+                    "medicao": 144664.0,
+                    "delta": -38904.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "MOP - Sustentação",
+                "total_orcado": 1877730.0,
+                "resumo_periodo": {
+                  "orcado": 444562.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1391601.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 160994.0,
+                    "medicao": 157457.0,
+                    "delta": -3537.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 114960.0,
+                    "medicao": 178768.0,
+                    "delta": 63808.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 168608.0,
+                    "medicao": 149904.0,
+                    "delta": -18704.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Recursos Infra e DevOps",
+            "total_orcado": 2549153.76,
+            "resumo_periodo": {
+              "orcado": 596137.44,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 2024987.8
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 201917.52000000002,
+                "medicao": 187649.91999999998,
+                "delta": -14267.600000000035
+              },
+              {
+                "numero": 2,
+                "orcado": 182687.28,
+                "medicao": 169886.15999999997,
+                "delta": -12801.120000000024
+              },
+              {
+                "numero": 3,
+                "orcado": 211532.64,
+                "medicao": 166629.88,
+                "delta": -44902.76000000001
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Incident Manager, Change Management e Agilista",
+                "total_orcado": 1026104.48,
+                "resumo_periodo": {
+                  "orcado": 239959.84,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 803174.52
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 81276.72,
+                    "medicao": 76454.4,
+                    "delta": -4822.320000000007
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 73536.07999999999,
+                    "medicao": 79895.76,
+                    "delta": 6359.680000000008
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 85147.04000000001,
+                    "medicao": 66579.8,
+                    "delta": -18567.240000000005
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Sustentação Infra",
+                "total_orcado": 1523049.28,
+                "resumo_periodo": {
+                  "orcado": 356177.6,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1221813.28
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 120640.8,
+                    "medicao": 111195.52,
+                    "delta": -9445.279999999999
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 109151.20000000001,
+                    "medicao": 89990.4,
+                    "delta": -19160.800000000017
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 126385.6,
+                    "medicao": 100050.08,
+                    "delta": -26335.520000000004
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Jornadas",
+            "total_orcado": 1864000.0,
+            "resumo_periodo": {
+              "orcado": 426000.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 1728654.4
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 142000.0,
+                "medicao": 105096.96,
+                "delta": -36903.03999999999
+              },
+              {
+                "numero": 2,
+                "orcado": 142000.0,
+                "medicao": 0.0,
+                "delta": -142000.0
+              },
+              {
+                "numero": 3,
+                "orcado": 142000.0,
+                "medicao": 30248.64,
+                "delta": -111751.36
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": 1864000.0,
+                "resumo_periodo": {
+                  "orcado": 426000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1728654.4
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 142000.0,
+                    "medicao": 105096.96,
+                    "delta": -36903.03999999999
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 142000.0,
+                    "medicao": 0.0,
+                    "delta": -142000.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 142000.0,
+                    "medicao": 30248.64,
+                    "delta": -111751.36
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Infra e Serviços Cloud",
+            "total_orcado": 2611270.0,
+            "resumo_periodo": {
+              "orcado": 652818.9999966667,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 2173289.16
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 217606.33333,
+                "medicao": 136001.86,
+                "delta": -81604.47333000001
+              },
+              {
+                "numero": 2,
+                "orcado": 217606.33333333334,
+                "medicao": 146648.93,
+                "delta": -70957.40333333335
+              },
+              {
+                "numero": 3,
+                "orcado": 217606.33333333334,
+                "medicao": 155330.05,
+                "delta": -62276.283333333355
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Serviços e Infraestrutura Cloud para DR",
+                "total_orcado": 190000.0,
+                "resumo_periodo": {
+                  "orcado": 47499.999996666666,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 190000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 15833.33333,
+                    "medicao": 0.0,
+                    "delta": -15833.33333
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 15833.333333333334,
+                    "medicao": 0.0,
+                    "delta": -15833.333333333334
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 15833.333333333334,
+                    "medicao": 0.0,
+                    "delta": -15833.333333333334
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Serviços e Aplicação Cloud",
+                "total_orcado": 2421270.0,
+                "resumo_periodo": {
+                  "orcado": 605319.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1983289.1600000001
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 201773.0,
+                    "medicao": 136001.86,
+                    "delta": -65771.14000000001
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 201773.0,
+                    "medicao": 146648.93,
+                    "delta": -55124.07000000001
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 201773.0,
+                    "medicao": 155330.05,
+                    "delta": -46442.95000000001
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Licenças",
+            "total_orcado": 874400.0,
+            "resumo_periodo": {
+              "orcado": 283100.0000003333,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 506837.1240857864
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 31033.333333666666,
+                "medicao": 3105.56,
+                "delta": -27927.773333666664
+              },
+              {
+                "numero": 2,
+                "orcado": 16033.333333333334,
+                "medicao": 358888.2859142136,
+                "delta": 342854.95258088026
+              },
+              {
+                "numero": 3,
+                "orcado": 236033.3333333333,
+                "medicao": 5569.030000000001,
+                "delta": -230464.30333333332
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Microsoft Defender for Office 365",
+                "total_orcado": 14000.0,
+                "resumo_periodo": {
+                  "orcado": 3500.0000003333334,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 13285.62
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 1166.666667,
+                    "medicao": 0.0,
+                    "delta": -1166.666667
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 1166.6666666666667,
+                    "medicao": 0.0,
+                    "delta": -1166.6666666666667
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 1166.6666666666667,
+                    "medicao": 714.38,
+                    "delta": -452.28666666666675
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Microsoft Defender for Endpoint Plan 2",
+                "total_orcado": 28800.0,
+                "resumo_periodo": {
+                  "orcado": 7200.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 28767.63
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 2400.0,
+                    "medicao": 0.0,
+                    "delta": -2400.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 2400.0,
+                    "medicao": 0.0,
+                    "delta": -2400.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 2400.0,
+                    "medicao": 32.37,
+                    "delta": -2367.63
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Microsoft Entra ID P3",
+                "total_orcado": 57600.0,
+                "resumo_periodo": {
+                  "orcado": 14400.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 55883.28
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 4800.0,
+                    "medicao": 0.0,
+                    "delta": -4800.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 4800.0,
+                    "medicao": 0.0,
+                    "delta": -4800.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 4800.0,
+                    "medicao": 1716.72,
+                    "delta": -3083.2799999999997
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento GitHub Advanced Security",
+                "total_orcado": 140000.0,
+                "resumo_periodo": {
+                  "orcado": 140000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 39301.83163093064
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 100698.16836906936,
+                    "delta": 100698.16836906936
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 140000.0,
+                    "medicao": 0.0,
+                    "delta": -140000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento Tenable",
+                "total_orcado": 145000.0,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 145000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento Ferramenta Assinatura Digital",
+                "total_orcado": 15000.0,
+                "resumo_periodo": {
+                  "orcado": 15000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 15000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 15000.0,
+                    "medicao": 0.0,
+                    "delta": -15000.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento Microsoft 365 - Governança",
+                "total_orcado": 44000.0,
+                "resumo_periodo": {
+                  "orcado": 11000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 35874.32
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 3666.6666666666665,
+                    "medicao": 2708.56,
+                    "delta": -958.1066666666666
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 3666.6666666666665,
+                    "medicao": 2708.56,
+                    "delta": -958.1066666666666
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 3666.6666666666665,
+                    "medicao": 2708.56,
+                    "delta": -958.1066666666666
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento - Serviços de IA",
+                "total_orcado": 36000.0,
+                "resumo_periodo": {
+                  "orcado": 9000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 36000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 3000.0,
+                    "medicao": 0.0,
+                    "delta": -3000.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 3000.0,
+                    "medicao": 0.0,
+                    "delta": -3000.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 3000.0,
+                    "medicao": 0.0,
+                    "delta": -3000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento Atlassian",
+                "total_orcado": 70000.0,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 70000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento GitHub Enterprise",
+                "total_orcado": 80000.0,
+                "resumo_periodo": {
+                  "orcado": 80000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 30204.20245485581
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 49795.79754514419,
+                    "delta": 49795.79754514419
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 80000.0,
+                    "medicao": 0.0,
+                    "delta": -80000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento Dynatrace",
+                "total_orcado": 232000.0,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 26711.23999999999
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 205288.76,
+                    "delta": 205288.76
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenciamento GPT Maker",
+                "total_orcado": 12000.0,
+                "resumo_periodo": {
+                  "orcado": 3000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 10809.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 1000.0,
+                    "medicao": 397.0,
+                    "delta": -603.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 1000.0,
+                    "medicao": 397.0,
+                    "delta": -603.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 1000.0,
+                    "medicao": 397.0,
+                    "delta": -603.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Programa Integrado de Segurança",
+            "total_orcado": 1491275.7,
+            "resumo_periodo": {
+              "orcado": 283350.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 901454.7749999999
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 79950.0,
+                "medicao": 402892.125,
+                "delta": 322942.125
+              },
+              {
+                "numero": 2,
+                "orcado": 79950.0,
+                "medicao": 106978.8,
+                "delta": 27028.800000000003
+              },
+              {
+                "numero": 3,
+                "orcado": 123450.0,
+                "medicao": 79950.0,
+                "delta": -43500.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação (Contrato DropReal)",
+                "total_orcado": 966275.7,
+                "resumo_periodo": {
+                  "orcado": 239850.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 726425.7
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 79950.0,
+                    "medicao": 79950.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 79950.0,
+                    "medicao": 79950.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 79950.0,
+                    "medicao": 79950.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Ordens de Serviço",
+                "total_orcado": 150000.0,
+                "resumo_periodo": {
+                  "orcado": 37500.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 122971.2
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 27028.8,
+                    "delta": 27028.8
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 37500.0,
+                    "medicao": 0.0,
+                    "delta": -37500.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Afiliação OIDF",
+                "total_orcado": 351000.0,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 28057.875
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 322942.125,
+                    "delta": 322942.125
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Eventos de Cybersegurança",
+                "total_orcado": 24000.0,
+                "resumo_periodo": {
+                  "orcado": 6000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 24000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 6000.0,
+                    "medicao": 0.0,
+                    "delta": -6000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Service Desk",
+            "total_orcado": 876924.1195479999,
+            "resumo_periodo": {
+              "orcado": 217671.054,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 698081.7895480001
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 72557.01800000001,
+                "medicao": 58566.149999999994,
+                "delta": -13990.868000000017
+              },
+              {
+                "numero": 2,
+                "orcado": 72557.01800000001,
+                "medicao": 59526.78,
+                "delta": -13030.238000000012
+              },
+              {
+                "numero": 3,
+                "orcado": 72557.01800000001,
+                "medicao": 60749.399999999994,
+                "delta": -11807.618000000017
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": 556757.18094,
+                "resumo_periodo": {
+                  "orcado": 138198.87,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 422453.15094
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 46066.29,
+                    "medicao": 44768.009999999995,
+                    "delta": -1298.280000000006
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 46066.29,
+                    "medicao": 44768.009999999995,
+                    "delta": -1298.280000000006
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 46066.29,
+                    "medicao": 44768.009999999995,
+                    "delta": -1298.280000000006
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Licenças",
+                "total_orcado": 320166.938608,
+                "resumo_periodo": {
+                  "orcado": 79472.18400000001,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 275628.638608
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 26490.728000000003,
+                    "medicao": 13798.14,
+                    "delta": -12692.588000000003
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 26490.728000000003,
+                    "medicao": 14758.77,
+                    "delta": -11731.958000000002
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 26490.728000000003,
+                    "medicao": 15981.39,
+                    "delta": -10509.338000000003
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Plataforma de disputas",
+            "total_orcado": 244020.0,
+            "resumo_periodo": {
+              "orcado": 61005.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 186375.99
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 20335.0,
+                "medicao": 19214.67,
+                "delta": -1120.3300000000017
+              },
+              {
+                "numero": 2,
+                "orcado": 20335.0,
+                "medicao": 19214.67,
+                "delta": -1120.3300000000017
+              },
+              {
+                "numero": 3,
+                "orcado": 20335.0,
+                "medicao": 19214.67,
+                "delta": -1120.3300000000017
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": 244020.0,
+                "resumo_periodo": {
+                  "orcado": 61005.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 186375.99
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 20335.0,
+                    "medicao": 19214.67,
+                    "delta": -1120.3300000000017
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 20335.0,
+                    "medicao": 19214.67,
+                    "delta": -1120.3300000000017
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 20335.0,
+                    "medicao": 19214.67,
+                    "delta": -1120.3300000000017
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Privacidade de Dados",
+            "total_orcado": 139386.48,
+            "resumo_periodo": {
+              "orcado": 34476.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 104910.48000000001
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 11492.0,
+                "medicao": 11492.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 2,
+                "orcado": 11492.0,
+                "medicao": 11492.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 3,
+                "orcado": 11492.0,
+                "medicao": 11492.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "DPO as a Service",
+                "total_orcado": 139386.48,
+                "resumo_periodo": {
+                  "orcado": 34476.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 104910.48000000001
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 11492.0,
+                    "medicao": 11492.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 11492.0,
+                    "medicao": 11492.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 11492.0,
+                    "medicao": 11492.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "FVP",
+            "total_orcado": 5000.0,
+            "resumo_periodo": {
+              "orcado": 5000.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 2175.0
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 2,
+                "orcado": 5000.0,
+                "medicao": 2825.0,
+                "delta": -2175.0
+              },
+              {
+                "numero": 3,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": null,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 0.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Certificados ICP",
+                "total_orcado": 5000.0,
+                "resumo_periodo": {
+                  "orcado": 5000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 2175.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 5000.0,
+                    "medicao": 2825.0,
+                    "delta": -2175.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Mock OPIN",
+            "total_orcado": 404514.0,
+            "resumo_periodo": {
+              "orcado": 99000.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 317385.54
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 33000.0,
+                "medicao": 87128.46,
+                "delta": 54128.46000000001
+              },
+              {
+                "numero": 2,
+                "orcado": 33000.0,
+                "medicao": 0.0,
+                "delta": -33000.0
+              },
+              {
+                "numero": 3,
+                "orcado": 33000.0,
+                "medicao": 0.0,
+                "delta": -33000.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Sustentação",
+                "total_orcado": 404514.0,
+                "resumo_periodo": {
+                  "orcado": 99000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 317385.54
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 33000.0,
+                    "medicao": 87128.46,
+                    "delta": 54128.46000000001
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 33000.0,
+                    "medicao": 0.0,
+                    "delta": -33000.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 33000.0,
+                    "medicao": 0.0,
+                    "delta": -33000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
               }
             ]
           }
@@ -524,82 +4418,82 @@
         "total_orcado": 12917910.34,
         "resumo_periodo": {
           "orcado": 2195520.91,
-          "realizado": 2149291.86,
-          "delta": -46229.05000000028,
+          "realizado": null,
+          "delta": null,
           "saldo_ano_seguinte": 9708344.32
         },
         "ciclos": [
           {
-            "numero": "CICLO 01 - JAN",
+            "numero": 1,
             "orcado": 824163.28,
             "medicao": 800084.79,
             "delta": -24078.48999999999
           },
           {
-            "numero": "CICLO 02 - FEV",
+            "numero": 2,
             "orcado": 688334.0800000001,
             "medicao": 683570.51,
             "delta": -4763.570000000065
           },
           {
-            "numero": "CICLO 03 - MAR",
+            "numero": 3,
             "orcado": 683023.55,
             "medicao": 665636.56,
             "delta": -17386.98999999999
           },
           {
-            "numero": "CICLO 04 - ABR",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 4,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 05 - MAI",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 5,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 06 - JUN",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 6,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 07 - JUL",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 7,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 08 - AGO",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 8,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 09 - SET",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 9,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 10 - OUT",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 10,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 11 - NOV",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 11,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 12 - DEZ",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 12,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           }
         ],
         "detalhamento_diferencas": null,
@@ -608,173 +4502,1299 @@
             "nome": "Secretariado",
             "total_orcado": 6026463.48,
             "resumo_periodo": {
-              "orcado": 1490592,
-              "realizado": 1493050.71,
-              "delta": 2458.7099999999627,
+              "orcado": 1490592.0,
+              "realizado": null,
+              "delta": null,
               "saldo_ano_seguinte": 4533412.7700000005
             },
             "ciclos": [
               {
-                "numero": "CICLO 01 - JAN",
-                "orcado": 496864,
+                "numero": 1,
+                "orcado": 496864.0,
                 "medicao": 497683.57,
                 "delta": 819.570000000007
               },
               {
-                "numero": "CICLO 02 - FEV",
-                "orcado": 496864,
+                "numero": 2,
+                "orcado": 496864.0,
                 "medicao": 497683.57,
                 "delta": 819.570000000007
               },
               {
-                "numero": "CICLO 03 - MAR",
-                "orcado": 496864,
+                "numero": 3,
+                "orcado": 496864.0,
                 "medicao": 497683.57,
                 "delta": 819.570000000007
               },
               {
-                "numero": "CICLO 04 - ABR",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 05 - MAI",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 06 - JUN",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 07 - JUL",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 08 - AGO",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 09 - SET",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 10 - OUT",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 11 - NOV",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 12 - DEZ",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               }
             ],
-            "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA que teve resultado maior que o previsto",
-            "fornecedores": "PEERS",
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
             "subitens": [
               {
                 "nome": "Secretariado",
                 "total_orcado": 6026463.48,
                 "resumo_periodo": {
-                  "orcado": 1490592,
-                  "realizado": 1493050.71,
-                  "delta": 2458.7099999999627,
+                  "orcado": 1490592.0,
+                  "realizado": null,
+                  "delta": null,
                   "saldo_ano_seguinte": 4533412.7700000005
                 },
                 "ciclos": [
                   {
-                    "numero": "CICLO 01 - JAN",
-                    "orcado": 496864,
+                    "numero": 1,
+                    "orcado": 496864.0,
                     "medicao": 497683.57,
                     "delta": 819.570000000007
                   },
                   {
-                    "numero": "CICLO 02 - FEV",
-                    "orcado": 496864,
+                    "numero": 2,
+                    "orcado": 496864.0,
                     "medicao": 497683.57,
                     "delta": 819.570000000007
                   },
                   {
-                    "numero": "CICLO 03 - MAR",
-                    "orcado": 496864,
+                    "numero": 3,
+                    "orcado": 496864.0,
                     "medicao": 497683.57,
                     "delta": 819.570000000007
                   },
                   {
-                    "numero": "CICLO 04 - ABR",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 05 - MAI",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 06 - JUN",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 07 - JUL",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 08 - AGO",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 09 - SET",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 10 - OUT",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 11 - NOV",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   },
                   {
-                    "numero": "CICLO 12 - DEZ",
-                    "orcado": null,
-                    "medicao": null,
-                    "delta": null
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
                   }
                 ],
-                "detalhamento_diferencas": "Diferença de valores referente ao reajuste do IPCA que teve resultado maior que o previsto",
-                "fornecedores": "PEERS"
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Recursos Dedicados",
+            "total_orcado": 1751954.66,
+            "resumo_periodo": {
+              "orcado": 431349.70999999996,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 1365923.47
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 143470.08000000002,
+                "medicao": 126745.26,
+                "delta": -16724.82000000002
+              },
+              {
+                "numero": 2,
+                "orcado": 143470.08000000002,
+                "medicao": 127332.93999999999,
+                "delta": -16137.140000000029
+              },
+              {
+                "numero": 3,
+                "orcado": 144409.55,
+                "medicao": 131952.99,
+                "delta": -12456.559999999998
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Conselheiro Independente",
+                "total_orcado": 271570.7,
+                "resumo_periodo": {
+                  "orcado": 66483.47,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 204870.71000000002
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 21848.0,
+                    "medicao": 21956.26,
+                    "delta": 108.2599999999984
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 21848.0,
+                    "medicao": 21956.26,
+                    "delta": 108.2599999999984
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 22787.469999999998,
+                    "medicao": 22787.469999999998,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "CTO - Tecnologia e Operações",
+                "total_orcado": 1480383.96,
+                "resumo_periodo": {
+                  "orcado": 364866.24,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 1161052.76
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 121622.08,
+                    "medicao": 104789.0,
+                    "delta": -16833.08
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 121622.08,
+                    "medicao": 105376.68,
+                    "delta": -16245.400000000009
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 121622.08,
+                    "medicao": 109165.51999999999,
+                    "delta": -12456.560000000012
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Assessorias",
+            "total_orcado": 534350.0,
+            "resumo_periodo": {
+              "orcado": 106100.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 429856.0
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 52600.0,
+                "medicao": 35940.0,
+                "delta": -16660.0
+              },
+              {
+                "numero": 2,
+                "orcado": 26750.0,
+                "medicao": 32554.0,
+                "delta": 5804.0
+              },
+              {
+                "numero": 3,
+                "orcado": 26750.0,
+                "medicao": 36000.0,
+                "delta": 9250.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Jurídico",
+                "total_orcado": 210850.0,
+                "resumo_periodo": {
+                  "orcado": 25850.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 173106.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 25850.0,
+                    "medicao": 13690.0,
+                    "delta": -12160.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 10304.0,
+                    "delta": 10304.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 13750.0,
+                    "delta": 13750.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Auditoria",
+                "total_orcado": null,
+                "resumo_periodo": {
+                  "orcado": 0.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 0.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Comunicação",
+                "total_orcado": 323500.0,
+                "resumo_periodo": {
+                  "orcado": 80250.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 256750.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 26750.0,
+                    "medicao": 22250.0,
+                    "delta": -4500.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 26750.0,
+                    "medicao": 22250.0,
+                    "delta": -4500.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 26750.0,
+                    "medicao": 22250.0,
+                    "delta": -4500.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": null,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": null,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": null,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Eventos",
+            "total_orcado": 145000.0,
+            "resumo_periodo": {
+              "orcado": 36250.0,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 87032.0
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 0.0,
+                "medicao": 31968.0,
+                "delta": 31968.0
+              },
+              {
+                "numero": 2,
+                "orcado": 21250.0,
+                "medicao": 26000.0,
+                "delta": 4750.0
+              },
+              {
+                "numero": 3,
+                "orcado": 15000.0,
+                "medicao": 0.0,
+                "delta": -15000.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "Reuniões",
+                "total_orcado": 80000.0,
+                "resumo_periodo": {
+                  "orcado": 20000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 60000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 20000.0,
+                    "medicao": 20000.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Eventos",
+                "total_orcado": 60000.0,
+                "resumo_periodo": {
+                  "orcado": 15000.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 22032.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 31968.0,
+                    "delta": 31968.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 6000.0,
+                    "delta": 6000.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 15000.0,
+                    "medicao": 0.0,
+                    "delta": -15000.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              },
+              {
+                "nome": "Outros",
+                "total_orcado": 5000.0,
+                "resumo_periodo": {
+                  "orcado": 1250.0,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 5000.0
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 1250.0,
+                    "medicao": 0.0,
+                    "delta": -1250.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
+              }
+            ]
+          },
+          {
+            "nome": "Seguros",
+            "total_orcado": 131229.2,
+            "resumo_periodo": {
+              "orcado": 131229.2,
+              "realizado": null,
+              "delta": null,
+              "saldo_ano_seguinte": 23481.240000000005
+            },
+            "ciclos": [
+              {
+                "numero": 1,
+                "orcado": 131229.2,
+                "medicao": 107747.96,
+                "delta": -23481.240000000005
+              },
+              {
+                "numero": 2,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 3,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              },
+              {
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
+              }
+            ],
+            "detalhamento_diferencas": null,
+            "fornecedores": null,
+            "subitens": [
+              {
+                "nome": "D&O",
+                "total_orcado": 131229.2,
+                "resumo_periodo": {
+                  "orcado": 131229.2,
+                  "realizado": null,
+                  "delta": null,
+                  "saldo_ano_seguinte": 23481.240000000005
+                },
+                "ciclos": [
+                  {
+                    "numero": 1,
+                    "orcado": 131229.2,
+                    "medicao": 107747.96,
+                    "delta": -23481.240000000005
+                  },
+                  {
+                    "numero": 2,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 3,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 4,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 5,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 6,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 7,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 8,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 9,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 10,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 11,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  },
+                  {
+                    "numero": 12,
+                    "orcado": 0.0,
+                    "medicao": 0.0,
+                    "delta": 0.0
+                  }
+                ],
+                "detalhamento_diferencas": null,
+                "fornecedores": null
               }
             ]
           }
@@ -784,83 +5804,83 @@
         "nome": "CONTINGÊNCIA",
         "total_orcado": 911249.239,
         "resumo_periodo": {
-          "orcado": 0,
-          "realizado": 0,
-          "delta": 0,
+          "orcado": 0.0,
+          "realizado": null,
+          "delta": null,
           "saldo_ano_seguinte": 911249.239
         },
         "ciclos": [
           {
-            "numero": "CICLO 01 - JAN",
-            "orcado": 0,
-            "medicao": 0,
-            "delta": 0
+            "numero": 1,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 02 - FEV",
-            "orcado": 0,
-            "medicao": 0,
-            "delta": 0
+            "numero": 2,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 03 - MAR",
-            "orcado": 0,
-            "medicao": 0,
-            "delta": 0
+            "numero": 3,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 04 - ABR",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 4,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 05 - MAI",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 5,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 06 - JUN",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 6,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 07 - JUL",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 7,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 08 - AGO",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 8,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 09 - SET",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 9,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 10 - OUT",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 10,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 11 - NOV",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 11,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           },
           {
-            "numero": "CICLO 12 - DEZ",
-            "orcado": null,
-            "medicao": null,
-            "delta": null
+            "numero": 12,
+            "orcado": 0.0,
+            "medicao": 0.0,
+            "delta": 0.0
           }
         ],
         "detalhamento_diferencas": null,
@@ -869,83 +5889,83 @@
             "nome": "Necessidades adicionais projeto",
             "total_orcado": 911249.239,
             "resumo_periodo": {
-              "orcado": 0,
-              "realizado": 0,
-              "delta": 0,
+              "orcado": 0.0,
+              "realizado": null,
+              "delta": null,
               "saldo_ano_seguinte": 911249.239
             },
             "ciclos": [
               {
-                "numero": "CICLO 01 - JAN",
-                "orcado": 0,
-                "medicao": 0,
-                "delta": 0
+                "numero": 1,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 02 - FEV",
-                "orcado": 0,
-                "medicao": 0,
-                "delta": 0
+                "numero": 2,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 03 - MAR",
-                "orcado": 0,
-                "medicao": 0,
-                "delta": 0
+                "numero": 3,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 04 - ABR",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 4,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 05 - MAI",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 5,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 06 - JUN",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 6,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 07 - JUL",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 7,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 08 - AGO",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 8,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 09 - SET",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 9,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 10 - OUT",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 10,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 11 - NOV",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 11,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               },
               {
-                "numero": "CICLO 12 - DEZ",
-                "orcado": null,
-                "medicao": null,
-                "delta": null
+                "numero": 12,
+                "orcado": 0.0,
+                "medicao": 0.0,
+                "delta": 0.0
               }
             ],
             "detalhamento_diferencas": null,

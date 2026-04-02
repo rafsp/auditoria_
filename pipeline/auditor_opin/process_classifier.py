@@ -33,9 +33,13 @@ consome TODO o conteúdo do markdown e avalia CADA schema individualmente:
       peso  : 2 para campos required, 1 para opcionais
 
   Etapa 3 — Agregação
-    Múltiplas variantes de schema para o mesmo processo → score do processo
-    = média dos scores das variantes (todas precisam bater razoavelmente).
-    O processo com maior score médio é o classificado.
+    Múltiplas variantes de schema para o mesmo processo são agregadas por uma
+    política configurável:
+      • "max"    : usa a melhor variante do processo
+      • "avg"    : usa a média das variantes
+      • "hybrid" : combina melhor variante e média
+
+    O processo com maior score agregado é o classificado.
 
 Pontos de entrada:
   classify(markdown)              string markdown em memória
@@ -76,6 +80,7 @@ from typing import Any
 import openai
 from peersbrain.wrappers.openai import PeersBrainOpenAI
 
+from .pipeline_contracts import ClassificationDecision
 
 # ---------------------------------------------------------------------------
 # Logging — mesmo padrão do sheet_preprocessor.py
@@ -129,6 +134,8 @@ _SUBSECTION_KEYWORDS = ("observa",)   # usado pelo MarkdownPartitioner
 
 MAX_RETRIES   = 3
 RETRY_BACKOFF = 2.0   # segundos base (dobra a cada retry)
+AGGREGATION_POLICY = "max"   # opções: "max", "avg", "hybrid"
+HYBRID_MAX_WEIGHT  = 0.80    # usado apenas em policy="hybrid"
 
 
 # ---------------------------------------------------------------------------
@@ -164,14 +171,20 @@ class SchemaMatchResult:
 class ProcessScore:
     """
     Score agregado de um processo financeiro.
-    Se o processo tem múltiplas variantes de schema, score = média das variantes.
+    O modo de agregação entre variantes é configurável.
     """
     process_key:       str
     process_label:     str
-    score:             float               # média de coverage_score das variantes
-    required_coverage: float               # média de required_coverage das variantes
-    optional_coverage: float               # média de optional_coverage das variantes
-    schema_results:    list[SchemaMatchResult]   # resultado por variante
+    score:             float
+    required_coverage: float
+    optional_coverage: float
+    schema_results:    list[SchemaMatchResult]
+
+    best_schema_file:  str | None = None
+    best_schema_score: float = 0.0
+    variant_count:     int = 0
+    aggregation_policy: str = AGGREGATION_POLICY
+    aggregation_components: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -189,6 +202,7 @@ class ClassificationResult:
     reasoning:         str                     # da melhor variante do processo vencedor
     process_scores:    list[ProcessScore]      # todos os processos ordenados por score
     summarized:        bool                    # True se etapa de sumário foi executada
+    selected_schema_file: str | None = None    # variante vencedora do schema
     metadata:          dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -204,22 +218,100 @@ class ClassificationResult:
             return False
         return (scores[0] - scores[1]) < threshold
 
+    def _resolve_selected_schema_file(self) -> str | None:
+        """
+        Resolve o schema_file vencedor.
+        Prioriza o campo explícito `selected_schema_file`; se ausente,
+        tenta recomputar a partir de process_scores.
+        """
+        if self.selected_schema_file:
+            return self.selected_schema_file
+
+        winner_scores = [
+            ps for ps in self.process_scores
+            if ps.process_key == self.process
+        ]
+        if not winner_scores:
+            return None
+
+        winner = winner_scores[0]
+        if not winner.schema_results:
+            return None
+
+        best_variant = max(
+            winner.schema_results,
+            key=lambda r: r.coverage_score,
+            default=None,
+        )
+        return best_variant.schema_file if best_variant else None
+
+    def to_decision(self) -> ClassificationDecision:
+        """
+        Converte o resultado detalhado da classificação em um contrato
+        canônico de decisão operacional para a transposição.
+        """
+        if self.process == "erro":
+            raise ValueError(
+                "Não é possível gerar ClassificationDecision a partir de um "
+                "resultado de erro."
+            )
+
+        schema_file = self._resolve_selected_schema_file()
+        if not schema_file:
+            raise ValueError(
+                "ClassificationResult sem schema_file selecionado. "
+                "A decisão operacional exige a variante vencedora."
+            )
+
+        source_meta = {}
+        if isinstance(self.metadata, dict):
+            source_meta = self.metadata.get("source", {}) or {}
+
+        decision_meta = {}
+        if isinstance(self.metadata, dict):
+            decision_meta = {
+                "model": self.metadata.get("model"),
+                "base_url": self.metadata.get("base_url"),
+                "summarized": self.summarized,
+                "md_chars_original": self.metadata.get("md_chars_original"),
+                "md_chars_used": self.metadata.get("md_chars_used"),
+                "schemas_loaded": self.metadata.get("schemas_loaded"),
+                "schemas_evaluated": self.metadata.get("schemas_evaluated"),
+                "tokens": self.metadata.get("tokens"),
+            }
+
+        return ClassificationDecision(
+            process_key=self.process,
+            process_label=self.process_label,
+            schema_file=schema_file,
+            classification_score=self.score,
+            required_coverage=self.required_coverage,
+            optional_coverage=self.optional_coverage,
+            is_ambiguous=self.is_ambiguous(),
+            reasoning=self.reasoning,
+            source_meta=source_meta,
+            metadata=decision_meta,
+        )
+
     def summary(self) -> str:
         """Resumo legível para logging."""
         lines = [
             f"Processo   : {self.process_label}  (score {self.score:.3f})",
-            f"  Required coverage : {self.required_coverage:.0%}",
-            f"  Optional coverage : {self.optional_coverage:.0%}",
-            f"  Sumário usado     : {'sim' if self.summarized else 'não'}",
-            f"  Ambíguo           : {'sim — revisar' if self.is_ambiguous() else 'não'}",
+            f"  Schema vencedor    : {self._resolve_selected_schema_file() or '—'}",
+            f"  Required coverage  : {self.required_coverage:.0%}",
+            f"  Optional coverage  : {self.optional_coverage:.0%}",
+            f"  Sumário usado      : {'sim' if self.summarized else 'não'}",
+            f"  Ambíguo            : {'sim — revisar' if self.is_ambiguous() else 'não'}",
             "",
             "Ranking de processos:",
         ]
         for i, ps in enumerate(self.process_scores, 1):
             marker = " ◀ vencedor" if ps.process_key == self.process else ""
             bar = "█" * int(ps.score * 20)
+            best_schema = getattr(ps, "best_schema_file", None) or "—"
             lines.append(
-                f"  {i}. {ps.process_label:<22}  {ps.score:.3f}  {bar}{marker}"
+                f"  {i}. {ps.process_label:<22}  {ps.score:.3f}  {bar}  "
+                f"[schema: {best_schema}]  [agg: {ps.aggregation_policy}]{marker}"
             )
         return "\n".join(lines)
 
@@ -335,6 +427,7 @@ class SchemaLoader:
     def __init__(self, schemas_dir: str | Path = "schemas") -> None:
         self.schemas_dir = Path(schemas_dir)
         self._cache: dict[str, list[dict]] | None = None
+        
 
     def load_all(self, force_reload: bool = False) -> dict[str, list[dict]]:
         """Retorna { processo_key: [schema_dict, ...] }."""
@@ -534,18 +627,21 @@ class ProcessClassifier:
         from process_classifier import ProcessClassifier
 
         classifier = ProcessClassifier(auth_token=TOKEN, base_url=URL)
-        md_path    = processar_arquivo("planilha.xlsx", auth_token=TOKEN)
+        md_path    = processar_arquivo("planilha.xlsx")
         result     = classifier.classify_from_file(md_path)
 
     Padrão B — markdown em memória:
 
-        from sheet_preprocessor import extrair_posicional, normalizar_para_markdown
+        from sheet_preprocessor import extrair_posicional, posicional_para_markdown
         from process_classifier import ProcessClassifier
 
         classifier = ProcessClassifier(auth_token=TOKEN, base_url=URL)
         pos        = extrair_posicional("planilha.xlsx")
-        markdown   = normalizar_para_markdown(pos["texto_posicional"], auth_token=TOKEN)
-        result     = classifier.classify(markdown)
+        markdown   = posicional_para_markdown(
+            texto_posicional=pos["texto_posicional"],
+            abas_matrizes=pos["abas_matrizes"],
+        )
+        result     = classifier.classify(markdown, source_meta=pos["meta"])
 
     Padrão C — pipeline completo em um único passo:
 
@@ -563,6 +659,8 @@ class ProcessClassifier:
         base_url:     str        = BASE_URL,
         max_retries:  int        = MAX_RETRIES,
         summarize_threshold: int = SUMMARIZE_THRESHOLD,
+        aggregation_policy: str  = AGGREGATION_POLICY,
+        hybrid_max_weight: float = HYBRID_MAX_WEIGHT,
     ) -> None:
         """
         Parâmetros
@@ -573,6 +671,8 @@ class ProcessClassifier:
         base_url             : Peers Brain base URL
         max_retries          : tentativas em falhas transitórias
         summarize_threshold  : limite em chars para acionar etapa de sumário
+        aggregation_policy   : política de agregação entre variantes do mesmo processo ("max", "avg", "hybrid")
+        hybrid_max_weight    : peso da melhor variante quando policy="hybrid"
         """
         self.schemas_dir         = Path(schemas_dir)
         self.model               = model
@@ -581,10 +681,24 @@ class ProcessClassifier:
         self.max_retries         = max_retries
         self.summarize_threshold = summarize_threshold
 
+        valid_policies = {"max", "avg", "hybrid"}
+        if aggregation_policy not in valid_policies:
+            raise ValueError(
+                f"aggregation_policy inválida: '{aggregation_policy}'. "
+                f"Use uma destas: {sorted(valid_policies)}"
+            )
+
+        if not (0.0 <= hybrid_max_weight <= 1.0):
+            raise ValueError(
+                f"hybrid_max_weight inválido: {hybrid_max_weight}. "
+                "O valor deve estar entre 0.0 e 1.0."
+    )        
         self._client  = PeersBrainOpenAI(auth_token=auth_token, base_url=base_url)
         self._loader  = SchemaLoader(schemas_dir)
         self._builder = PromptBuilder()
         self._schemas: dict[str, list[dict]] | None = None
+        self.aggregation_policy    = aggregation_policy
+        self.hybrid_max_weight     = hybrid_max_weight
 
     # ------------------------------------------------------------------
     # Pontos de entrada públicos
@@ -612,8 +726,8 @@ class ProcessClassifier:
 
         logger.info("─" * 60)
         logger.info(
-            "Iniciando classificação | modelo: %s | schemas: %d processos | MD: %s chars",
-            self.model, len(schemas), f"{md_chars:,}",
+            "Iniciando classificação | modelo: %s | schemas: %d processos | MD: %s chars | aggregation=%s",
+            self.model, len(schemas), f"{md_chars:,}", self.aggregation_policy,
         )
         if source_meta:
             logger.info("Origem | %s", source_meta)
@@ -668,7 +782,7 @@ class ProcessClassifier:
                 total_out += out_tok
 
                 try:
-                    smr = self._parse_schema_result(raw, process_key, schema_file)
+                    smr = self._parse_schema_result(raw, process_key, schema_file, schema)
                 except ValueError as exc:
                     logger.error(
                         "Schema '%s/%s' | parse falhou: %s", process_key, schema_file, exc
@@ -677,9 +791,9 @@ class ProcessClassifier:
 
                 all_schema_results.append(smr)
                 logger.info(
-                    "Schema '%s/%s' | score: %.3f | required: %.0%% | optional: %.0%%",
+                    "Schema '%s/%s' | score: %.3f | required: %.0f%% | optional: %.0f%%",
                     process_key, schema_file,
-                    smr.coverage_score, smr.required_coverage, smr.optional_coverage,
+                    smr.coverage_score, smr.required_coverage * 100, smr.optional_coverage * 100,
                 )
 
         # 3. Agrupa por processo e calcula score médio das variantes
@@ -689,11 +803,21 @@ class ProcessClassifier:
         winner = max(process_scores, key=lambda ps: ps.score)
 
         # Melhor variante do processo vencedor (maior coverage_score individual)
-        best_variant = max(
-            (r for r in all_schema_results if r.process_key == winner.process_key),
-            key=lambda r: r.coverage_score,
-            default=None,
+        best_variant = next(
+            (
+                r for r in all_schema_results
+                if r.process_key == winner.process_key
+                and r.schema_file == winner.best_schema_file
+            ),
+            None,
         )
+
+        if best_variant is None:
+            best_variant = max(
+                (r for r in all_schema_results if r.process_key == winner.process_key),
+                key=lambda r: r.coverage_score,
+                default=None,
+            )
 
         metadata: dict[str, Any] = {
             "model":          self.model,
@@ -711,26 +835,36 @@ class ProcessClassifier:
                 "output_total": total_out,
                 "grand_total":  total_in + total_out,
             },
+            "field_evaluation_policy": {
+                "mode": "schema_completed",
+                "missing_fields_default_level": "absent",
+                "missing_fields_default_confidence": 0.0,
+            },
+            "aggregation": {
+                "policy": self.aggregation_policy,
+                "hybrid_max_weight": self.hybrid_max_weight,
+            },
             "source": source_meta or {},
         }
 
         result = ClassificationResult(
-            process=           winner.process_key,
-            process_label=     winner.process_label,
-            score=             winner.score,
-            required_coverage= winner.required_coverage,
-            optional_coverage= winner.optional_coverage,
-            field_evaluations= best_variant.field_evaluations if best_variant else [],
-            reasoning=         best_variant.reasoning if best_variant else "",
-            process_scores=    process_scores,
-            summarized=        summarized,
-            metadata=          metadata,
+            process=              winner.process_key,
+            process_label=        winner.process_label,
+            score=                winner.score,
+            required_coverage=    winner.required_coverage,
+            optional_coverage=    winner.optional_coverage,
+            field_evaluations=    best_variant.field_evaluations if best_variant else [],
+            reasoning=            best_variant.reasoning if best_variant else "",
+            process_scores=       process_scores,
+            summarized=           summarized,
+            selected_schema_file= best_variant.schema_file if best_variant else None,
+            metadata=             metadata,
         )
 
         flag = "AMBÍGUO — revisar" if result.is_ambiguous() else "ok"
         logger.info(
-            "Resultado final | '%s' | score: %.3f | required: %.0%% | %s | tokens: %d",
-            result.process, result.score, result.required_coverage,
+            "Resultado final | '%s' | score: %.3f | required: %.0f%% | %s | tokens: %d",
+            result.process, result.score, result.required_coverage * 100,
             flag, total_in + total_out,
         )
         logger.info("\n%s", result.summary())
@@ -767,47 +901,77 @@ class ProcessClassifier:
         md_output:   str | None = None,
     ) -> ClassificationResult:
         """
-        Pipeline completo: .xlsx → markdown → classificação.
-        Requer sheet_preprocessor.py no mesmo diretório.
+        Pipeline completo: planilha -> markdown -> classificação.
+
+        Estratégias:
+        - save_md=True:
+            usa processar_arquivo() do sheet_preprocessor para gerar o .md
+            e então classifica a partir do arquivo salvo.
+        - save_md=False:
+            usa extrair_posicional() + posicional_para_markdown() em memória,
+            sem persistir o markdown em disco.
+
+        Observações:
+        - auth_token/base_url/model_llm são mantidos na assinatura por
+            compatibilidade da API pública, mas não são usados pelo
+            sheet_preprocessor atual, que é determinístico e sem LLM.
+        - a classificação continua usando self.model / self._client normalmente.
         """
         try:
             from sheet_preprocessor import (
                 extrair_posicional,
-                normalizar_para_markdown,
+                posicional_para_markdown,
                 processar_arquivo,
             )
         except ImportError as exc:
             raise ImportError(
-                "sheet_preprocessor.py não encontrado. "
-                "Certifique-se de que ambos os arquivos estão no mesmo diretório."
+                "sheet_preprocessor.py não encontrado ou sem as funções esperadas "
+                "(extrair_posicional, posicional_para_markdown, processar_arquivo)."
             ) from exc
 
-        _token = auth_token or self.auth_token
-        _url   = base_url   or self.base_url
-        _model = model_llm  or self.model
+        # Mantidos por compatibilidade de interface; não são usados
+        # pelo sheet_preprocessor determinístico atual.
+        _ = auth_token or self.auth_token
+        _ = base_url or self.base_url
+        _ = model_llm or self.model
 
         sheet_path = Path(sheet_path)
+        if not sheet_path.exists():
+            raise FileNotFoundError(f"Arquivo não encontrado: {sheet_path.resolve()}")
+
         logger.info("Pipeline completo | %s", sheet_path.name)
 
         if save_md:
-            kw: dict[str, Any] = {
-                "auth_token": _token, "base_url": _url, "model": _model,
-            }
-            if md_output:
-                kw["saida"] = md_output
-
-            md_path   = processar_arquivo(str(sheet_path), **kw)
+            # processar_arquivo atual aceita apenas (caminho, saida=None)
+            md_path = processar_arquivo(
+                caminho=str(sheet_path),
+                saida=md_output,
+            )
             meta_info = _safe_meta(extrair_posicional, str(sheet_path))
+            meta_info = {
+                **meta_info,
+                "sheet_file": sheet_path.name,
+                "sheet_path": str(sheet_path.resolve()),
+                "markdown_strategy": "saved_file",
+            }
             return self.classify_from_file(md_path, source_meta=meta_info)
 
-        else:
-            pos       = extrair_posicional(str(sheet_path))
-            meta_info = pos["meta"]
-            markdown  = normalizar_para_markdown(
-                texto_posicional=pos["texto_posicional"],
-                auth_token=_token, base_url=_url, model=_model,
-            )
-            return self.classify(markdown, source_meta=meta_info)
+        # Fluxo em memória, sem salvar .md
+        pos = extrair_posicional(str(sheet_path))
+        meta_info = {
+            **(pos.get("meta") or {}),
+            "sheet_file": sheet_path.name,
+            "sheet_path": str(sheet_path.resolve()),
+            "markdown_strategy": "in_memory",
+        }
+        
+        markdown = posicional_para_markdown(
+            texto_posicional=pos["texto_posicional"],
+            abas_matrizes=pos["abas_matrizes"],
+            abas_meta=(pos.get("meta") or {}).get("sheets", {}),
+        )
+
+        return self.classify(markdown, source_meta=meta_info)
 
     def classify_batch(
         self,
@@ -869,6 +1033,60 @@ class ProcessClassifier:
             nome_aba= "sumário",
         )
         return raw.strip(), in_tok, out_tok
+    
+    def _aggregate_process_variants(
+        self,
+        variants: list[SchemaMatchResult],
+    ) -> dict[str, Any]:
+        """
+        Agrega múltiplas variantes de schema de um mesmo processo segundo a
+        política configurada em self.aggregation_policy.
+        """
+        if not variants:
+            raise ValueError("Lista de variantes vazia para agregação.")
+
+        best = max(variants, key=lambda r: r.coverage_score)
+
+        mean_score = sum(r.coverage_score for r in variants) / len(variants)
+        mean_required = sum(r.required_coverage for r in variants) / len(variants)
+        mean_optional = sum(r.optional_coverage for r in variants) / len(variants)
+
+        if self.aggregation_policy == "max":
+            agg_score = best.coverage_score
+            agg_required = best.required_coverage
+            agg_optional = best.optional_coverage
+
+        elif self.aggregation_policy == "avg":
+            agg_score = mean_score
+            agg_required = mean_required
+            agg_optional = mean_optional
+
+        elif self.aggregation_policy == "hybrid":
+            w = self.hybrid_max_weight
+            agg_score = w * best.coverage_score + (1 - w) * mean_score
+            agg_required = w * best.required_coverage + (1 - w) * mean_required
+            agg_optional = w * best.optional_coverage + (1 - w) * mean_optional
+
+        else:
+            raise ValueError(
+                f"aggregation_policy inválida em runtime: {self.aggregation_policy}"
+            )
+
+        return {
+            "score": agg_score,
+            "required_coverage": agg_required,
+            "optional_coverage": agg_optional,
+            "best_schema_file": best.schema_file,
+            "best_schema_score": best.coverage_score,
+            "aggregation_components": {
+                "best_score": best.coverage_score,
+                "mean_score": mean_score,
+                "best_required": best.required_coverage,
+                "mean_required": mean_required,
+                "best_optional": best.optional_coverage,
+                "mean_optional": mean_optional,
+            },
+        }
 
     def _aggregate(
         self,
@@ -876,8 +1094,8 @@ class ProcessClassifier:
         schemas:  dict[str, list[dict]],
     ) -> list[ProcessScore]:
         """
-        Etapa 3: agrupa SchemaMatchResult por processo e calcula score médio.
-        Retorna lista ordenada por score decrescente.
+        Etapa 3: agrupa SchemaMatchResult por processo e calcula score agregado
+        segundo a política configurada.
         """
         process_scores: list[ProcessScore] = []
 
@@ -888,17 +1106,20 @@ class ProcessClassifier:
             if not variants:
                 continue
 
-            avg_score    = sum(r.coverage_score    for r in variants) / len(variants)
-            avg_required = sum(r.required_coverage for r in variants) / len(variants)
-            avg_optional = sum(r.optional_coverage for r in variants) / len(variants)
+            agg = self._aggregate_process_variants(variants)
 
             process_scores.append(ProcessScore(
-                process_key=       process_key,
-                process_label=     label,
-                score=             avg_score,
-                required_coverage= avg_required,
-                optional_coverage= avg_optional,
-                schema_results=    variants,
+                process_key=        process_key,
+                process_label=      label,
+                score=              agg["score"],
+                required_coverage=  agg["required_coverage"],
+                optional_coverage=  agg["optional_coverage"],
+                schema_results=     variants,
+                best_schema_file=   agg["best_schema_file"],
+                best_schema_score=  agg["best_schema_score"],
+                variant_count=      len(variants),
+                aggregation_policy= self.aggregation_policy,
+                aggregation_components=agg["aggregation_components"],
             ))
 
         return sorted(process_scores, key=lambda ps: ps.score, reverse=True)
@@ -990,6 +1211,7 @@ class ProcessClassifier:
         raw:         str,
         process_key: str,
         schema_file: str,
+        schema:      dict,
     ) -> SchemaMatchResult:
         """Parse do JSON retornado pela avaliação de um schema."""
         clean = raw.strip()
@@ -1021,29 +1243,30 @@ class ProcessClassifier:
         required_coverage = max(0.0, min(1.0, required_coverage))
         optional_coverage = max(0.0, min(1.0, optional_coverage))
 
-        # Avaliações campo a campo
+        # Avaliações campo a campo — agora com completude garantida pelo schema
         raw_fields = data.get("field_evaluations", [])
-        field_evals: list[FieldEvaluation] = []
-        for f in raw_fields:
-            if not isinstance(f, dict):
-                continue
-            level = f.get("level", "absent")
-            if level not in CONFIDENCE:
-                level = "absent"
-            field_evals.append(FieldEvaluation(
-                field_path= f.get("field_path", ""),
-                required=   bool(f.get("required", False)),
-                level=      level,
-                confidence= CONFIDENCE[level],
-                evidence=   f.get("evidence", ""),
-            ))
+        if not isinstance(raw_fields, list):
+            raw_fields = []
 
-        # Recalcula coverage_score localmente como validação
-        # (se a LLM retornar algo inconsistente, o valor calculado prevalece)
-        if field_evals:
-            coverage_score, required_coverage, optional_coverage = (
-                _compute_scores(field_evals)
-            )
+        field_evals = _complete_field_evaluations(schema, raw_fields)
+
+        expected_count = len(_expected_field_map_from_schema(schema))
+        llm_count = len(raw_fields)
+        completed_count = len(field_evals)
+
+        logger.info(
+            "Schema '%s/%s' | field_evals: LLM=%d | esperados=%d | completos=%d",
+            process_key,
+            schema_file,
+            llm_count,
+            expected_count,
+            completed_count,
+        )
+
+        # Recalcula coverage_score SEMPRE sobre a lista completa
+        coverage_score, required_coverage, optional_coverage = (
+            _compute_scores(field_evals)
+        )
 
         return SchemaMatchResult(
             process_key=       process_key,
@@ -1072,22 +1295,302 @@ class ProcessClassifier:
     @staticmethod
     def _error_result(error_msg: str) -> ClassificationResult:
         return ClassificationResult(
-            process=           "erro",
-            process_label=     "Erro",
-            score=             0.0,
-            required_coverage= 0.0,
-            optional_coverage= 0.0,
-            field_evaluations= [],
-            reasoning=         f"Classificação falhou: {error_msg}",
-            process_scores=    [],
-            summarized=        False,
-            metadata=          {"error": error_msg},
+            process=              "erro",
+            process_label=        "Erro",
+            score=                0.0,
+            required_coverage=    0.0,
+            optional_coverage=    0.0,
+            field_evaluations=    [],
+            reasoning=            f"Classificação falhou: {error_msg}",
+            process_scores=       [],
+            summarized=           False,
+            selected_schema_file= None,
+            metadata=             {"error": error_msg},
         )
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Helpers — flatten e completude de field_evaluations
+# ---------------------------------------------------------------------------
+
+_SCHEMA_META_KEYS: frozenset[str] = frozenset({
+    "_source_file",
+    "_source_path",
+    "_requested_schema_file",
+    "_used_legacy_fallback",
+    "_process_key",
+    "_extraction_notes",
+    "_nota",
+    "_instrucoes_hierarquia",
+    "_section_hints",
+    "_section_threshold",
+    "_section_field_map",
+    "_field_hints",
+    "descricao",
+    "exemplo",
+    "title",
+    "description",
+    "$schema",
+    "$id",
+    "definitions",
+    "additionalProperties",
+    "default",
+    "examples",
+    "example",
+})
+
+
+def _is_schema_meta_key(key: str) -> bool:
+    return key in _SCHEMA_META_KEYS or key.startswith("_")
+
+
+def _strip_array_suffix(path: str) -> str:
+    """
+    Normaliza caminhos removendo [] para facilitar matching sem depender
+    do formato exato que a LLM escolheu para arrays.
+    """
+    return path.replace("[]", "")
+
+
+def _schema_output_fields(node: Any) -> dict[str, Any]:
+    """
+    Extrai campos relevantes de um nó de schema.
+
+    Suporta:
+      - estilo customizado do projeto:
+          {"metadados": {...}, "meses": [...]}
+      - estilo tipo JSON Schema simplificado:
+          {"type": "object", "properties": {...}}
+    """
+    if not isinstance(node, dict):
+        return {}
+
+    if node.get("type") == "object" and isinstance(node.get("properties"), dict):
+        return {
+            k: v
+            for k, v in node["properties"].items()
+            if not _is_schema_meta_key(k)
+        }
+
+    return {
+        k: v
+        for k, v in node.items()
+        if not _is_schema_meta_key(k)
+        and k not in {"type", "properties", "items", "required", "nullable"}
+    }
+
+
+def _schema_required_fields(node: Any) -> set[str]:
+    """
+    Retorna conjunto de required para um nó de schema, quando houver.
+    """
+    if isinstance(node, dict):
+        req = node.get("required")
+        if isinstance(req, list):
+            return {str(x) for x in req}
+    return set()
+
+
+def _flatten_schema_leaf_fields(
+    schema: dict,
+    base_path: str = "",
+    inherited_required: bool = False,
+) -> list[tuple[str, bool]]:
+    """
+    Retorna lista de campos-folha esperados do schema no formato:
+      [(field_path, required), ...]
+
+    Convenções:
+      - objetos aninhados -> campo.subcampo
+      - arrays -> campo[].subcampo
+      - array escalar -> campo[]
+    """
+    leaves: list[tuple[str, bool]] = []
+
+    if isinstance(schema, list):
+        item_schema = schema[0] if schema else None
+        array_path = f"{base_path}[]" if base_path else "[]"
+
+        if item_schema is None:
+            leaves.append((array_path, inherited_required))
+            return leaves
+
+        if isinstance(item_schema, dict):
+            item_fields = _schema_output_fields(item_schema)
+            if item_fields:
+                for child_key, child_schema in item_fields.items():
+                    child_path = f"{array_path}.{child_key}"
+                    child_required = child_key in _schema_required_fields(item_schema)
+                    leaves.extend(
+                        _flatten_schema_leaf_fields(
+                            child_schema,
+                            base_path=child_path,
+                            inherited_required=child_required or inherited_required,
+                        )
+                    )
+                return leaves
+
+        leaves.append((array_path, inherited_required))
+        return leaves
+
+    if not isinstance(schema, dict):
+        if base_path:
+            leaves.append((base_path, inherited_required))
+        return leaves
+
+    schema_type = schema.get("type")
+
+    if schema_type == "array":
+        items_schema = schema.get("items")
+        array_path = f"{base_path}[]" if base_path else "[]"
+
+        if items_schema is None:
+            leaves.append((array_path, inherited_required))
+            return leaves
+
+        if isinstance(items_schema, dict):
+            item_fields = _schema_output_fields(items_schema)
+            if item_fields:
+                for child_key, child_schema in item_fields.items():
+                    child_path = f"{array_path}.{child_key}"
+                    child_required = child_key in _schema_required_fields(items_schema)
+                    leaves.extend(
+                        _flatten_schema_leaf_fields(
+                            child_schema,
+                            base_path=child_path,
+                            inherited_required=child_required or inherited_required,
+                        )
+                    )
+                return leaves
+
+        leaves.extend(
+            _flatten_schema_leaf_fields(
+                items_schema,
+                base_path=array_path,
+                inherited_required=inherited_required,
+            )
+        )
+        return leaves
+
+    fields = _schema_output_fields(schema)
+    if fields:
+        required_here = _schema_required_fields(schema)
+        for child_key, child_schema in fields.items():
+            child_path = f"{base_path}.{child_key}" if base_path else child_key
+            child_required = child_key in required_here
+            leaves.extend(
+                _flatten_schema_leaf_fields(
+                    child_schema,
+                    base_path=child_path,
+                    inherited_required=child_required or inherited_required,
+                )
+            )
+        return leaves
+
+    if base_path:
+        leaves.append((base_path, inherited_required))
+    return leaves
+
+
+def _expected_field_map_from_schema(schema: dict) -> dict[str, bool]:
+    """
+    Retorna mapa {field_path: required} para todos os campos-folha do schema.
+    """
+    flat = _flatten_schema_leaf_fields(schema)
+    result: dict[str, bool] = {}
+    for field_path, required in flat:
+        if not field_path:
+            continue
+        if field_path not in result:
+            result[field_path] = required
+        else:
+            result[field_path] = result[field_path] or required
+    return result
+
+
+def _normalize_llm_field_path(field_path: str) -> str:
+    """
+    Normaliza field_path vindo da LLM para matching com o schema.
+    """
+    return _strip_array_suffix((field_path or "").strip())
+
+
+def _complete_field_evaluations(
+    schema: dict,
+    raw_fields: list[dict],
+) -> list[FieldEvaluation]:
+    """
+    Garante completude de field_evaluations.
+
+    Estratégia:
+      1. flatten do schema em todos os campos-folha esperados
+      2. faz matching dos paths devolvidos pela LLM
+      3. campos omitidos viram absent/0.0/""
+      4. campos duplicados são resolvidos mantendo a maior confiança
+    """
+    expected = _expected_field_map_from_schema(schema)
+    normalized_expected = {
+        _normalize_llm_field_path(path): (path, required)
+        for path, required in expected.items()
+    }
+
+    best_by_path: dict[str, FieldEvaluation] = {}
+
+    for f in raw_fields:
+        if not isinstance(f, dict):
+            continue
+
+        raw_path = f.get("field_path", "")
+        normalized_path = _normalize_llm_field_path(raw_path)
+
+        if not normalized_path:
+            continue
+        if normalized_path not in normalized_expected:
+            continue
+
+        canonical_path, required_from_schema = normalized_expected[normalized_path]
+
+        level = f.get("level", "absent")
+        if level not in CONFIDENCE:
+            level = "absent"
+
+        candidate = FieldEvaluation(
+            field_path=canonical_path,
+            required=required_from_schema,
+            level=level,
+            confidence=CONFIDENCE[level],
+            evidence=f.get("evidence", "") or "",
+        )
+
+        existing = best_by_path.get(canonical_path)
+        if existing is None or candidate.confidence > existing.confidence:
+            best_by_path[canonical_path] = candidate
+        elif (
+            existing is not None
+            and candidate.confidence == existing.confidence
+            and not existing.evidence
+            and candidate.evidence
+        ):
+            best_by_path[canonical_path] = candidate
+
+    completed: list[FieldEvaluation] = []
+    for canonical_path, required in expected.items():
+        if canonical_path in best_by_path:
+            completed.append(best_by_path[canonical_path])
+        else:
+            completed.append(FieldEvaluation(
+                field_path=canonical_path,
+                required=required,
+                level="absent",
+                confidence=CONFIDENCE["absent"],
+                evidence="",
+            ))
+
+    return completed
 
 def _compute_scores(
     field_evals: list[FieldEvaluation],
