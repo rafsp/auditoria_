@@ -85,6 +85,7 @@
     ],
     "itens_orcamentarios": [
       {
+        "nivel": "N1",
         "nome": "COMPONENTES",
         "total_orcado": 32644551.62476539,
         "resumo_periodo": {
@@ -170,6 +171,7 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
+            "nivel": "N2",
             "nome": "Diretório de Participantes",
             "total_orcado": 9196532.0,
             "resumo_periodo": {
@@ -256,6 +258,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 9196532.0,
                 "resumo_periodo": {
@@ -344,6 +347,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Motor de Conformidade",
             "total_orcado": 8436196.0,
             "resumo_periodo": {
@@ -430,6 +434,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 8436196.0,
                 "resumo_periodo": {
@@ -518,6 +523,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Recursos N2",
             "total_orcado": 4328913.0,
             "resumo_periodo": {
@@ -604,6 +610,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Suporte N2",
                 "total_orcado": 4328913.0,
                 "resumo_periodo": {
@@ -692,6 +699,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Squad Hub",
             "total_orcado": 3951879.5652173916,
             "resumo_periodo": {
@@ -778,6 +786,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Certificados ICP para MOP",
                 "total_orcado": 5000.0,
                 "resumo_periodo": {
@@ -864,6 +873,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Certificações FAPI para MOP",
                 "total_orcado": 24869.5652173913,
                 "resumo_periodo": {
@@ -950,6 +960,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
                 "total_orcado": 2044280.0,
                 "resumo_periodo": {
@@ -1036,6 +1047,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "MOP - Sustentação",
                 "total_orcado": 1877730.0,
                 "resumo_periodo": {
@@ -1124,6 +1136,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Recursos Infra e DevOps",
             "total_orcado": 2549153.76,
             "resumo_periodo": {
@@ -1210,6 +1223,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Incident Manager, Change Management e Agilista",
                 "total_orcado": 1026104.48,
                 "resumo_periodo": {
@@ -1296,6 +1310,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Sustentação Infra",
                 "total_orcado": 1523049.28,
                 "resumo_periodo": {
@@ -1384,6 +1399,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Jornadas",
             "total_orcado": 1864000.0,
             "resumo_periodo": {
@@ -1470,6 +1486,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 1864000.0,
                 "resumo_periodo": {
@@ -1558,6 +1575,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Infra e Serviços Cloud",
             "total_orcado": 2611270.0,
             "resumo_periodo": {
@@ -1644,6 +1662,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Serviços e Infraestrutura Cloud para DR",
                 "total_orcado": 190000.0,
                 "resumo_periodo": {
@@ -1730,6 +1749,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Serviços e Aplicação Cloud",
                 "total_orcado": 2421270.0,
                 "resumo_periodo": {
@@ -1818,6 +1838,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Licenças",
             "total_orcado": 874400.0,
             "resumo_periodo": {
@@ -1904,6 +1925,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Microsoft Defender for Office 365",
                 "total_orcado": 14000.0,
                 "resumo_periodo": {
@@ -1990,6 +2012,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Microsoft Defender for Endpoint Plan 2",
                 "total_orcado": 28800.0,
                 "resumo_periodo": {
@@ -2076,6 +2099,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Microsoft Entra ID P3",
                 "total_orcado": 57600.0,
                 "resumo_periodo": {
@@ -2162,6 +2186,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento GitHub Advanced Security",
                 "total_orcado": 140000.0,
                 "resumo_periodo": {
@@ -2248,6 +2273,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento Tenable",
                 "total_orcado": 145000.0,
                 "resumo_periodo": {
@@ -2334,6 +2360,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento Ferramenta Assinatura Digital",
                 "total_orcado": 15000.0,
                 "resumo_periodo": {
@@ -2420,6 +2447,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento Microsoft 365 - Governança",
                 "total_orcado": 44000.0,
                 "resumo_periodo": {
@@ -2506,6 +2534,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento - Serviços de IA",
                 "total_orcado": 36000.0,
                 "resumo_periodo": {
@@ -2592,6 +2621,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento Atlassian",
                 "total_orcado": 70000.0,
                 "resumo_periodo": {
@@ -2678,6 +2708,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento GitHub Enterprise",
                 "total_orcado": 80000.0,
                 "resumo_periodo": {
@@ -2764,6 +2795,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento Dynatrace",
                 "total_orcado": 232000.0,
                 "resumo_periodo": {
@@ -2850,6 +2882,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenciamento GPT Maker",
                 "total_orcado": 12000.0,
                 "resumo_periodo": {
@@ -2938,6 +2971,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Programa Integrado de Segurança",
             "total_orcado": 1491275.7,
             "resumo_periodo": {
@@ -3024,6 +3058,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação (Contrato DropReal)",
                 "total_orcado": 966275.7,
                 "resumo_periodo": {
@@ -3110,6 +3145,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Ordens de Serviço",
                 "total_orcado": 150000.0,
                 "resumo_periodo": {
@@ -3196,6 +3232,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Afiliação OIDF",
                 "total_orcado": 351000.0,
                 "resumo_periodo": {
@@ -3282,6 +3319,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Eventos de Cybersegurança",
                 "total_orcado": 24000.0,
                 "resumo_periodo": {
@@ -3370,6 +3408,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Service Desk",
             "total_orcado": 876924.1195479999,
             "resumo_periodo": {
@@ -3456,6 +3495,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 556757.18094,
                 "resumo_periodo": {
@@ -3542,6 +3582,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Licenças",
                 "total_orcado": 320166.938608,
                 "resumo_periodo": {
@@ -3630,6 +3671,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Plataforma de disputas",
             "total_orcado": 244020.0,
             "resumo_periodo": {
@@ -3716,6 +3758,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 244020.0,
                 "resumo_periodo": {
@@ -3804,6 +3847,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Privacidade de Dados",
             "total_orcado": 139386.48,
             "resumo_periodo": {
@@ -3890,6 +3934,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "DPO as a Service",
                 "total_orcado": 139386.48,
                 "resumo_periodo": {
@@ -3978,6 +4023,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "FVP",
             "total_orcado": 5000.0,
             "resumo_periodo": {
@@ -4064,6 +4110,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": null,
                 "resumo_periodo": {
@@ -4150,6 +4197,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Certificados ICP",
                 "total_orcado": 5000.0,
                 "resumo_periodo": {
@@ -4238,6 +4286,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Mock OPIN",
             "total_orcado": 404514.0,
             "resumo_periodo": {
@@ -4324,6 +4373,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Sustentação",
                 "total_orcado": 404514.0,
                 "resumo_periodo": {
@@ -4414,6 +4464,7 @@
         ]
       },
       {
+        "nivel": "N1",
         "nome": "SERVIÇOS",
         "total_orcado": 12917910.34,
         "resumo_periodo": {
@@ -4499,6 +4550,7 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
+            "nivel": "N2",
             "nome": "Secretariado",
             "total_orcado": 6026463.48,
             "resumo_periodo": {
@@ -4585,6 +4637,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Secretariado",
                 "total_orcado": 6026463.48,
                 "resumo_periodo": {
@@ -4673,6 +4726,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Recursos Dedicados",
             "total_orcado": 1751954.66,
             "resumo_periodo": {
@@ -4759,6 +4813,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Conselheiro Independente",
                 "total_orcado": 271570.7,
                 "resumo_periodo": {
@@ -4845,6 +4900,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "CTO - Tecnologia e Operações",
                 "total_orcado": 1480383.96,
                 "resumo_periodo": {
@@ -4933,6 +4989,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Assessorias",
             "total_orcado": 534350.0,
             "resumo_periodo": {
@@ -5019,6 +5076,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Jurídico",
                 "total_orcado": 210850.0,
                 "resumo_periodo": {
@@ -5105,6 +5163,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Auditoria",
                 "total_orcado": null,
                 "resumo_periodo": {
@@ -5191,6 +5250,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Comunicação",
                 "total_orcado": 323500.0,
                 "resumo_periodo": {
@@ -5279,6 +5339,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Eventos",
             "total_orcado": 145000.0,
             "resumo_periodo": {
@@ -5365,6 +5426,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "Reuniões",
                 "total_orcado": 80000.0,
                 "resumo_periodo": {
@@ -5451,6 +5513,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Eventos",
                 "total_orcado": 60000.0,
                 "resumo_periodo": {
@@ -5537,6 +5600,7 @@
                 "fornecedores": null
               },
               {
+                "nivel": "N3",
                 "nome": "Outros",
                 "total_orcado": 5000.0,
                 "resumo_periodo": {
@@ -5625,6 +5689,7 @@
             ]
           },
           {
+            "nivel": "N2",
             "nome": "Seguros",
             "total_orcado": 131229.2,
             "resumo_periodo": {
@@ -5711,6 +5776,7 @@
             "fornecedores": null,
             "subitens": [
               {
+                "nivel": "N3",
                 "nome": "D&O",
                 "total_orcado": 131229.2,
                 "resumo_periodo": {
@@ -5801,6 +5867,7 @@
         ]
       },
       {
+        "nivel": "N1",
         "nome": "CONTINGÊNCIA",
         "total_orcado": 911249.239,
         "resumo_periodo": {
@@ -5886,6 +5953,7 @@
         "detalhamento_diferencas": null,
         "itens": [
           {
+            "nivel": "N2",
             "nome": "Necessidades adicionais projeto",
             "total_orcado": 911249.239,
             "resumo_periodo": {

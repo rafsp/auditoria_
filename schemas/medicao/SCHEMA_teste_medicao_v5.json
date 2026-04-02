@@ -58,6 +58,10 @@
       "descricao": "Lista de todos os grupos orçamentários de primeiro nível presentes na planilha. Identificados por linhas em MAIÚSCULAS na coluna de nome.",
       "_extraction_notes": "Extraia TODOS os grupos de 1º nível e TODOS os itens de 2º nível encontrados na planilha — o número de grupos e itens varia por planilha. O exemplo mostra apenas alguns, mas a planilha real pode ter mais. Não pare ao terminar os itens do exemplo.",
       "items": {
+        "nivel": {
+          "type": "string",
+          "descricao": "Nível hierárquico da linha na planilha (ex: N1, N2, N3)"
+        },
         "nome": {
           "type": "string",
           "descricao": "Nome do grupo orçamentário (geralmente em maiúsculas)"
@@ -106,6 +110,10 @@
           "type": "array",
           "descricao": "Itens de segundo nível dentro do grupo (ex: Componente A, Serviço A). Linhas SEM marcador 'fixo' e sem ser o cabeçalho do grupo.",
           "items": {
+            "nivel": {
+              "type": "string",
+              "descricao": "Nível hierárquico da linha (ex: N2)"
+            },
             "nome": {
               "type": "string"
             },
@@ -155,6 +163,10 @@
               "type": "array",
               "descricao": "Linhas de custo fixo vinculadas ao item pai. Na planilha, aparecem imediatamente abaixo do item e têm o marcador 'fixo' na primeira coluna.",
               "items": {
+                "nivel": {
+                  "type": "string",
+                  "descricao": "Nível hierárquico da linha (ex: N3)"
+                },
                 "nome": {
                   "type": "string"
                 },

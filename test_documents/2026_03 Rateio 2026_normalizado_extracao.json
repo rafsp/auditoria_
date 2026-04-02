@@ -2,7 +2,7 @@
   "metadados": {
     "competencia": "03/2026",
     "ano": 2026,
-    "mes_vigente": "MAR",
+    "mes_vigente": "03",
     "total_participantes": 66,
     "dados_bancarios": {
       "banco": "Banco Santander",
@@ -15,16 +15,16 @@
   "quantum": {
     "cenarios": [
       {
-        "identificador": "CENÁRIO 01-2026",
+        "identificador": "Cenário 1",
         "base_referencia": "jun/25",
         "total_patrimonio": 111830564633.8949,
         "total_proporcionalidade": 1.0000000000000004
       },
       {
-        "identificador": "CENÁRIO 02-2026",
+        "identificador": "Cenário 2",
         "base_referencia": "dez/25",
         "total_patrimonio": 108555223753.7286,
-        "total_proporcionalidade": 1
+        "total_proporcionalidade": 0.9999999999999998
       }
     ],
     "participantes": [
@@ -1213,6 +1213,996 @@
           }
         },
         {
+          "nome": "BRADESCO VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.0588702251620806,
+          "nota_fiscal": {
+            "valor_base": 50104.936669613395,
+            "ajustes": 0,
+            "valor_final": 50104.936669613395,
+            "numero_nf": "NF6602",
+            "cod_cliente": "778",
+            "bruto_nfe": 50104.936669613395,
+            "irrf": 751.5740500442009,
+            "pcc": 2329.8795551370226,
+            "liquido": 47023.48306443217,
+            "referencia_arquivo": "26_01_BRADESCO VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 167276.13134363157,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 172244.47172824695,
+            "numero_nd": "ND5443",
+            "cod_cliente": "778",
+            "devido_no_mes": 172244.47172824695,
+            "multa_juros_devidos": 0,
+            "valor_total": 172244.47172824695,
+            "valor_por_extenso": "cento e setenta e dois mil duzentos e quarenta e quatro reais e quarenta e sete centavos",
+            "referencia_nfe": "26_01_BRADESCO VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_BRADESCO VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "BRASILCAP CAPITALIZAÇÃO S.A.",
+          "quantum": 0.008329858147900831,
+          "nota_fiscal": {
+            "valor_base": 7089.611324202444,
+            "ajustes": 0,
+            "valor_final": 7089.611324202444,
+            "numero_nf": "NF6603",
+            "cod_cliente": "781",
+            "bruto_nfe": 7089.611324202444,
+            "irrf": 106.34416986303665,
+            "pcc": 329.66692657541364,
+            "liquido": 6653.600227763994,
+            "referencia_arquivo": "26_01_BRASILCAP CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 23668.780640567096,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 28637.12102518248,
+            "numero_nd": "ND5444",
+            "cod_cliente": "781",
+            "devido_no_mes": 28637.12102518248,
+            "multa_juros_devidos": 0,
+            "valor_total": 28637.12102518248,
+            "valor_por_extenso": "vinte e oito mil seiscentos e trinta e sete reais e doze centavos",
+            "referencia_nfe": "26_01_BRASILCAP CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_01_BRASILCAP CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "BRASILPREV SEGUROS E PREVIDÊNCIA S.A.",
+          "quantum": 0.05181810183084447,
+          "nota_fiscal": {
+            "valor_base": 44102.816040295904,
+            "ajustes": 0,
+            "valor_final": 44102.816040295904,
+            "numero_nf": "NF6604",
+            "cod_cliente": "782",
+            "bruto_nfe": 44102.816040295904,
+            "irrf": 661.5422406044386,
+            "pcc": 2050.7809458737597,
+            "liquido": 41390.492853817705,
+            "referencia_arquivo": "26_01_BRASILPREV SEGUROS E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 147237.95575725418,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 152206.29614186956,
+            "numero_nd": "ND5445",
+            "cod_cliente": "782",
+            "devido_no_mes": 152206.29614186956,
+            "multa_juros_devidos": 0,
+            "valor_total": 152206.29614186956,
+            "valor_por_extenso": "cento e cinquenta e dois mil duzentos e seis reais e trinta centavos",
+            "referencia_nfe": "26_01_BRASILPREV SEGUROS E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_BRASILPREV SEGUROS E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "BRASILSEG COMPANHIA DE SEGUROS",
+          "quantum": 0.025217315715360893,
+          "nota_fiscal": {
+            "valor_base": 21462.666456890936,
+            "ajustes": 0,
+            "valor_final": 21462.666456890936,
+            "numero_nf": "NF6605",
+            "cod_cliente": "783",
+            "bruto_nfe": 21462.666456890936,
+            "irrf": 321.93999685336405,
+            "pcc": 998.0139902454285,
+            "liquido": 20142.712469792143,
+            "referencia_arquivo": "26_01_BRASILSEG COMPANHIA DE SEGUROS_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 71653.45476635937,
+            "ajustes_entrantes": 0,
+            "ajustes": 9936.680769230768,
+            "valor_final": 81590.13553559013,
+            "numero_nd": "ND5446",
+            "cod_cliente": "783",
+            "devido_no_mes": 81590.13553559013,
+            "multa_juros_devidos": 0,
+            "valor_total": 81590.13553559013,
+            "valor_por_extenso": "oitenta e um mil quinhentos e noventa reais e quatorze centavos",
+            "referencia_nfe": "26_01_BRASILSEG COMPANHIA DE SEGUROS_NFE",
+            "referencia_nd": "26_01_BRASILSEG COMPANHIA DE SEGUROS_ND_"
+          }
+        },
+        {
+          "nome": "BTG PACTUAL SEGUROS S.A.",
+          "quantum": 0.0003710068453631393,
+          "nota_fiscal": {
+            "valor_base": 315.76700173531594,
+            "ajustes": 0,
+            "valor_final": 315.76700173531594,
+            "numero_nf": "NF6606",
+            "cod_cliente": "784",
+            "bruto_nfe": 315.76700173531594,
+            "irrf": 0,
+            "pcc": 14.683165580692192,
+            "liquido": 301.0838361546237,
+            "referencia_arquivo": "26_01_BTG PACTUAL SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1054.193178699192,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 6022.533563314576,
+            "numero_nd": "ND5447",
+            "cod_cliente": "784",
+            "devido_no_mes": 6022.533563314576,
+            "multa_juros_devidos": 0,
+            "valor_total": 6022.533563314576,
+            "valor_por_extenso": "seis mil e vinte e dois reais e cinquenta e três centavos",
+            "referencia_nfe": "26_01_BTG PACTUAL SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_BTG PACTUAL SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "BTG PACTUAL VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.0005584893289635601,
+          "nota_fiscal": {
+            "valor_base": 475.3348977574231,
+            "ajustes": 0,
+            "valor_final": 475.3348977574231,
+            "numero_nf": "NF6607",
+            "cod_cliente": "785",
+            "bruto_nfe": 475.3348977574231,
+            "irrf": 0,
+            "pcc": 22.103072745720173,
+            "liquido": 453.23182501170294,
+            "referencia_arquivo": "26_01_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1586.9131481749441,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 6555.253532790328,
+            "numero_nd": "ND5448",
+            "cod_cliente": "785",
+            "devido_no_mes": 6555.253532790328,
+            "multa_juros_devidos": 0,
+            "valor_total": 6555.253532790328,
+            "valor_por_extenso": "seis mil quinhentos e cinquenta e cinco reais e vinte e cinco centavos",
+            "referencia_nfe": "26_01_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CAIXA SEGURADORA S.A.",
+          "quantum": 0.028839203017155278,
+          "nota_fiscal": {
+            "valor_base": 24545.28476489387,
+            "ajustes": 0,
+            "valor_final": 24545.28476489387,
+            "numero_nf": "NF6608",
+            "cod_cliente": "789",
+            "bruto_nfe": 24545.28476489387,
+            "irrf": 368.17927147340805,
+            "pcc": 1141.355741567565,
+            "liquido": 23035.749751852898,
+            "referencia_arquivo": "26_01_CAIXA SEGURADORA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 81944.82522296553,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 86913.16560758092,
+            "numero_nd": "ND5449",
+            "cod_cliente": "789",
+            "devido_no_mes": 86913.16560758092,
+            "multa_juros_devidos": 0,
+            "valor_total": 86913.16560758092,
+            "valor_por_extenso": "oitenta e seis mil novecentos e treze reais e dezessete centavos",
+            "referencia_nfe": "26_01_CAIXA SEGURADORA S.A._NFE",
+            "referencia_nd": "26_01_CAIXA SEGURADORA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CAIXA VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.09523647452614192,
+          "nota_fiscal": {
+            "valor_base": 81056.55297957321,
+            "ajustes": 0,
+            "valor_final": 81056.55297957321,
+            "numero_nf": "NF6609",
+            "cod_cliente": "987",
+            "bruto_nfe": 81056.55297957321,
+            "irrf": 1215.848294693598,
+            "pcc": 3769.1297135501545,
+            "liquido": 76071.57497132946,
+            "referencia_arquivo": "26_01_CAIXA VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 270608.5967512259,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 275576.9371358413,
+            "numero_nd": "ND5450",
+            "cod_cliente": "987",
+            "devido_no_mes": 275576.9371358413,
+            "multa_juros_devidos": 0,
+            "valor_total": 275576.9371358413,
+            "valor_por_extenso": "duzentos e setenta e cinco mil quinhentos e setenta e seis reais e noventa e quatro centavos",
+            "referencia_nfe": "26_01_CAIXA VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_CAIXA VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CARDIF DO BRASIL SEGUROS E GARANTIAS S.A.",
+          "quantum": 0.009323726509058269,
+          "nota_fiscal": {
+            "valor_base": 7935.500925552253,
+            "ajustes": 0,
+            "valor_final": 7935.500925552253,
+            "numero_nf": "NF6610",
+            "cod_cliente": "792",
+            "bruto_nfe": 7935.500925552253,
+            "irrf": 119.03251388328378,
+            "pcc": 369.0007930381797,
+            "liquido": 7447.467618630789,
+            "referencia_arquivo": "26_01_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 26492.796585155946,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 31461.13696977133,
+            "numero_nd": "ND5451",
+            "cod_cliente": "792",
+            "devido_no_mes": 31461.13696977133,
+            "multa_juros_devidos": 0,
+            "valor_total": 31461.13696977133,
+            "valor_por_extenso": "trinta e um mil quatrocentos e sessenta e um reais e quatorze centavos",
+            "referencia_nfe": "26_01_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._NFE",
+            "referencia_nd": "26_01_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._ND_"
+          }
+        },
+        {
+          "nome": "CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.007395110797369107,
+          "nota_fiscal": {
+            "valor_base": 6294.040105109358,
+            "ajustes": 0,
+            "valor_final": 6294.040105109358,
+            "numero_nf": "NF6611",
+            "cod_cliente": "793",
+            "bruto_nfe": 6294.040105109358,
+            "irrf": 94.41060157664036,
+            "pcc": 292.67286488758515,
+            "liquido": 5906.956638645132,
+            "referencia_arquivo": "26_01_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 21012.753418823577,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 25981.093803438962,
+            "numero_nd": "ND5452",
+            "cod_cliente": "793",
+            "devido_no_mes": 25981.093803438962,
+            "multa_juros_devidos": 0,
+            "valor_total": 25981.093803438962,
+            "valor_por_extenso": "vinte e cinco mil novecentos e oitenta e um reais e nove centavos",
+            "referencia_nfe": "26_01_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CHUBB SEGUROS BRASIL S.A.",
+          "quantum": 0.020162612478812347,
+          "nota_fiscal": {
+            "valor_base": 17160.56662877464,
+            "ajustes": 0,
+            "valor_final": 17160.56662877464,
+            "numero_nf": "NF6612",
+            "cod_cliente": "801",
+            "bruto_nfe": 17160.56662877464,
+            "irrf": 257.4084994316196,
+            "pcc": 797.9663482380207,
+            "liquido": 16105.191781104999,
+            "referencia_arquivo": "26_01_CHUBB SEGUROS BRASIL S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 57290.825777391336,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 62259.16616200672,
+            "numero_nd": "ND5453",
+            "cod_cliente": "801",
+            "devido_no_mes": 62259.16616200672,
+            "multa_juros_devidos": 0,
+            "valor_total": 62259.16616200672,
+            "valor_por_extenso": "sessenta e dois mil duzentos e cinquenta e nove reais e dezessete centavos",
+            "referencia_nfe": "26_01_CHUBB SEGUROS BRASIL S.A._NFE",
+            "referencia_nd": "26_01_CHUBB SEGUROS BRASIL S.A._ND_"
+          }
+        },
+        {
+          "nome": "CIA. ITAÚ DE CAPITALIZAÇÃO",
+          "quantum": 0.011360754666304604,
+          "nota_fiscal": {
+            "valor_base": 9669.232477148033,
+            "ajustes": 0,
+            "valor_final": 9669.232477148033,
+            "numero_nf": "NF6613",
+            "cod_cliente": "802",
+            "bruto_nfe": 9669.232477148033,
+            "irrf": 145.0384871572205,
+            "pcc": 449.6193101873835,
+            "liquido": 9074.574679803429,
+            "referencia_arquivo": "26_01_CIA. ITAÚ DE CAPITALIZAÇÃO_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 32280.887061183115,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 37249.2274457985,
+            "numero_nd": "ND5454",
+            "cod_cliente": "802",
+            "devido_no_mes": 37249.2274457985,
+            "multa_juros_devidos": 0,
+            "valor_total": 37249.2274457985,
+            "valor_por_extenso": "trinta e sete mil duzentos e quarenta e nove reais e vinte e três centavos",
+            "referencia_nfe": "26_01_CIA. ITAÚ DE CAPITALIZAÇÃO_NFE",
+            "referencia_nd": "26_01_CIA. ITAÚ DE CAPITALIZAÇÃO_ND_"
+          }
+        },
+        {
+          "nome": "EVIDENCE PREVIDÊNCIA S.A.",
+          "quantum": 0.006708525092903047,
+          "nota_fiscal": {
+            "valor_base": 5709.681320242804,
+            "ajustes": 0,
+            "valor_final": 5709.681320242804,
+            "numero_nf": "NF6614",
+            "cod_cliente": "823",
+            "bruto_nfe": 5709.681320242804,
+            "irrf": 85.64521980364205,
+            "pcc": 265.50018139129037,
+            "liquido": 5358.535919047871,
+            "referencia_arquivo": "26_01_EVIDENCE PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 19061.862282213806,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 24030.20266682919,
+            "numero_nd": "ND5455",
+            "cod_cliente": "823",
+            "devido_no_mes": 24030.20266682919,
+            "multa_juros_devidos": 0,
+            "valor_total": 24030.20266682919,
+            "valor_por_extenso": "vinte e quatro mil e trinta reais e vinte centavos",
+            "referencia_nfe": "26_01_EVIDENCE PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_EVIDENCE PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "GURU SPOC CORRETORA DE SEGUROS",
+          "quantum": 7.481219671374393e-06,
+          "nota_fiscal": {
+            "valor_base": 6.367328081617822,
+            "ajustes": 0,
+            "valor_final": 6.367328081617822,
+            "numero_nf": "NF6615",
+            "cod_cliente": "787",
+            "bruto_nfe": 6.367328081617822,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 6.367328081617822,
+            "referencia_arquivo": "26_01_GURU SPOC CORRETORA DE SEGUROS_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 21.25742649894691,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 4989.597811114331,
+            "numero_nd": "ND5456",
+            "cod_cliente": "787",
+            "devido_no_mes": 4989.597811114331,
+            "multa_juros_devidos": 0,
+            "valor_total": 4989.597811114331,
+            "valor_por_extenso": "quatro mil novecentos e oitenta e nove reais e sessenta centavos",
+            "referencia_nfe": "26_01_GURU SPOC CORRETORA DE SEGUROS_NFE",
+            "referencia_nd": "26_01_GURU SPOC CORRETORA DE SEGUROS_ND_"
+          }
+        },
+        {
+          "nome": "HDI GLOBAL SEGUROS S.A.",
+          "quantum": 0.0014780833356348852,
+          "nota_fiscal": {
+            "valor_base": 1258.0089802697032,
+            "ajustes": 0,
+            "valor_final": 1258.0089802697032,
+            "numero_nf": "NF6616",
+            "cod_cliente": "834",
+            "bruto_nfe": 1258.0089802697032,
+            "irrf": 18.870134704045547,
+            "pcc": 58.497417582541196,
+            "liquido": 1180.6414279831165,
+            "referencia_arquivo": "26_01_HDI GLOBAL SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 4199.883073451385,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 9168.223458066768,
+            "numero_nd": "ND5457",
+            "cod_cliente": "834",
+            "devido_no_mes": 9168.223458066768,
+            "multa_juros_devidos": 0,
+            "valor_total": 9168.223458066768,
+            "valor_por_extenso": "nove mil cento e sessenta e oito reais e vinte e dois centavos",
+            "referencia_nfe": "26_01_HDI GLOBAL SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_HDI GLOBAL SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "HDI SEGUROS S.A.",
+          "quantum": 0.05320529417408139,
+          "nota_fiscal": {
+            "valor_base": 45283.46694344938,
+            "ajustes": 0,
+            "valor_final": 45283.46694344938,
+            "numero_nf": "NF6617",
+            "cod_cliente": "836",
+            "bruto_nfe": 45283.46694344938,
+            "irrf": 679.2520041517406,
+            "pcc": 2105.681212870396,
+            "liquido": 42498.53372642724,
+            "referencia_arquivo": "26_01_HDI SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 151179.57765469587,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 156147.91803931125,
+            "numero_nd": "ND5458",
+            "cod_cliente": "836",
+            "devido_no_mes": 156147.91803931125,
+            "multa_juros_devidos": 0,
+            "valor_total": 156147.91803931125,
+            "valor_por_extenso": "cento e cinquenta e seis mil cento e quarenta e sete reais e noventa e dois centavos",
+            "referencia_nfe": "26_01_HDI SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_HDI SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ICATU CAPITALIZAÇÃO S.A.",
+          "quantum": 0.002230908060034811,
+          "nota_fiscal": {
+            "valor_base": 1898.7443441234454,
+            "ajustes": 0,
+            "valor_final": 1898.7443441234454,
+            "numero_nf": "NF6618",
+            "cod_cliente": "840",
+            "bruto_nfe": 1898.7443441234454,
+            "irrf": 28.48116516185168,
+            "pcc": 88.29161200174022,
+            "liquido": 1781.9715669598536,
+            "referencia_arquivo": "26_01_ICATU CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 6338.988319452191,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 11307.328704067575,
+            "numero_nd": "ND5459",
+            "cod_cliente": "840",
+            "devido_no_mes": 11307.328704067575,
+            "multa_juros_devidos": 0,
+            "valor_total": 11307.328704067575,
+            "valor_por_extenso": "onze mil trezentos e sete reais e trinta e três centavos",
+            "referencia_nfe": "26_01_ICATU CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_01_ICATU CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "ICATU SEGUROS S.A.",
+          "quantum": 0.015194156983536284,
+          "nota_fiscal": {
+            "valor_base": 12931.872968249125,
+            "ajustes": 0,
+            "valor_final": 12931.872968249125,
+            "numero_nf": "NF6619",
+            "cod_cliente": "841",
+            "bruto_nfe": 12931.872968249125,
+            "irrf": 193.97809452373687,
+            "pcc": 601.3320930235843,
+            "liquido": 12136.562780701803,
+            "referencia_arquivo": "26_01_ICATU SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 43173.2644513627,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 48141.60483597808,
+            "numero_nd": "ND5460",
+            "cod_cliente": "841",
+            "devido_no_mes": 48141.60483597808,
+            "multa_juros_devidos": 0,
+            "valor_total": 48141.60483597808,
+            "valor_por_extenso": "quarenta e oito mil cento e quarenta e um reais e sessenta centavos",
+            "referencia_nfe": "26_01_ICATU SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_ICATU SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "INDIANA SEGUROS S.A.",
+          "quantum": 0.003473472464988941,
+          "nota_fiscal": {
+            "valor_base": 2956.301210038823,
+            "ajustes": 0,
+            "valor_final": 2956.301210038823,
+            "numero_nf": "NF6620",
+            "cod_cliente": "842",
+            "bruto_nfe": 2956.301210038823,
+            "irrf": 44.34451815058234,
+            "pcc": 137.46800626680525,
+            "liquido": 2774.4886856214353,
+            "referencia_arquivo": "26_01_INDIANA SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 9869.658807526175,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 14837.99919214156,
+            "numero_nd": "ND5461",
+            "cod_cliente": "842",
+            "devido_no_mes": 14837.99919214156,
+            "multa_juros_devidos": 0,
+            "valor_total": 14837.99919214156,
+            "valor_por_extenso": "quatorze mil oitocentos e trinta e oito reais e zero centavos",
+            "referencia_nfe": "26_01_INDIANA SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_INDIANA SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A.",
+          "quantum": 0.0006532791839079848,
+          "nota_fiscal": {
+            "valor_base": 556.0113291085205,
+            "ajustes": 0,
+            "valor_final": 556.0113291085205,
+            "numero_nf": "NF6621",
+            "cod_cliente": "950",
+            "bruto_nfe": 556.0113291085205,
+            "irrf": 0,
+            "pcc": 25.854526803546204,
+            "liquido": 530.1568023049743,
+            "referencia_arquivo": "26_01_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1856.2527027982305,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 6824.593087413615,
+            "numero_nd": "ND5462",
+            "cod_cliente": "950",
+            "devido_no_mes": 6824.593087413615,
+            "multa_juros_devidos": 0,
+            "valor_total": 6824.593087413615,
+            "valor_por_extenso": "seis mil oitocentos e vinte e quatro reais e cinquenta e nove centavos",
+            "referencia_nfe": "26_01_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAU SEGUROS S.A.",
+          "quantum": 0.03804720387426528,
+          "nota_fiscal": {
+            "valor_base": 32382.2906287073,
+            "ajustes": 0,
+            "valor_final": 32382.2906287073,
+            "numero_nf": "NF6622",
+            "cod_cliente": "951",
+            "bruto_nfe": 32382.2906287073,
+            "irrf": 485.73435943060946,
+            "pcc": 1505.7765142348894,
+            "liquido": 30390.7797550418,
+            "referencia_arquivo": "26_01_ITAU SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 108108.794471351,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 113077.13485596637,
+            "numero_nd": "ND5463",
+            "cod_cliente": "951",
+            "devido_no_mes": 113077.13485596637,
+            "multa_juros_devidos": 0,
+            "valor_total": 113077.13485596637,
+            "valor_por_extenso": "cento e treze mil e setenta e sete reais e treze centavos",
+            "referencia_nfe": "26_01_ITAU SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_ITAU SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAÚ VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.04142012831790772,
+          "nota_fiscal": {
+            "valor_base": 35253.01458423502,
+            "ajustes": 0,
+            "valor_final": 35253.01458423502,
+            "numero_nf": "NF6623",
+            "cod_cliente": "952",
+            "bruto_nfe": 35253.01458423502,
+            "irrf": 528.7952187635252,
+            "pcc": 1639.2651781669283,
+            "liquido": 33084.95418730457,
+            "referencia_arquivo": "26_01_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 117692.75224785865,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 122661.09263247403,
+            "numero_nd": "ND5464",
+            "cod_cliente": "952",
+            "devido_no_mes": 122661.09263247403,
+            "multa_juros_devidos": 0,
+            "valor_total": 122661.09263247403,
+            "valor_por_extenso": "cento e vinte e dois mil seiscentos e sessenta e um reais e nove centavos",
+            "referencia_nfe": "26_01_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_ITAÚ VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "JUSTOS SEGUROS S.A.",
+          "quantum": 8.894124815127103e-05,
+          "nota_fiscal": {
+            "valor_base": 75.69863362449395,
+            "ajustes": 0,
+            "valor_final": 75.69863362449395,
+            "numero_nf": "NF6624",
+            "cod_cliente": "955",
+            "bruto_nfe": 75.69863362449395,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 75.69863362449395,
+            "referencia_arquivo": "26_01_JUSTOS SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 252.72109740802512,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 5221.06148202341,
+            "numero_nd": "ND5465",
+            "cod_cliente": "955",
+            "devido_no_mes": 5221.06148202341,
+            "multa_juros_devidos": 0,
+            "valor_total": 5221.06148202341,
+            "valor_por_extenso": "cinco mil duzentos e vinte e um reais e seis centavos",
+            "referencia_nfe": "26_01_JUSTOS SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_JUSTOS SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "LUIZASEG SEGUROS S.A.",
+          "quantum": 0.0019305620847644704,
+          "nota_fiscal": {
+            "valor_base": 1643.1173947027235,
+            "ajustes": 0,
+            "valor_final": 1643.1173947027235,
+            "numero_nf": "NF6625",
+            "cod_cliente": "960",
+            "bruto_nfe": 1643.1173947027235,
+            "irrf": 24.64676092054085,
+            "pcc": 76.40495885367665,
+            "liquido": 1542.065674928506,
+            "referencia_arquivo": "26_01_LUIZASEG SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 5485.57366595748,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 10453.914050572865,
+            "numero_nd": "ND5466",
+            "cod_cliente": "960",
+            "devido_no_mes": 10453.914050572865,
+            "multa_juros_devidos": 0,
+            "valor_total": 10453.914050572865,
+            "valor_por_extenso": "dez mil quatrocentos e cinquenta e três reais e noventa e um centavos",
+            "referencia_nfe": "26_01_LUIZASEG SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_LUIZASEG SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE CAPITALIZAÇÃO S.A.",
+          "quantum": 0.00036080205918740977,
+          "nota_fiscal": {
+            "valor_base": 307.08162362347514,
+            "ajustes": 0,
+            "valor_final": 307.08162362347514,
+            "numero_nf": "NF6626",
+            "cod_cliente": "964",
+            "bruto_nfe": 307.08162362347514,
+            "irrf": 0,
+            "pcc": 14.279295498491594,
+            "liquido": 292.80232812498355,
+            "referencia_arquivo": "26_01_MAPFRE CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1025.196905150632,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 5993.537289766016,
+            "numero_nd": "ND5467",
+            "cod_cliente": "964",
+            "devido_no_mes": 5993.537289766016,
+            "multa_juros_devidos": 0,
+            "valor_total": 5993.537289766016,
+            "valor_por_extenso": "cinco mil novecentos e noventa e três reais e cinquenta e quatro centavos",
+            "referencia_nfe": "26_01_MAPFRE CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_01_MAPFRE CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE PREVIDÊNCIA S.A.",
+          "quantum": 0.0010971405483077793,
+          "nota_fiscal": {
+            "valor_base": 933.7854159598965,
+            "ajustes": 0,
+            "valor_final": 933.7854159598965,
+            "numero_nf": "NF6627",
+            "cod_cliente": "965",
+            "bruto_nfe": 933.7854159598965,
+            "irrf": 14.006781239398446,
+            "pcc": 43.42102184213518,
+            "liquido": 876.3576128783628,
+            "referencia_arquivo": "26_01_MAPFRE PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 3117.4575255297,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 8085.797910145084,
+            "numero_nd": "ND5468",
+            "cod_cliente": "965",
+            "devido_no_mes": 8085.797910145084,
+            "multa_juros_devidos": 0,
+            "valor_total": 8085.797910145084,
+            "valor_por_extenso": "oito mil e oitenta e cinco reais e oitenta centavos",
+            "referencia_nfe": "26_01_MAPFRE PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_01_MAPFRE PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE SEGUROS GERAIS S.A.",
+          "quantum": 0.027855871158284647,
+          "nota_fiscal": {
+            "valor_base": 23708.362867987966,
+            "ajustes": 0,
+            "valor_final": 23708.362867987966,
+            "numero_nf": "NF6628",
+            "cod_cliente": "966",
+            "bruto_nfe": 23708.362867987966,
+            "irrf": 355.6254430198195,
+            "pcc": 1102.4388733614403,
+            "liquido": 22250.298551606706,
+            "referencia_arquivo": "26_01_MAPFRE SEGUROS GERAIS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 79150.74810289413,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 84119.0884875095,
+            "numero_nd": "ND5469",
+            "cod_cliente": "966",
+            "devido_no_mes": 84119.0884875095,
+            "multa_juros_devidos": 0,
+            "valor_total": 84119.0884875095,
+            "valor_por_extenso": "oitenta e quatro mil cento e dezenove reais e nove centavos",
+            "referencia_nfe": "26_01_MAPFRE SEGUROS GERAIS S.A._NFE",
+            "referencia_nd": "26_01_MAPFRE SEGUROS GERAIS S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE VIDA S.A.",
+          "quantum": 0.005578483306798202,
+          "nota_fiscal": {
+            "valor_base": 4747.893388042563,
+            "ajustes": 0,
+            "valor_final": 4747.893388042563,
+            "numero_nf": "NF6629",
+            "cod_cliente": "967",
+            "bruto_nfe": 4747.893388042563,
+            "irrf": 71.21840082063844,
+            "pcc": 220.77704254397918,
+            "liquido": 4455.897944677945,
+            "referencia_arquivo": "26_01_MAPFRE VIDA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 15850.91790896172,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 20819.258293577102,
+            "numero_nd": "ND5470",
+            "cod_cliente": "967",
+            "devido_no_mes": 20819.258293577102,
+            "multa_juros_devidos": 0,
+            "valor_total": 20819.258293577102,
+            "valor_por_extenso": "vinte mil oitocentos e dezenove reais e vinte e seis centavos",
+            "referencia_nfe": "26_01_MAPFRE VIDA S.A._NFE",
+            "referencia_nd": "26_01_MAPFRE VIDA S.A._ND_"
+          }
+        },
+        {
+          "nome": "NEO SEGURADORA S.A.",
+          "quantum": 4.808095736261982e-05,
+          "nota_fiscal": {
+            "valor_base": 40.92210140246227,
+            "ajustes": 0,
+            "valor_final": 40.92210140246227,
+            "numero_nf": "NF6630",
+            "cod_cliente": "971",
+            "bruto_nfe": 40.92210140246227,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 40.92210140246227,
+            "referencia_arquivo": "26_01_NEO SEGURADORA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 136.6190891367213,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 5104.959473752106,
+            "numero_nd": "ND5471",
+            "cod_cliente": "971",
+            "devido_no_mes": 5104.959473752106,
+            "multa_juros_devidos": 0,
+            "valor_total": 5104.959473752106,
+            "valor_por_extenso": "cinco mil cento e quatro reais e noventa e seis centavos",
+            "referencia_nfe": "26_01_NEO SEGURADORA S.A._NFE",
+            "referencia_nd": "26_01_NEO SEGURADORA S.A._ND_"
+          }
+        },
+        {
+          "nome": "NOVO SEGUROS S.A.",
+          "quantum": 4.968960541504568e-05,
+          "nota_fiscal": {
+            "valor_base": 42.29123509557427,
+            "ajustes": 0,
+            "valor_final": 42.29123509557427,
+            "numero_nf": "NF6631",
+            "cod_cliente": "973",
+            "bruto_nfe": 42.29123509557427,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 42.29123509557427,
+            "referencia_arquivo": "26_01_NOVO SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 141.18996383887193,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 5109.530348454256,
+            "numero_nd": "ND5472",
+            "cod_cliente": "973",
+            "devido_no_mes": 5109.530348454256,
+            "multa_juros_devidos": 0,
+            "valor_total": 5109.530348454256,
+            "valor_por_extenso": "cinco mil cento e nove reais e cinquenta e três centavos",
+            "referencia_nfe": "26_01_NOVO SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_NOVO SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "NOW SEGUROS S.A.",
+          "quantum": 7.966792968601058e-05,
+          "nota_fiscal": {
+            "valor_base": 67.8060354029007,
+            "ajustes": 0,
+            "valor_final": 67.8060354029007,
+            "numero_nf": "NF6632",
+            "cod_cliente": "974",
+            "bruto_nfe": 67.8060354029007,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 67.8060354029007,
+            "referencia_arquivo": "26_01_NOW SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 226.37153218527496,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 226.37153218527496,
+            "numero_nd": "ND5473",
+            "cod_cliente": "974",
+            "devido_no_mes": 226.37153218527496,
+            "multa_juros_devidos": 0,
+            "valor_total": 226.37153218527496,
+            "valor_por_extenso": "duzentos e vinte e seis reais e trinta e sete centavos",
+            "referencia_nfe": "26_01_NOW SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_NOW SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "OPEN POWER CORRETORA DE SEGUROS S.A.",
+          "quantum": 9.556811892158441e-06,
+          "nota_fiscal": {
+            "valor_base": 8.133881827386636,
+            "ajustes": 0,
+            "valor_final": 8.133881827386636,
+            "numero_nf": "NF6633",
+            "cod_cliente": "12266",
+            "bruto_nfe": 8.133881827386636,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 8.133881827386636,
+            "referencia_arquivo": "26_01_OPEN POWER CORRETORA DE SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 27.15509439445427,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 27.15509439445427,
+            "numero_nd": "ND5474",
+            "cod_cliente": "12266",
+            "devido_no_mes": 27.15509439445427,
+            "multa_juros_devidos": 0,
+            "valor_total": 27.15509439445427,
+            "valor_por_extenso": "vinte e sete reais e dezesseis centavos",
+            "referencia_nfe": "26_01_OPEN POWER CORRETORA DE SEGUROS S.A._NFE",
+            "referencia_nd": "26_01_OPEN POWER CORRETORA DE SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "PORTO SEGURO CAPITALIZAÇÃO S.A.",
+          "quantum": 0.0024879444265603875,
+          "nota_fiscal": {
+            "valor_base": 2117.510126504842,
+            "ajustes": 0,
+            "valor_final": 2117.510126504842,
+            "numero_nf": "NF6634",
+            "cod_cliente": "984",
+            "bruto_nfe": 2117.510126504842,
+            "irrf": 31.762651897572628,
+            "pcc": 98.46422088247515,
+            "liquido": 1987.2832537247941,
+            "referencia_arquivo": "26_01_PORTO SEGURO CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 7069.341378042439,
+            "ajustes_entrantes": 0,
+            "ajustes": 4968.340384615384,
+            "valor_final": 12037.681762657823,
+            "numero_nd": "ND5475",
+            "cod_cliente": "984",
+            "devido_no_mes": 12037.681762657823,
+            "multa_juros_devidos": 0,
+            "valor_total": 12037.681762657823,
+            "valor_por_extenso": "doze mil e trinta e sete reais e sessenta e oito centavos",
+            "referencia_nfe": "26_01_PORTO SEGURO CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_01_PORTO SEGURO CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
           "nome": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
           "quantum": 0.06242084206453387,
           "nota_fiscal": {
@@ -2096,7 +3086,7 @@
             "devido_no_mes": 6416.79480210838,
             "multa_juros_devidos": 207.54,
             "valor_total": 6624.33480210838,
-            "valor_por_extenso": "seis mil seiscentos e vinte quatro reais e trinta e três centavos",
+            "valor_por_extenso": "seis mil seiscentos e vinte e quatro reais e trinta e três centavos",
             "referencia_nfe": "26_02_AUSTRAL SEGURADORA S.A._NFE",
             "referencia_nd": "26_02_AUSTRAL SEGURADORA S.A._ND_"
           }
@@ -2369,6 +3359,876 @@
             "valor_por_extenso": "mil e vinte e quatro reais e sessenta e seis centavos",
             "referencia_nfe": "26_02_BTG PACTUAL SEGUROS S.A._NFE",
             "referencia_nd": "26_02_BTG PACTUAL SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "BTG PACTUAL VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.0005584893289635601,
+          "nota_fiscal": {
+            "valor_base": 475.3348977574231,
+            "ajustes": 0,
+            "valor_final": 475.3348977574231,
+            "numero_nf": "NF6681",
+            "cod_cliente": "785",
+            "bruto_nfe": 475.3348977574231,
+            "irrf": 0,
+            "pcc": 22.103072745720173,
+            "liquido": 453.23182501170294,
+            "referencia_arquivo": "26_02_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1542.4589646625907,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 1542.4589646625907,
+            "numero_nd": "ND5523",
+            "cod_cliente": "785",
+            "devido_no_mes": 1542.4589646625907,
+            "multa_juros_devidos": 0,
+            "valor_total": 1542.4589646625907,
+            "valor_por_extenso": "mil quinhentos e quarenta e dois reais e quarenta e seis centavos",
+            "referencia_nfe": "26_02_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_BTG PACTUAL VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CAIXA SEGURADORA S.A.",
+          "quantum": 0.028839203017155278,
+          "nota_fiscal": {
+            "valor_base": 24545.28476489387,
+            "ajustes": 0,
+            "valor_final": 24545.28476489387,
+            "numero_nf": "NF6682",
+            "cod_cliente": "789",
+            "bruto_nfe": 24545.28476489387,
+            "irrf": 368.17927147340805,
+            "pcc": 1141.355741567565,
+            "liquido": 23035.749751852898,
+            "referencia_arquivo": "26_02_CAIXA SEGURADORA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 79649.30558312961,
+            "ajustes_entrantes": 4750.599999999999,
+            "ajustes": 0,
+            "valor_final": 84399.90558312961,
+            "numero_nd": "ND5524",
+            "cod_cliente": "789",
+            "devido_no_mes": 79649.30558312961,
+            "multa_juros_devidos": 4750.599999999999,
+            "valor_total": 84399.90558312961,
+            "valor_por_extenso": "oitenta e quatro mil trezentos e noventa e nove reais e noventa e um centavos",
+            "referencia_nfe": "26_02_CAIXA SEGURADORA S.A._NFE",
+            "referencia_nd": "26_02_CAIXA SEGURADORA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CAIXA VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.09523647452614192,
+          "nota_fiscal": {
+            "valor_base": 81056.55297957321,
+            "ajustes": 0,
+            "valor_final": 81056.55297957321,
+            "numero_nf": "NF6683",
+            "cod_cliente": "987",
+            "bruto_nfe": 81056.55297957321,
+            "irrf": 1215.848294693598,
+            "pcc": 3769.1297135501545,
+            "liquido": 76071.57497132946,
+            "referencia_arquivo": "26_02_CAIXA VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 263028.04060432245,
+            "ajustes_entrantes": 13948.949999999999,
+            "ajustes": 0,
+            "valor_final": 276976.99060432246,
+            "numero_nd": "ND5525",
+            "cod_cliente": "987",
+            "devido_no_mes": 263028.04060432245,
+            "multa_juros_devidos": 13948.949999999999,
+            "valor_total": 276976.99060432246,
+            "valor_por_extenso": "duzentos e setenta e seis mil novecentos e setenta e seis reais e noventa e nove centavos",
+            "referencia_nfe": "26_02_CAIXA VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_CAIXA VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CARDIF DO BRASIL SEGUROS E GARANTIAS S.A.",
+          "quantum": 0.009323726509058269,
+          "nota_fiscal": {
+            "valor_base": 7935.500925552253,
+            "ajustes": 0,
+            "valor_final": 7935.500925552253,
+            "numero_nf": "NF6684",
+            "cod_cliente": "792",
+            "bruto_nfe": 7935.500925552253,
+            "irrf": 119.03251388328378,
+            "pcc": 369.0007930381797,
+            "liquido": 7447.467618630789,
+            "referencia_arquivo": "26_02_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 25750.654116611637,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 25750.654116611637,
+            "numero_nd": "ND5526",
+            "cod_cliente": "792",
+            "devido_no_mes": 25750.654116611637,
+            "multa_juros_devidos": 0,
+            "valor_total": 25750.654116611637,
+            "valor_por_extenso": "vinte e cinco mil setecentos e cinquenta reais e sessenta e cinco centavos",
+            "referencia_nfe": "26_02_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._NFE",
+            "referencia_nd": "26_02_CARDIF DO BRASIL SEGUROS E GARANTIAS S.A._ND_"
+          }
+        },
+        {
+          "nome": "CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.007395110797369107,
+          "nota_fiscal": {
+            "valor_base": 6294.040105109358,
+            "ajustes": 0,
+            "valor_final": 6294.040105109358,
+            "numero_nf": "NF6685",
+            "cod_cliente": "793",
+            "bruto_nfe": 6294.040105109358,
+            "irrf": 94.41060157664036,
+            "pcc": 292.67286488758515,
+            "liquido": 5906.956638645132,
+            "referencia_arquivo": "26_02_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 20424.123349399488,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 20424.123349399488,
+            "numero_nd": "ND5527",
+            "cod_cliente": "793",
+            "devido_no_mes": 20424.123349399488,
+            "multa_juros_devidos": 0,
+            "valor_total": 20424.123349399488,
+            "valor_por_extenso": "vinte mil quatrocentos e vinte e quatro reais e doze centavos",
+            "referencia_nfe": "26_02_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_CARDIF DO BRASIL VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "CHUBB SEGUROS BRASIL S.A.",
+          "quantum": 0.020162612478812347,
+          "nota_fiscal": {
+            "valor_base": 17160.56662877464,
+            "ajustes": 0,
+            "valor_final": 17160.56662877464,
+            "numero_nf": "NF6686",
+            "cod_cliente": "801",
+            "bruto_nfe": 17160.56662877464,
+            "irrf": 257.4084994316196,
+            "pcc": 797.9663482380207,
+            "liquido": 16105.191781104999,
+            "referencia_arquivo": "26_02_CHUBB SEGUROS BRASIL S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 55685.9383986388,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 55685.9383986388,
+            "numero_nd": "ND5528",
+            "cod_cliente": "801",
+            "devido_no_mes": 55685.9383986388,
+            "multa_juros_devidos": 0,
+            "valor_total": 55685.9383986388,
+            "valor_por_extenso": "cinquenta e cinco mil seiscentos e oitenta e cinco reais e noventa e quatro centavos",
+            "referencia_nfe": "26_02_CHUBB SEGUROS BRASIL S.A._NFE",
+            "referencia_nd": "26_02_CHUBB SEGUROS BRASIL S.A._ND_"
+          }
+        },
+        {
+          "nome": "CIA. ITAÚ DE CAPITALIZAÇÃO",
+          "quantum": 0.011360754666304604,
+          "nota_fiscal": {
+            "valor_base": 9669.232477148033,
+            "ajustes": 0,
+            "valor_final": 9669.232477148033,
+            "numero_nf": "NF6687",
+            "cod_cliente": "802",
+            "bruto_nfe": 9669.232477148033,
+            "irrf": 145.0384871572205,
+            "pcc": 449.6193101873835,
+            "liquido": 9074.574679803429,
+            "referencia_arquivo": "26_02_CIA. ITAÚ DE CAPITALIZAÇÃO_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 31376.60286704826,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 31376.60286704826,
+            "numero_nd": "ND5529",
+            "cod_cliente": "802",
+            "devido_no_mes": 31376.60286704826,
+            "multa_juros_devidos": 0,
+            "valor_total": 31376.60286704826,
+            "valor_por_extenso": "trinta e um mil trezentos e setenta e seis reais e sessenta centavos",
+            "referencia_nfe": "26_02_CIA. ITAÚ DE CAPITALIZAÇÃO_NFE",
+            "referencia_nd": "26_02_CIA. ITAÚ DE CAPITALIZAÇÃO_ND_"
+          }
+        },
+        {
+          "nome": "EVIDENCE PREVIDÊNCIA S.A.",
+          "quantum": 0.006708525092903047,
+          "nota_fiscal": {
+            "valor_base": 5709.681320242804,
+            "ajustes": 0,
+            "valor_final": 5709.681320242804,
+            "numero_nf": "NF6688",
+            "cod_cliente": "823",
+            "bruto_nfe": 5709.681320242804,
+            "irrf": 85.64521980364205,
+            "pcc": 265.50018139129037,
+            "liquido": 5358.535919047871,
+            "referencia_arquivo": "26_02_EVIDENCE PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 18527.88250836463,
+            "ajustes_entrantes": 116.04,
+            "ajustes": 0,
+            "valor_final": 18643.92250836463,
+            "numero_nd": "ND5530",
+            "cod_cliente": "823",
+            "devido_no_mes": 18527.88250836463,
+            "multa_juros_devidos": 116.04,
+            "valor_total": 18643.92250836463,
+            "valor_por_extenso": "dezoito mil seiscentos e quarenta e três reais e noventa e dois centavos",
+            "referencia_nfe": "26_02_EVIDENCE PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_EVIDENCE PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "GURU SPOC CORRETORA DE SEGUROS",
+          "quantum": 7.481219671374393e-06,
+          "nota_fiscal": {
+            "valor_base": 6.367328081617822,
+            "ajustes": 0,
+            "valor_final": 6.367328081617822,
+            "numero_nf": "NF6689",
+            "cod_cliente": "787",
+            "bruto_nfe": 6.367328081617822,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 6.367328081617822,
+            "referencia_arquivo": "26_02_GURU SPOC CORRETORA DE SEGUROS_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 20.661942404766116,
+            "ajustes_entrantes": 117.13999999999999,
+            "ajustes": 0,
+            "valor_final": 137.8019424047661,
+            "numero_nd": "ND5531",
+            "cod_cliente": "787",
+            "devido_no_mes": 20.661942404766116,
+            "multa_juros_devidos": 117.13999999999999,
+            "valor_total": 137.8019424047661,
+            "valor_por_extenso": "cento e trinta e sete reais e oitenta centavos",
+            "referencia_nfe": "26_02_GURU SPOC CORRETORA DE SEGUROS_NFE",
+            "referencia_nd": "26_02_GURU SPOC CORRETORA DE SEGUROS_ND_"
+          }
+        },
+        {
+          "nome": "HDI GLOBAL SEGUROS S.A.",
+          "quantum": 0.0014780833356348852,
+          "nota_fiscal": {
+            "valor_base": 1258.0089802697032,
+            "ajustes": 0,
+            "valor_final": 1258.0089802697032,
+            "numero_nf": "NF6690",
+            "cod_cliente": "834",
+            "bruto_nfe": 1258.0089802697032,
+            "irrf": 18.870134704045547,
+            "pcc": 58.497417582541196,
+            "liquido": 1180.6414279831165,
+            "referencia_arquivo": "26_02_HDI GLOBAL SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 4082.2317873098877,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 4082.2317873098877,
+            "numero_nd": "ND5532",
+            "cod_cliente": "834",
+            "devido_no_mes": 4082.2317873098877,
+            "multa_juros_devidos": 0,
+            "valor_total": 4082.2317873098877,
+            "valor_por_extenso": "quatro mil e oitenta e dois reais e vinte e três centavos",
+            "referencia_nfe": "26_02_HDI GLOBAL SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_HDI GLOBAL SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "HDI SEGUROS S.A.",
+          "quantum": 0.05320529417408139,
+          "nota_fiscal": {
+            "valor_base": 45283.46694344938,
+            "ajustes": 0,
+            "valor_final": 45283.46694344938,
+            "numero_nf": "NF6691",
+            "cod_cliente": "836",
+            "bruto_nfe": 45283.46694344938,
+            "irrf": 679.2520041517406,
+            "pcc": 2105.681212870396,
+            "liquido": 42498.53372642724,
+            "referencia_arquivo": "26_02_HDI SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 146944.58552793012,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 146944.58552793012,
+            "numero_nd": "ND5533",
+            "cod_cliente": "836",
+            "devido_no_mes": 146944.58552793012,
+            "multa_juros_devidos": 0,
+            "valor_total": 146944.58552793012,
+            "valor_por_extenso": "cento e quarenta e seis mil novecentos e quarenta e quatro reais e cinquenta e nove centavos",
+            "referencia_nfe": "26_02_HDI SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_HDI SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ICATU CAPITALIZAÇÃO S.A.",
+          "quantum": 0.002230908060034811,
+          "nota_fiscal": {
+            "valor_base": 1898.7443441234454,
+            "ajustes": 0,
+            "valor_final": 1898.7443441234454,
+            "numero_nf": "NF6692",
+            "cod_cliente": "840",
+            "bruto_nfe": 1898.7443441234454,
+            "irrf": 28.48116516185168,
+            "pcc": 88.29161200174022,
+            "liquido": 1781.9715669598536,
+            "referencia_arquivo": "26_02_ICATU CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 6161.414297610054,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 6161.414297610054,
+            "numero_nd": "ND5534",
+            "cod_cliente": "840",
+            "devido_no_mes": 6161.414297610054,
+            "multa_juros_devidos": 0,
+            "valor_total": 6161.414297610054,
+            "valor_por_extenso": "seis mil cento e sessenta e um reais e quarenta e um centavo",
+            "referencia_nfe": "26_02_ICATU CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_02_ICATU CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "ICATU SEGUROS S.A.",
+          "quantum": 0.015194156983536284,
+          "nota_fiscal": {
+            "valor_base": 12931.872968249125,
+            "ajustes": 0,
+            "valor_final": 12931.872968249125,
+            "numero_nf": "NF6693",
+            "cod_cliente": "841",
+            "bruto_nfe": 12931.872968249125,
+            "irrf": 193.97809452373687,
+            "pcc": 601.3320930235843,
+            "liquido": 12136.562780701803,
+            "referencia_arquivo": "26_02_ICATU SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 41963.85218897425,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 41963.85218897425,
+            "numero_nd": "ND5535",
+            "cod_cliente": "841",
+            "devido_no_mes": 41963.85218897425,
+            "multa_juros_devidos": 0,
+            "valor_total": 41963.85218897425,
+            "valor_por_extenso": "quarenta e um mil novecentos e sessenta e três reais e oitenta e cinco centavos",
+            "referencia_nfe": "26_02_ICATU SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_ICATU SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "INDIANA SEGUROS S.A.",
+          "quantum": 0.003473472464988941,
+          "nota_fiscal": {
+            "valor_base": 2956.301210038823,
+            "ajustes": 0,
+            "valor_final": 2956.301210038823,
+            "numero_nf": "NF6694",
+            "cod_cliente": "842",
+            "bruto_nfe": 2956.301210038823,
+            "irrf": 44.34451815058234,
+            "pcc": 137.46800626680525,
+            "liquido": 2774.4886856214353,
+            "referencia_arquivo": "26_02_INDIANA SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 9593.180145578814,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 9593.180145578814,
+            "numero_nd": "ND5536",
+            "cod_cliente": "842",
+            "devido_no_mes": 9593.180145578814,
+            "multa_juros_devidos": 0,
+            "valor_total": 9593.180145578814,
+            "valor_por_extenso": "nove mil quinhentos e noventa e três reais e dezoito centavos",
+            "referencia_nfe": "26_02_INDIANA SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_INDIANA SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A.",
+          "quantum": 0.0006532791839079848,
+          "nota_fiscal": {
+            "valor_base": 556.0113291085205,
+            "ajustes": 0,
+            "valor_final": 556.0113291085205,
+            "numero_nf": "NF6695",
+            "cod_cliente": "950",
+            "bruto_nfe": 556.0113291085205,
+            "irrf": 0,
+            "pcc": 25.854526803546204,
+            "liquido": 530.1568023049743,
+            "referencia_arquivo": "26_02_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 1804.253512804502,
+            "ajustes_entrantes": 302.65,
+            "ajustes": 0,
+            "valor_final": 2106.903512804502,
+            "numero_nd": "ND5537",
+            "cod_cliente": "950",
+            "devido_no_mes": 1804.253512804502,
+            "multa_juros_devidos": 302.65,
+            "valor_total": 2106.903512804502,
+            "valor_por_extenso": "dois mil cento e seis reais e noventa centavos",
+            "referencia_nfe": "26_02_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_ITAÚ SEGUROS DE AUTO E RESIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAU SEGUROS S.A.",
+          "quantum": 0.03804720387426528,
+          "nota_fiscal": {
+            "valor_base": 32382.2906287073,
+            "ajustes": 0,
+            "valor_final": 32382.2906287073,
+            "numero_nf": "NF6696",
+            "cod_cliente": "951",
+            "bruto_nfe": 32382.2906287073,
+            "irrf": 485.73435943060946,
+            "pcc": 1505.7765142348894,
+            "liquido": 30390.7797550418,
+            "referencia_arquivo": "26_02_ITAU SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 105080.3438001496,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 105080.3438001496,
+            "numero_nd": "ND5538",
+            "cod_cliente": "951",
+            "devido_no_mes": 105080.3438001496,
+            "multa_juros_devidos": 0,
+            "valor_total": 105080.3438001496,
+            "valor_por_extenso": "cento e cinco mil e oitenta reais e trinta e quatro centavos",
+            "referencia_nfe": "26_02_ITAU SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_ITAU SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "ITAÚ VIDA E PREVIDÊNCIA S.A.",
+          "quantum": 0.04142012831790772,
+          "nota_fiscal": {
+            "valor_base": 35253.01458423502,
+            "ajustes": 0,
+            "valor_final": 35253.01458423502,
+            "numero_nf": "NF6697",
+            "cod_cliente": "952",
+            "bruto_nfe": 35253.01458423502,
+            "irrf": 528.7952187635252,
+            "pcc": 1639.2651781669283,
+            "liquido": 33084.95418730457,
+            "referencia_arquivo": "26_02_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 114395.82625507994,
+            "ajustes_entrantes": 3564.94,
+            "ajustes": 0,
+            "valor_final": 117960.76625507994,
+            "numero_nd": "ND5539",
+            "cod_cliente": "952",
+            "devido_no_mes": 114395.82625507994,
+            "multa_juros_devidos": 3564.94,
+            "valor_total": 117960.76625507994,
+            "valor_por_extenso": "cento e dezessete mil novecentos e sessenta reais e setenta e sete centavos",
+            "referencia_nfe": "26_02_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_ITAÚ VIDA E PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "JUSTOS SEGUROS S.A.",
+          "quantum": 8.894124815127103e-05,
+          "nota_fiscal": {
+            "valor_base": 75.69863362449395,
+            "ajustes": 0,
+            "valor_final": 75.69863362449395,
+            "numero_nf": "NF6698",
+            "cod_cliente": "955",
+            "bruto_nfe": 75.69863362449395,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 75.69863362449395,
+            "referencia_arquivo": "26_02_JUSTOS SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 245.64162361669625,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 245.64162361669625,
+            "numero_nd": "ND5540",
+            "cod_cliente": "955",
+            "devido_no_mes": 245.64162361669625,
+            "multa_juros_devidos": 0,
+            "valor_total": 245.64162361669625,
+            "valor_por_extenso": "duzentos e quarenta e cinco reais e sessenta e quatro centavos",
+            "referencia_nfe": "26_02_JUSTOS SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_JUSTOS SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "LUIZASEG SEGUROS S.A.",
+          "quantum": 0.0019305620847644704,
+          "nota_fiscal": {
+            "valor_base": 1643.1173947027235,
+            "ajustes": 0,
+            "valor_final": 1643.1173947027235,
+            "numero_nf": "NF6699",
+            "cod_cliente": "960",
+            "bruto_nfe": 1643.1173947027235,
+            "irrf": 24.64676092054085,
+            "pcc": 76.40495885367665,
+            "liquido": 1542.065674928506,
+            "referencia_arquivo": "26_02_LUIZASEG SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 5331.906341001821,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 5331.906341001821,
+            "numero_nd": "ND5541",
+            "cod_cliente": "960",
+            "devido_no_mes": 5331.906341001821,
+            "multa_juros_devidos": 0,
+            "valor_total": 5331.906341001821,
+            "valor_por_extenso": "cinco mil trezentos e trinta e um reais e noventa e um centavo",
+            "referencia_nfe": "26_02_LUIZASEG SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_LUIZASEG SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE CAPITALIZAÇÃO S.A.",
+          "quantum": 0.00036080205918740977,
+          "nota_fiscal": {
+            "valor_base": 307.08162362347514,
+            "ajustes": 0,
+            "valor_final": 307.08162362347514,
+            "numero_nf": "NF6700",
+            "cod_cliente": "964",
+            "bruto_nfe": 307.08162362347514,
+            "irrf": 0,
+            "pcc": 14.279295498491594,
+            "liquido": 292.80232812498355,
+            "referencia_arquivo": "26_02_MAPFRE CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 996.4780736189401,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 996.4780736189401,
+            "numero_nd": "ND5542",
+            "cod_cliente": "964",
+            "devido_no_mes": 996.4780736189401,
+            "multa_juros_devidos": 0,
+            "valor_total": 996.4780736189401,
+            "valor_por_extenso": "novecentos e noventa e seis reais e quarenta e oito centavos",
+            "referencia_nfe": "26_02_MAPFRE CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_02_MAPFRE CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE PREVIDÊNCIA S.A.",
+          "quantum": 0.0010971405483077793,
+          "nota_fiscal": {
+            "valor_base": 933.7854159598965,
+            "ajustes": 0,
+            "valor_final": 933.7854159598965,
+            "numero_nf": "NF6701",
+            "cod_cliente": "965",
+            "bruto_nfe": 933.7854159598965,
+            "irrf": 14.006781239398446,
+            "pcc": 43.42102184213518,
+            "liquido": 876.3576128783628,
+            "referencia_arquivo": "26_02_MAPFRE PREVIDÊNCIA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 3030.1282163666588,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 3030.1282163666588,
+            "numero_nd": "ND5543",
+            "cod_cliente": "965",
+            "devido_no_mes": 3030.1282163666588,
+            "multa_juros_devidos": 0,
+            "valor_total": 3030.1282163666588,
+            "valor_por_extenso": "três mil e trinta reais e treze centavos",
+            "referencia_nfe": "26_02_MAPFRE PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_02_MAPFRE PREVIDÊNCIA S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE SEGUROS GERAIS S.A.",
+          "quantum": 0.027855871158284647,
+          "nota_fiscal": {
+            "valor_base": 23708.362867987966,
+            "ajustes": 0,
+            "valor_final": 23708.362867987966,
+            "numero_nf": "NF6702",
+            "cod_cliente": "966",
+            "bruto_nfe": 23708.362867987966,
+            "irrf": 355.6254430198195,
+            "pcc": 1102.4388733614403,
+            "liquido": 22250.298551606706,
+            "referencia_arquivo": "26_02_MAPFRE SEGUROS GERAIS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 76933.49891987946,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 76933.49891987946,
+            "numero_nd": "ND5544",
+            "cod_cliente": "966",
+            "devido_no_mes": 76933.49891987946,
+            "multa_juros_devidos": 0,
+            "valor_total": 76933.49891987946,
+            "valor_por_extenso": "setenta e seis mil novecentos e trinta e três reais e cinquenta centavos",
+            "referencia_nfe": "26_02_MAPFRE SEGUROS GERAIS S.A._NFE",
+            "referencia_nd": "26_02_MAPFRE SEGUROS GERAIS S.A._ND_"
+          }
+        },
+        {
+          "nome": "MAPFRE VIDA S.A.",
+          "quantum": 0.005578483306798202,
+          "nota_fiscal": {
+            "valor_base": 4747.893388042563,
+            "ajustes": 0,
+            "valor_final": 4747.893388042563,
+            "numero_nf": "NF6703",
+            "cod_cliente": "967",
+            "bruto_nfe": 4747.893388042563,
+            "irrf": 71.21840082063844,
+            "pcc": 220.77704254397918,
+            "liquido": 4455.897944677945,
+            "referencia_arquivo": "26_02_MAPFRE VIDA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 15406.88629048618,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 15406.88629048618,
+            "numero_nd": "ND5545",
+            "cod_cliente": "967",
+            "devido_no_mes": 15406.88629048618,
+            "multa_juros_devidos": 0,
+            "valor_total": 15406.88629048618,
+            "valor_por_extenso": "quinze mil quatrocentos e seis reais e oitenta e nove centavos",
+            "referencia_nfe": "26_02_MAPFRE VIDA S.A._NFE",
+            "referencia_nd": "26_02_MAPFRE VIDA S.A._ND_"
+          }
+        },
+        {
+          "nome": "NEO SEGURADORA S.A.",
+          "quantum": 4.808095736261982e-05,
+          "nota_fiscal": {
+            "valor_base": 40.92210140246227,
+            "ajustes": 0,
+            "valor_final": 40.92210140246227,
+            "numero_nf": "NF6704",
+            "cod_cliente": "971",
+            "bruto_nfe": 40.92210140246227,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 40.92210140246227,
+            "referencia_arquivo": "26_02_NEO SEGURADORA S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 132.7919798416984,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 132.7919798416984,
+            "numero_nd": "ND5546",
+            "cod_cliente": "971",
+            "devido_no_mes": 132.7919798416984,
+            "multa_juros_devidos": 0,
+            "valor_total": 132.7919798416984,
+            "valor_por_extenso": "cento e trinta e dois reais e setenta e nove centavos",
+            "referencia_nfe": "26_02_NEO SEGURADORA S.A._NFE",
+            "referencia_nd": "26_02_NEO SEGURADORA S.A._ND_"
+          }
+        },
+        {
+          "nome": "NOVO SEGUROS S.A.",
+          "quantum": 4.968960541504568e-05,
+          "nota_fiscal": {
+            "valor_base": 42.29123509557427,
+            "ajustes": 0,
+            "valor_final": 42.29123509557427,
+            "numero_nf": "NF6705",
+            "cod_cliente": "973",
+            "bruto_nfe": 42.29123509557427,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 42.29123509557427,
+            "referencia_arquivo": "26_02_NOVO SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 137.23481067260437,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 137.23481067260437,
+            "numero_nd": "ND5547",
+            "cod_cliente": "973",
+            "devido_no_mes": 137.23481067260437,
+            "multa_juros_devidos": 0,
+            "valor_total": 137.23481067260437,
+            "valor_por_extenso": "cento e trinta e sete reais e vinte e três centavos",
+            "referencia_nfe": "26_02_NOVO SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_NOVO SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "NOW SEGUROS S.A.",
+          "quantum": 7.966792968601058e-05,
+          "nota_fiscal": {
+            "valor_base": 67.8060354029007,
+            "ajustes": 0,
+            "valor_final": 67.8060354029007,
+            "numero_nf": "NF6706",
+            "cod_cliente": "974",
+            "bruto_nfe": 67.8060354029007,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 67.8060354029007,
+            "referencia_arquivo": "26_02_NOW SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 220.03018852364474,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 220.03018852364474,
+            "numero_nd": "ND5548",
+            "cod_cliente": "974",
+            "devido_no_mes": 220.03018852364474,
+            "multa_juros_devidos": 0,
+            "valor_total": 220.03018852364474,
+            "valor_por_extenso": "duzentos e vinte reais e três centavos",
+            "referencia_nfe": "26_02_NOW SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_NOW SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "OPEN POWER CORRETORA DE SEGUROS S.A.",
+          "quantum": 9.556811892158441e-06,
+          "nota_fiscal": {
+            "valor_base": 8.133881827386636,
+            "ajustes": 0,
+            "valor_final": 8.133881827386636,
+            "numero_nf": "NF6707",
+            "cod_cliente": "12266",
+            "bruto_nfe": 8.133881827386636,
+            "irrf": 0,
+            "pcc": 0,
+            "liquido": 8.133881827386636,
+            "referencia_arquivo": "26_02_OPEN POWER CORRETORA DE SEGUROS S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 26.394398983432776,
+            "ajustes_entrantes": 0,
+            "ajustes": 0,
+            "valor_final": 26.394398983432776,
+            "numero_nd": "ND5549",
+            "cod_cliente": "12266",
+            "devido_no_mes": 26.394398983432776,
+            "multa_juros_devidos": 0,
+            "valor_total": 26.394398983432776,
+            "valor_por_extenso": "vinte e seis reais e trinta e nove centavos",
+            "referencia_nfe": "26_02_OPEN POWER CORRETORA DE SEGUROS S.A._NFE",
+            "referencia_nd": "26_02_OPEN POWER CORRETORA DE SEGUROS S.A._ND_"
+          }
+        },
+        {
+          "nome": "PORTO SEGURO CAPITALIZAÇÃO S.A.",
+          "quantum": 0.0024879444265603875,
+          "nota_fiscal": {
+            "valor_base": 2117.510126504842,
+            "ajustes": 0,
+            "valor_final": 2117.510126504842,
+            "numero_nf": "NF6708",
+            "cod_cliente": "984",
+            "bruto_nfe": 2117.510126504842,
+            "irrf": 31.762651897572628,
+            "pcc": 98.46422088247515,
+            "liquido": 1987.2832537247941,
+            "referencia_arquivo": "26_02_PORTO SEGURO CAPITALIZAÇÃO S.A._NFE"
+          },
+          "nota_debito": {
+            "valor_base": 6871.307982646859,
+            "ajustes_entrantes": 531.06,
+            "ajustes": 0,
+            "valor_final": 7402.36798264686,
+            "numero_nd": "ND5550",
+            "cod_cliente": "984",
+            "devido_no_mes": 6871.307982646859,
+            "multa_juros_devidos": 531.06,
+            "valor_total": 7402.36798264686,
+            "valor_por_extenso": "sete mil quatrocentos e dois reais e trinta e sete centavos",
+            "referencia_nfe": "26_02_PORTO SEGURO CAPITALIZAÇÃO S.A._NFE",
+            "referencia_nd": "26_02_PORTO SEGURO CAPITALIZAÇÃO S.A._ND_"
+          }
+        },
+        {
+          "nome": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
+          "quantum": 0.06242084206453387,
+          "nota_fiscal": {
+            "valor_base": 53126.89614990549,
+            "ajustes": 0,
+            "valor_final": 53126.89614990549,
+            "numero_nf": "NF6709",
+            "cod_cliente": "985",
+            "bruto_nfe": 53126.89614990549,
+            "irrf": 796.9034422485823,
+            "pcc": 2470.4006709706055,
+            "liquido": 49859.59203668631,
+            "referencia_arquivo": "26_02_PORTO SEGURO COMPANHIA DE SEGUROS GERAIS_NFE"
+          },
+          "nota_debito": {
+            "valor_base": 172396.4674542781,
+            "ajustes_entrantes": 19400.62,
+            "ajustes": 0,
+            "valor_final": 191797.0874542781,
+            "numero_nd": "ND5551",
+            "cod_cliente": "985",
+            "devido_no_mes": 172396.4674542781,
+            "multa_juros_devidos": 19400.62,
+            "valor_total": 191797.0874542781,
+            "valor_por_extenso": "cento e noventa e um mil setecentos e noventa e sete reais e nove centavos",
+            "referencia_nfe": "26_02_PORTO SEGURO COMPANHIA DE SEGUROS GERAIS_NFE",
+            "referencia_nd": "26_02_PORTO SEGURO COMPANHIA DE SEGUROS GERAIS_ND_"
           }
         },
         {
@@ -3098,9 +4958,9 @@
       "numero_mes": 3,
       "totais": {
         "total_nf": 851108.29,
-        "total_nd": 3666338.9899999998,
+        "total_nd": 2815230.7,
         "valor_nf_base": 851108.29,
-        "valor_nd_base": 2815230.6999999997,
+        "valor_nd_base": 2815230.7,
         "ciclo": 0,
         "desconto_valor_caixa": 0,
         "multa_juros": 0
@@ -3217,8 +5077,8 @@
           },
           "nota_debito": {
             "valor_base": 6540.838135381438,
-            "ajustes_entrantes": 0,
-            "ajustes": 160.83,
+            "ajustes_entrantes": 160.83,
+            "ajustes": 0,
             "valor_final": 6701.668135381438,
             "numero_nd": "ND5580",
             "cod_cliente": "767",
