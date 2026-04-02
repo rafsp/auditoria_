@@ -154,7 +154,7 @@ def _first_last_non_empty_row_indices(matriz_final: list[list[str]]) -> tuple[in
     return non_empty_indices[0], non_empty_indices[-1]
 
 
-def extrair_posicional(caminho: str, max_linhas: int = MAX_LINHAS_ABA) -> dict:
+def extrair_posicional(caminho: str, max_linhas: int = MAX_LINHAS_ABA, from_path: bool = True) -> dict:
     """
     Lê todas as abas de uma planilha suportada (.xlsx/.xlsm) com openpyxl
     e retorna uma representação posicional em texto que preserva:
@@ -170,12 +170,11 @@ def extrair_posicional(caminho: str, max_linhas: int = MAX_LINHAS_ABA) -> dict:
     abas_matrizes    : dict — {nome_aba: [lista de listas de células limpas]}
     meta             : dict — metadados do arquivo e por aba, incluindo truncamento
     """
-    path = Path(caminho)
-
-    if not path.exists():
-        raise FileNotFoundError(f"Arquivo não encontrado: {caminho}")
-
-    _validate_supported_extension(path)
+    if from_path:
+        path = Path(caminho)
+        if not path.exists():
+            raise FileNotFoundError(f"Arquivo não encontrado: {caminho}")
+        _validate_supported_extension(path)
 
     wb = openpyxl.load_workbook(caminho, data_only=True)
     resultado_abas  = {}
@@ -361,7 +360,6 @@ def extrair_posicional(caminho: str, max_linhas: int = MAX_LINHAS_ABA) -> dict:
         "texto_posicional": texto_completo.strip(),
         "abas_matrizes": abas_matrizes,
         "meta": {
-            "nome_arquivo": path.name,
             "num_abas": len(resultado_abas),
             "nomes_abas": list(resultado_abas.keys()),
             "total_chars": len(texto_completo),

@@ -6,16 +6,20 @@ Acumula múltiplos documentos por tipo (lista) e roteia para o validator correto
 """
 import json
 import logging
+import os
+from io import BytesIO
 from datetime import datetime, timezone
 from database import (
     SessionLocal, DocumentBatch, Document, ValidationReport,
     ProcessingStatus, Company, Worker
 )
 from storage import get_storage
-from pipeline.ocr import ocr_pdf
-from pipeline.classifier import classify_document
+from pipeline.ocr_content_understanding import ocr_pdf
+# from pipeline.classifier import classify_document
 from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
+from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional
+from pipeline.auditor_opin.process_classifier import ProcessClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +127,7 @@ FLOW_VALIDATORS = {
     "parcelamento": "pipeline.validators.parcelamento",
     "compensacao": "pipeline.validators.compensacao",
     "fgts": "pipeline.validators.fgts",
+    "auditoria-opin": "pipeline.validators.auditoria-opin",
 }
 
 # Docs obrigatórios por fluxo (para re-tentativa de classificação)
@@ -151,6 +156,20 @@ FLOW_REQUIRED_DOCS = {
         "detalhe_guia_emitida",
         "comprovante_de_pagamento",
     ],
+    "auditoria-opin": [
+        "medicao",
+        "rateio"
+    ],
+}
+
+DOCUMENT_EXTRACTORS = {
+    "medicao": "pipeline.auditor_opin.data_transposer_medicao",
+    "rateio": "pipeline.auditor_opin.data_transposer_rateio",
+}
+
+DOCUMENT_SCHEMAS = {
+    "medicao": "SCHEMA_teste_medicao_v5.json",
+    "rateio": "SCHEMA_teste_rateio_v2.json",
 }
 
 
@@ -158,6 +177,13 @@ def _get_validator(flow_type: str):
     """Importa dinamicamente o módulo de validação do fluxo."""
     import importlib
     module_name = FLOW_VALIDATORS.get(flow_type, FLOW_VALIDATORS["recebimento"])
+    module = importlib.import_module(module_name)
+    return module
+
+def _get_extractor(doc_type: str):
+    """Importa dinamicamente o módulo de extração do documento."""
+    import importlib
+    module_name = DOCUMENT_EXTRACTORS.get(doc_type, DOCUMENT_EXTRACTORS["medicao"])
     module = importlib.import_module(module_name)
     return module
 
@@ -181,7 +207,6 @@ def process_batch(batch_id: int, callback=None):
         storage = get_storage()
         # MUDANÇA: acumula como lista em vez de sobrescrever
         docs_by_type: dict[str, list] = {}
-        required_docs = FLOW_REQUIRED_DOCS.get(batch.flow_type, [])
 
         # === FASE 1: OCR ===
         batch.status = ProcessingStatus.OCR
@@ -190,8 +215,18 @@ def process_batch(batch_id: int, callback=None):
 
         for doc in batch.documents:
             try:
-                pdf_bytes = storage.download(doc.blob_path)
-                doc.ocr_text = ocr_pdf(pdf_bytes)
+                # TODO: chamar o Peers Brain para DOCX e PDF
+                if doc.file_extension in [".pdf", ".docx"]:
+                    pdf_bytes = storage.download(doc.blob_path)
+                    doc.ocr_text = ocr_pdf(pdf_bytes)
+                elif doc.file_extension in [".xlsx", ".xlsm"]:
+                    xlsx_bytes = storage.download(doc.blob_path)
+                    extracao = extrair_posicional(caminho=BytesIO(xlsx_bytes), from_path=False)
+                    doc.ocr_text = extracao["texto_posicional"]
+                    doc.ocr_metadata = extracao["meta"]
+                else:
+                    raise RuntimeError(f"Arquivo com extensão não suportada ({doc.file_extension}).")
+
                 doc.status = ProcessingStatus.OCR
                 session.commit()
                 logger.info(f"OCR OK: {doc.original_filename}")
@@ -206,37 +241,24 @@ def process_batch(batch_id: int, callback=None):
         session.commit()
         _notify(ProcessingStatus.CLASSIFYING, "Classificando documentos...")
 
+        classifier = ProcessClassifier()
         for doc in batch.documents:
             if doc.status == ProcessingStatus.FAILED or not doc.ocr_text:
                 continue
+            # TODO: remover esse if em uma eventual classificação de PDFs e DOCX
+            elif doc.file_extension in [".pdf", ".docx"]: 
+                doc.doc_type = "outro"
+                doc.status = ProcessingStatus.CLASSIFYING
+                session.commit()
+                continue
             try:
-                # Passa required_docs para re-tentativa inteligente
-                classifications = classify_document(doc.ocr_text, required_docs=required_docs)
-                if classifications:
-                    # Primeiro tipo vai pro doc original
-                    doc.doc_type = classifications[0]["type"]
+                classification = classifier.classify(markdown=doc.ocr_text, source_meta=doc.ocr_metadata)
+                if classification:
+                    doc.doc_type = classification.process
                     doc.status = ProcessingStatus.CLASSIFYING
                     session.commit()
                     logger.info(f"Classificação OK: {doc.original_filename} → {doc.doc_type}")
 
-                    # Se o PDF contém múltiplos documentos, cria docs virtuais
-                    if len(classifications) > 1:
-                        for extra in classifications[1:]:
-                            extra_type = extra["type"]
-                            if extra_type == "outro_documento":
-                                continue
-                            # Cria doc virtual com mesmo OCR text mas tipo diferente
-                            virtual_doc = Document(
-                                batch_id=batch.id,
-                                original_filename=f"{doc.original_filename} [{extra_type}]",
-                                blob_path=doc.blob_path,
-                                doc_type=extra_type,
-                                ocr_text=doc.ocr_text,
-                                status=ProcessingStatus.CLASSIFYING,
-                            )
-                            session.add(virtual_doc)
-                            session.commit()
-                            logger.info(f"Doc virtual criado: {virtual_doc.original_filename} → {extra_type}")
             except Exception as e:
                 doc.status = ProcessingStatus.FAILED
                 doc.error_message = str(e)
@@ -255,16 +277,20 @@ def process_batch(batch_id: int, callback=None):
         for doc in all_docs:
             if doc.status == ProcessingStatus.FAILED or not doc.doc_type:
                 continue
+            elif doc.doc_type == "outro":
+                continue
             try:
-                extracted = extract_data(doc.doc_type, doc.ocr_text, batch.flow_type)
-                if extracted:
-                    # Validar campos mínimos
-                    is_valid, warnings = validate_extraction(doc.doc_type, extracted)
-                    if warnings:
-                        logger.warning(f"Extração '{doc.original_filename}': {'; '.join(warnings)}")
+                extractor = _get_extractor(doc.doc_type)
 
-                    doc.extracted_data = extracted
-                    # MUDANÇA: acumula em lista
+                # TODO: passar essas declarações pro próprio extrator
+                schema_file = DOCUMENT_SCHEMAS[doc.doc_type]
+                AUTH_TOKEN = os.getenv("BRAIN_TOKEN")
+                BASE_URL = os.getenv("BRAIN_BASE_URL")
+
+                extracted = extractor.transpose(markdown=doc.ocr_text, schema_file=schema_file, auth_token=AUTH_TOKEN, base_url=BASE_URL) # extract_data(doc.doc_type, doc.ocr_text, batch.flow_type)
+                if extracted:
+                    doc.extracted_data = extracted.data
+                    doc.extraction_metadata = extracted.metadata
                     if doc.doc_type not in docs_by_type:
                         docs_by_type[doc.doc_type] = []
                     docs_by_type[doc.doc_type].append(extracted)
@@ -290,7 +316,7 @@ def process_batch(batch_id: int, callback=None):
 
         # Roteia para o validator correto baseado no flow_type
         validator = _get_validator(batch.flow_type)
-        checks = validator.run_all_checks(docs_by_type)
+        checks = validator.run_all_checks(all_docs)
 
         report = ValidationReport(
             batch_id=batch.id,
