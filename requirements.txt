@@ -7,6 +7,10 @@ sqlalchemy>=2.0
 httpx>=0.27
 python-dotenv>=1.0
 plotly>=5.18
+openai
+azure-ai-contentunderstanding
+azure-identity
+git+https://peersconsulting@dev.azure.com/peersconsulting/Data%20Science%20Team/_git/Peers%20Brain%20-%20SDK 
  
 # LLM prompts
 pyyaml>=6.0

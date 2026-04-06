@@ -8,6 +8,7 @@ import json
 import logging
 from datetime import datetime, timezone, timedelta
 from calendar import monthrange
+import os
 
 import streamlit as st
 import plotly.express as px
@@ -238,7 +239,6 @@ def render_filters(session, show_flow=False):
 
     return company_id, start_date, end_date, flow, status_filter
 
-
 def query_batches(session, company_id=None, start=None, end=None, flow=None, status=None, limit=50):
     q = session.query(DocumentBatch)
     if company_id:
@@ -258,12 +258,19 @@ def query_batches(session, company_id=None, start=None, end=None, flow=None, sta
 
     return q.order_by(DocumentBatch.created_at.desc()).limit(limit).all()
 
+def detect_ext(filename: str) -> str:
+    return os.path.splitext(filename.lower())[1]
 
 # --- Credenciais POC ---
 USERS = {
     "poc.terceiros@peers.com.br": {
         "password": "Peers@2026",
         "name": "POC Terceiros",
+        "role": "admin",
+    },
+    "teste": {
+        "password": "teste",
+        "name": "Teste",
         "role": "admin",
     },
 }
@@ -810,6 +817,7 @@ def page_detalhes():
 # UPLOAD
 # ============================================
 def page_upload():
+    SUPPORTED_EXTS = [".pdf", ".docx", ".xlsx", ".xlsm"]
     session = SessionLocal()
     try:
         st.markdown(
@@ -837,7 +845,7 @@ def page_upload():
                 unsafe_allow_html=True
             )
             selected_company = st.selectbox("🏢 Empresa", list(company_options.keys()))
-            flow_type = st.selectbox("📁 Fluxo", ["recebimento", "parcelamento", "compensacao", "fgts"])
+            flow_type = st.selectbox("📁 Fluxo", ["auditoria-opin", "recebimento", "parcelamento", "compensacao", "fgts"])
 
             # Aviso de validação
             st.markdown(
@@ -851,9 +859,9 @@ def page_upload():
         with upload_col:
             uploaded_files = st.file_uploader(
                 "Arraste os arquivos aqui ou selecione",
-                type=["pdf"],
+                type=["pdf", "docx", "xlsx", "xlsm"],
                 accept_multiple_files=True,
-                help="Suporte: PDF. Tamanho máximo: 50MB.",
+                help="Suporte: PDF, DOCX, XLSX e XLSM. Tamanho máximo: 50MB.",
             )
 
             if uploaded_files:
@@ -861,7 +869,7 @@ def page_upload():
 
                 for f in uploaded_files:
                     size_mb = len(f.getvalue()) / (1024 * 1024)
-                    valid = f.name.lower().endswith(".pdf")
+                    valid = detect_ext(f.name) in SUPPORTED_EXTS
                     icon = "✅" if valid else "❌"
                     status_text = f"{size_mb:.1f} MB" if valid else "Tipo inválido"
 
@@ -891,13 +899,13 @@ def page_upload():
                     total = len(uploaded_files)
 
                     for i, file in enumerate(uploaded_files):
-                        if not file.name.lower().endswith(".pdf"):
+                        if detect_ext(f.name) not in SUPPORTED_EXTS:
                             continue
                         blob_name = generate_blob_name(selected_company, file.name)
                         file_bytes = file.read()
                         blob_path = storage.upload(file_bytes, blob_name)
                         doc = Document(
-                            batch_id=batch.id, original_filename=file.name,
+                            batch_id=batch.id, original_filename=file.name, file_extension=detect_ext(file.name),
                             blob_path=blob_path, status=ProcessingStatus.PENDING,
                         )
                         session.add(doc)
