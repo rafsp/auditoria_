@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"print\\('ok'\\)\")",
+      "Bash(python build_nb.py)",
+      "Bash(del build_nb.py)",
+      "Bash(python -c ':*)",
+      "Bash(python -)"
+    ]
+  }
+}

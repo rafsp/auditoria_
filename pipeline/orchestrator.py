@@ -18,7 +18,7 @@ from pipeline.ocr_content_understanding import ocr_pdf
 # from pipeline.classifier import classify_document
 from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
-from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional
+from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional, posicional_para_markdown
 from pipeline.auditor_opin.process_classifier import ProcessClassifier
 
 logger = logging.getLogger(__name__)
@@ -222,7 +222,11 @@ def process_batch(batch_id: int, callback=None):
                 elif doc.file_extension in [".xlsx", ".xlsm"]:
                     xlsx_bytes = storage.download(doc.blob_path)
                     extracao = extrair_posicional(caminho=BytesIO(xlsx_bytes), from_path=False)
-                    doc.ocr_text = extracao["texto_posicional"]
+                    doc.ocr_text = posicional_para_markdown(
+                        texto_posicional=extracao["texto_posicional"],
+                        abas_matrizes=extracao["abas_matrizes"],
+                        abas_meta=extracao["meta"].get("sheets", {}),
+                    )
                     doc.ocr_metadata = extracao["meta"]
                 else:
                     raise RuntimeError(f"Arquivo com extensão não suportada ({doc.file_extension}).")

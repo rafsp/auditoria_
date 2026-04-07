@@ -650,17 +650,18 @@ def _extract_metadados(
 # ---------------------------------------------------------------------------
 
 def _extract_monthly_section(
-    section:         dict,
-    quantum_context: str,
-    meses_schema:    dict,
-    exemplo_meses:   list,
-    field_hints:     dict,
-    client:          PeersBrainOpenAI,
-    model:           str,
-    max_chunk_chars: int = MAX_CHUNK_CHARS,
-    max_retries:     int = MAX_RETRIES,
-    warning_sink:    list[str] | None = None,
-    obs:             ObservabilityContext | None = None,
+    section:             dict,
+    quantum_context:     str,
+    meses_schema:        dict,
+    exemplo_meses:       list,
+    field_hints:         dict,
+    client:              PeersBrainOpenAI,
+    model:               str,
+    max_chunk_chars:     int = MAX_CHUNK_CHARS,
+    max_retries:         int = MAX_RETRIES,
+    warning_sink:        list[str] | None = None,
+    obs:                 ObservabilityContext | None = None,
+    quantum_n_participants: int | None = None,
 ) -> list[dict]:
     """
     Extrai os dados de uma aba mensal para o array `meses`.
@@ -675,31 +676,50 @@ def _extract_monthly_section(
     exemplo_for_llm = {"meses": exemplo_meses}
     notes           = _collect_extraction_notes(schema_for_llm)
 
-    special_parts = []
-    if quantum_context:
-        special_parts.append(
-            "[CONTEXTO QUANTUM — referência de proporcionalidade]\n"
-            + quantum_context
-            + "\n[FIM DO CONTEXTO QUANTUM]"
-        )
-    if field_hints:
-        hint_lines = "\n".join(f"- `{k}`: {v}" for k, v in field_hints.items())
-        special_parts.append("## Instruções por campo\n" + hint_lines)
-    if notes:
-        special_parts.append("## Notas de extração\n" + "\n".join(f"- {n}" for n in notes))
-
-    special = "\n\n".join(special_parts)
-
     schema_clean  = _strip_control_keys(schema_for_llm)
     exemplo_clean = _strip_control_keys(exemplo_for_llm)
 
-    def _call_chunk(content: str, label: str) -> dict:
+    def _build_special(chunk_index: int | None = None, total_chunks: int | None = None) -> str:
+        parts = []
+        if quantum_context:
+            parts.append(
+                "[CONTEXTO QUANTUM — referência de proporcionalidade]\n"
+                + quantum_context
+                + "\n[FIM DO CONTEXTO QUANTUM]"
+            )
+
+        # Instrução de completude: informa o total esperado e o índice do sub-bloco
+        completude_lines = [
+            "## Instrução de completude",
+            "- Extraia TODOS os participantes presentes nos dados deste bloco. "
+            "Não truncue nem resuma a lista de participantes.",
+        ]
+        if quantum_n_participants is not None:
+            completude_lines.append(
+                f"- O QUANTUM lista {quantum_n_participants} participantes no total. "
+                "Este bloco contém um subconjunto desses participantes — extraia todos que aparecerem aqui."
+            )
+        if chunk_index is not None and total_chunks is not None and total_chunks > 1:
+            completude_lines.append(
+                f"- Este é o sub-bloco {chunk_index} de {total_chunks}. "
+                "Extraia apenas os participantes VISÍVEIS NESTE sub-bloco."
+            )
+        parts.append("\n".join(completude_lines))
+
+        if field_hints:
+            hint_lines = "\n".join(f"- `{k}`: {v}" for k, v in field_hints.items())
+            parts.append("## Instruções por campo\n" + hint_lines)
+        if notes:
+            parts.append("## Notas de extração\n" + "\n".join(f"- {n}" for n in notes))
+        return "\n\n".join(parts)
+
+    def _call_chunk(content: str, label: str, chunk_index: int | None = None, total_chunks: int | None = None) -> dict:
         user_prompt = _build_extraction_prompt(
             text=content,
             schema=schema_clean,
             exemplo=exemplo_clean,
             section_hint=label,
-            special_instructions=special,
+            special_instructions=_build_special(chunk_index, total_chunks),
         )
         raw = _call_llm(
             client, model, _EXTRACTION_SYSTEM, user_prompt,
@@ -721,12 +741,48 @@ def _extract_monthly_section(
 
         return validation.payload
 
-    def _process_sub(sub: dict, label: str, chars: int, depth: int = 0) -> list[dict]:
-        """Tenta extrair um sub-bloco; se truncado, divide pela metade e reprocessa."""
+    # Threshold de lazy detection: se o chunk retorna menos participantes que
+    # este valor, consideramos que o modelo foi preguiçoso e retentamos.
+    # quantum_n_participants / 4 garante tolerância para chunks com poucos dados.
+    _lazy_min = (quantum_n_participants // 4) if quantum_n_participants else 0
+
+    def _process_sub(sub: dict, label: str, chars: int, depth: int = 0,
+                     chunk_index: int | None = None, total_chunks: int | None = None) -> list[dict]:
+        """Tenta extrair um sub-bloco; se truncado, divide pela metade e reprocessa.
+        Detecta lazy extraction (output válido mas incompleto) e retenta uma vez."""
         try:
-            result  = _call_chunk(sub["content"], label)
+            result  = _call_chunk(sub["content"], label, chunk_index=chunk_index, total_chunks=total_chunks)
             entries = result.get("meses", [])
-            return entries if isinstance(entries, list) else []
+            if not isinstance(entries, list):
+                entries = []
+
+            # Detecta lazy extraction: output válido mas com poucos participantes
+            if _lazy_min > 0 and depth == 0:
+                n_parts = sum(
+                    len(e.get("participantes", [])) for e in entries if isinstance(e, dict)
+                )
+                if n_parts < _lazy_min:
+                    logger.warning(
+                        "Sub-bloco '%s': lazy extraction detectada (%d participantes < mín %d). Retentando.",
+                        label, n_parts, _lazy_min,
+                    )
+                    if warning_sink is not None:
+                        warning_sink.append(f"{label}: lazy extraction detectada — retentando")
+                    result2 = _call_chunk(sub["content"], label + "/retry",
+                                          chunk_index=chunk_index, total_chunks=total_chunks)
+                    entries2 = result2.get("meses", [])
+                    if isinstance(entries2, list):
+                        n_parts2 = sum(
+                            len(e.get("participantes", [])) for e in entries2 if isinstance(e, dict)
+                        )
+                        if n_parts2 > n_parts:
+                            logger.info(
+                                "Sub-bloco '%s'/retry: melhorou de %d → %d participantes.",
+                                label, n_parts, n_parts2,
+                            )
+                            entries = entries2
+
+            return entries
         except LLMOutputTruncatedError:
             if depth >= 3 or len(sub["content"]) <= 5_000:
                 logger.warning(
@@ -749,25 +805,54 @@ def _extract_monthly_section(
 
     if len(content) <= max_chunk_chars:
         try:
-            return _process_sub(section, f"rateio/mes/{name}", max_chunk_chars)
+            return _process_sub(section, f"rateio/mes/{name}", max_chunk_chars,
+                                chunk_index=1, total_chunks=1)
         except Exception as exc:
             logger.warning("Aba '%s' falhou: %s — retornando vazio.", name, exc)
             return []
 
     # Divide em sub-blocos
     sub_blocks = _split_into_subblocks(section, max_chunk_chars)
-    logger.info("Aba '%s': %d sub-blocos.", name, len(sub_blocks))
+    n_subs = len(sub_blocks)
+    logger.info("Aba '%s': %d sub-blocos.", name, n_subs)
 
     all_entries: list[dict] = []
     for i, sub in enumerate(sub_blocks, start=1):
         lbl = f"rateio/mes/{name}/chunk-{i:02d}"
         try:
-            all_entries.extend(_process_sub(sub, lbl, max_chunk_chars))
+            all_entries.extend(_process_sub(sub, lbl, max_chunk_chars,
+                                            chunk_index=i, total_chunks=n_subs))
         except Exception as exc:
             logger.warning("Sub-bloco '%s' falhou: %s — continuando.", lbl, exc)
 
-    merged = _merge_meses(all_entries)
-    return merged
+    # Todos os sub-blocos vêm da mesma aba mensal → sempre consolidar em 1 entry.
+    # Não dependemos do _merge_meses para unir por chave `mes` porque o LLM pode
+    # retornar representações distintas (ex: "01", "Janeiro", "02/2026") em
+    # sub-blocos diferentes, impedindo a união por chave. Aqui coletamos os
+    # participantes de TODAS as entradas retornadas e os fundimos diretamente.
+    all_participant_lists: list[list[dict]] = []
+    consolidated: dict = {}
+    for e in all_entries:
+        if not isinstance(e, dict):
+            continue
+        parts = e.get("participantes", [])
+        if isinstance(parts, list):
+            all_participant_lists.append(parts)
+        for k, v in e.items():
+            if k == "participantes":
+                continue
+            consolidated[k] = _merge_scalar_prefer_informative(consolidated.get(k), v)
+
+    consolidated["participantes"] = _merge_participantes(all_participant_lists)
+
+    n_raw = sum(len(pl) for pl in all_participant_lists)
+    n_merged = len(consolidated["participantes"])
+    logger.info(
+        "Aba '%s': %d sub-blocos → %d entries brutas → %d participantes únicos (de %d brutos).",
+        name, len(sub_blocks), len(all_entries), n_merged, n_raw,
+    )
+
+    return [consolidated] if consolidated else []
 
 # ---------------------------------------------------------------------------
 # Merge mais robusto de participantes
@@ -1124,6 +1209,16 @@ def transpose(
     meses_schema  = extraction_schema.get("meses", [])
     exemplo_meses = exemplo.get("meses", [])
 
+    # Conta participantes do quantum para usar como referência nas instruções de completude
+    quantum_participants = (
+        quantum_result.get("quantum", {}).get("participantes")
+        if isinstance(quantum_result.get("quantum"), dict)
+        else quantum_result.get("participantes")
+    )
+    quantum_n_participants: int | None = len(quantum_participants) if isinstance(quantum_participants, list) else None
+    if quantum_n_participants is not None:
+        logger.info("Referência de completude: %d participantes no QUANTUM.", quantum_n_participants)
+
     all_mes_entries: list[dict] = []
     failed_monthly_sections: list[str] = []
 
@@ -1140,6 +1235,7 @@ def transpose(
                 max_retries=max_retries,
                 warning_sink=warnings,
                 obs=obs,
+                quantum_n_participants=quantum_n_participants,
             )
             all_mes_entries.extend(entries)
             logger.info("Aba '%s': %d entradas extraídas.", section["name"], len(entries))

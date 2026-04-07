@@ -2,7 +2,7 @@
   "metadados": {
     "competencia": "03/2026",
     "ano": 2026,
-    "mes_vigente": "03",
+    "mes_vigente": "MAR",
     "total_participantes": 66,
     "dados_bancarios": {
       "banco": "Banco Santander",
@@ -15,16 +15,16 @@
   "quantum": {
     "cenarios": [
       {
-        "identificador": "Cenário 1",
+        "identificador": "CENÁRIO 01-2026",
         "base_referencia": "jun/25",
         "total_patrimonio": 111830564633.8949,
         "total_proporcionalidade": 1.0000000000000004
       },
       {
-        "identificador": "Cenário 2",
+        "identificador": "CENÁRIO 02-2026",
         "base_referencia": "dez/25",
         "total_patrimonio": 108555223753.7286,
-        "total_proporcionalidade": 0.9999999999999998
+        "total_proporcionalidade": 1
       }
     ],
     "participantes": [
@@ -790,7 +790,7 @@
         "numero_saida": null,
         "nome": "TRADITIO COMPANHIA DE SEGUROS",
         "cenario_1": {
-          "patrimonio_liquido": 7060122521.529999,
+          "patrimonio_liquido": 7060122521.53,
           "proporcionalidade": 0.06313231579079531
         },
         "cenario_2": {
@@ -960,9 +960,9 @@
       "numero_mes": 1,
       "totais": {
         "total_nf": 851108.29,
-        "total_nd": 3692546.91,
-        "valor_nf_base": 851108.29,
         "valor_nd_base": 2841438.62,
+        "total_rateio": 3692546.91,
+        "valor_nf_base": 851108.29,
         "ciclo": 0,
         "desconto_valor_caixa": 0,
         "multa_juros": 0
@@ -2959,9 +2959,9 @@
       "numero_mes": 2,
       "totais": {
         "total_nf": 851108.29,
-        "total_nd": 3612949.715914213,
-        "valor_nf_base": 851108.29,
         "valor_nd_base": 2761841.425914213,
+        "total_rateio": 3612949.715914213,
+        "valor_nf_base": 851108.29,
         "ciclo": 0,
         "desconto_valor_caixa": 0,
         "multa_juros": 0
@@ -4958,9 +4958,9 @@
       "numero_mes": 3,
       "totais": {
         "total_nf": 851108.29,
-        "total_nd": 2815230.7,
+        "valor_nd_base": 2815230.6999999997,
+        "total_rateio": 3666338.9899999998,
         "valor_nf_base": 851108.29,
-        "valor_nd_base": 2815230.7,
         "ciclo": 0,
         "desconto_valor_caixa": 0,
         "multa_juros": 0
@@ -5077,8 +5077,8 @@
           },
           "nota_debito": {
             "valor_base": 6540.838135381438,
-            "ajustes_entrantes": 160.83,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 160.83,
             "valor_final": 6701.668135381438,
             "numero_nd": "ND5580",
             "cod_cliente": "767",
@@ -5287,8 +5287,8 @@
           },
           "nota_debito": {
             "valor_base": 145879.91108991954,
-            "ajustes_entrantes": 10343.92,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 10343.92,
             "valor_final": 156223.83108991955,
             "numero_nd": "ND5587",
             "cod_cliente": "782",
@@ -5437,8 +5437,8 @@
           },
           "nota_debito": {
             "valor_base": 268112.6468457627,
-            "ajustes_entrantes": 2152.95,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 2152.95,
             "valor_final": 270265.5968457627,
             "numero_nd": "ND5592",
             "cod_cliente": "987",
@@ -5617,8 +5617,8 @@
           },
           "nota_debito": {
             "valor_base": 21.0613592922971,
-            "ajustes_entrantes": 3.04,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 3.04,
             "valor_final": 24.1013592922971,
             "numero_nd": "ND5598",
             "cod_cliente": "787",
@@ -5647,8 +5647,8 @@
           },
           "nota_debito": {
             "valor_base": 4161.145583637733,
-            "ajustes_entrantes": 541.8100000000001,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 541.8100000000001,
             "valor_final": 4702.955583637733,
             "numero_nd": "ND5599",
             "cod_cliente": "834",
@@ -5677,8 +5677,8 @@
           },
           "nota_debito": {
             "valor_base": 149785.17756140506,
-            "ajustes_entrantes": 10272.66,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 10272.66,
             "valor_final": 160057.83756140506,
             "numero_nd": "ND5600",
             "cod_cliente": "836",
@@ -5797,8 +5797,8 @@
           },
           "nota_debito": {
             "valor_base": 1839.1316142087044,
-            "ajustes_entrantes": 44.46,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 44.46,
             "valor_final": 1883.5916142087044,
             "numero_nd": "ND5604",
             "cod_cliente": "950",
@@ -6007,8 +6007,8 @@
           },
           "nota_debito": {
             "valor_base": 78420.70366004748,
-            "ajustes_entrantes": 4850.24,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 4850.24,
             "valor_final": 83270.94366004749,
             "numero_nd": "ND5611",
             "cod_cliente": "966",
@@ -6217,8 +6217,8 @@
           },
           "nota_debito": {
             "valor_base": 175729.07089992712,
-            "ajustes_entrantes": 6074.56,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 6074.56,
             "valor_final": 181803.6308999271,
             "numero_nd": "ND5618",
             "cod_cliente": "985",
@@ -6247,8 +6247,8 @@
           },
           "nota_debito": {
             "valor_base": 11131.037136208417,
-            "ajustes_entrantes": 327.6,
-            "ajustes": 0,
+            "ajustes_entrantes": 0,
+            "ajustes": 327.6,
             "valor_final": 11458.637136208417,
             "numero_nd": "ND5619",
             "cod_cliente": "986",

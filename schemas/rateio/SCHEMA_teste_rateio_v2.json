@@ -79,7 +79,7 @@
     },
     "participantes": {
       "type": "array",
-      "descricao": "Lista completa de participantes com sua classe e proporcionalidade por cenário.",
+      "descricao": "Lista completa de participantes com sua classe e proporcionalidade por cenário. Incluir apenas linhas de participantes individuais — NÃO incluir a linha 'TOTAL' ou qualquer linha de totalização da tabela.",
       "items": {
         "classe": {
           "type": "string",
@@ -133,21 +133,22 @@
         "descricao": "Número ordinal do mês (1 a 12)"
       },
       "totais": {
+        "_extraction_notes": "O cabeçalho da Visão Geral possui três valores distintos: (1) 'NOTA FISCAL' → total_nf (menor, ex: 851.108,29); (2) 'NOTA DE DÉBITO' → valor_nd_base (intermediário, ex: 2.841.438,62); (3) célula de totalização sem rótulo específico → total_rateio (maior, ex: 3.692.546,91). Regra: total_rateio > valor_nd_base > total_nf, e total_rateio = total_nf + valor_nd_base. Se houver dúvida entre dois valores grandes, o maior vai em total_rateio e o menor em valor_nd_base.",
         "total_nf": {
           "type": "number",
-          "descricao": "Valor total das Notas Fiscais emitidas no mês"
-        },
-        "total_nd": {
-          "type": "number",
-          "descricao": "Valor total das Notas de Débito emitidas no mês"
-        },
-        "valor_nf_base": {
-          "type": "number",
-          "descricao": "Valor base da NF antes de ajustes (campo 'Nota Fiscal' do cabeçalho)"
+          "descricao": "Valor total das Notas Fiscais do mês, conforme célula 'NOTA FISCAL' do cabeçalho. É o menor dos três valores de cabeçalho."
         },
         "valor_nd_base": {
           "type": "number",
-          "descricao": "Valor base da ND antes de ajustes (campo 'Nota de Débito' do cabeçalho)"
+          "descricao": "Valor base das Notas de Débito, conforme célula 'NOTA DE DÉBITO' do cabeçalho. É o valor intermediário — menor que total_rateio e maior que total_nf."
+        },
+        "total_rateio": {
+          "type": "number",
+          "descricao": "Total geral do rateio = total_nf + valor_nd_base. É a célula de totalização do cabeçalho — sempre o maior dos três valores. Exemplo: 3.692.546,91 = 851.108,29 + 2.841.438,62."
+        },
+        "valor_nf_base": {
+          "type": "number",
+          "descricao": "Mesmo que total_nf — valor base da NF antes de ajustes individuais."
         },
         "ciclo": {
           "type": "number",
@@ -332,73 +333,11 @@
     "_extraction_notes": "A tabela tem formato esparso: valor_estimado e total_cotas aparecem nas colunas 7-8 das 3 primeiras linhas (ex: '| Valor estimado | 322942.125 |' e '| Total de cotas | 65 |'). A partir da linha com 'Participantes | Adesão | Cotas |', cada linha seguinte é um participante: col1=nome, col2=adesao (SIM/NÃO), col3=cotas, col4=valor_inicial, col5=valor_final, col6=ajuste. Extraia todos os participantes da tabela."
   },
   "resumo": {
-    "type": "object",
-    "descricao": "Aba Resumo com consolidação de todos os ciclos do ano.",
+    "_legado": true,
+    "descricao": "Aba Resumo — atualmente oculta na planilha. Não extrair; retornar objeto vazio {}.",
     "ciclos": {
       "type": "array",
-      "descricao": "Um registro por ciclo de cobrança. Valores #REF! devem ser registrados como null.",
-      "items": {
-        "ano": {
-          "type": "number",
-          "descricao": "Ano do ciclo (ex: 1 = 2026)"
-        },
-        "numero": {
-          "type": "number",
-          "descricao": "Número do ciclo dentro do ano"
-        },
-        "medicao": {
-          "type": "number",
-          "descricao": "Valor de medição do ciclo. #REF! → null"
-        },
-        "nf_rateio": {
-          "type": "number",
-          "descricao": "NF Rateio do ciclo. #REF! → null"
-        },
-        "nd_rateio": {
-          "type": "number",
-          "descricao": "ND Rateio do ciclo. #REF! → null"
-        },
-        "total_rateio": {
-          "type": "number",
-          "descricao": "Total NF + ND do rateio. null se #REF!"
-        },
-        "nf_empresas": {
-          "type": "number",
-          "descricao": "NF Empresas. #REF! → null"
-        },
-        "nd_empresas": {
-          "type": "number",
-          "descricao": "ND Empresas. #REF! → null"
-        },
-        "multa": {
-          "type": "number",
-          "descricao": "Multa. #REF! → null"
-        },
-        "nd_total": {
-          "type": "number",
-          "descricao": "ND Total. #REF! → null"
-        },
-        "total_geral": {
-          "type": "number",
-          "descricao": "Total geral do ciclo. null se #REF!"
-        },
-        "tipo_ajuste": {
-          "type": "string",
-          "descricao": "Tipo de ajuste especial (ex: 'Alfa', 'Devolução de caixa às participantes'). null se não houver."
-        },
-        "observacao": {
-          "type": "string",
-          "descricao": "Texto descritivo do ciclo (ex: 'Parcela entrada Alfa após faturamento/Cancelamento NF HDI'). null se não houver."
-        },
-        "sequencia": {
-          "type": "number",
-          "descricao": "Número sequencial do ciclo conforme aparece na tabela (coluna 3)"
-        },
-        "total": {
-          "type": "number",
-          "descricao": "Total do ciclo. #REF! → null"
-        }
-      }
+      "descricao": "Não extrair — retornar lista vazia []."
     }
   },
   "exemplo": {
@@ -473,9 +412,9 @@
         "numero_mes": 1,
         "totais": {
           "total_nf": 851108.29,
-          "total_nd": 3692546.91,
-          "valor_nf_base": 851108.29,
           "valor_nd_base": 2841438.62,
+          "total_rateio": 3692546.91,
+          "valor_nf_base": 851108.29,
           "ciclo": 0,
           "desconto_valor_caixa": 0,
           "multa_juros": 0
@@ -542,36 +481,7 @@
         }
       ]
     },
-    "resumo": {
-      "ciclos": [
-        {
-          "numero": "CICLO 01",
-          "sequencia": 1,
-          "medicao": 3477495,
-          "nf_rateio": null,
-          "nd_rateio": null,
-          "total": null,
-          "nf_empresas": null,
-          "nd_empresas": null,
-          "multa": null,
-          "nd_total": null,
-          "_nota": "Valores #REF! no MD → registrar como null"
-        },
-        {
-          "numero": "CICLO 03",
-          "sequencia": 3,
-          "medicao": 2373909,
-          "nf_rateio": null,
-          "nd_rateio": null,
-          "total": null,
-          "nf_empresas": null,
-          "nd_empresas": null,
-          "multa": null,
-          "nd_total": 1282450.07,
-          "_nota": "Mistura de valores reais e #REF! — extrair o que existir"
-        }
-      ]
-    }
+    "resumo": {}
   },
   "_section_threshold": 0.0,
   "_section_hints": [
@@ -635,8 +545,11 @@
   },
 
   "_field_hints": {
-    "metadados.mes_vigente": "Use a ÚLTIMA aba mensal presente no documento como mês vigente (ex: se existem abas 01 JAN, 02 FEV e 03 MAR, o valor é '03 MAR'). Não use a primeira aba.",
+    "metadados.mes_vigente": "Use a ÚLTIMA aba mensal presente no documento como mês vigente. O formato DEVE ser 'NN MMM' com número e abreviação (ex: '03 MAR', '01 JAN'). Nunca usar apenas a abreviação ('MAR') nem apenas o número ('3').",
     "metadados.competencia": "Formato MM/AAAA do ÚLTIMO mês presente no documento. Se a última aba é '03 MAR', competencia = '03/2026'. Não use o primeiro mês visível.",
-    "meses[].mes": "O valor de 'mes' DEVE ser exatamente igual ao nome da seção indicada em [SEÇÕES NESTE TRECHO: ...]. Se o trecho indica '01 JAN', use '01 JAN'. Se indica '02 FEV', use '02 FEV'. Nunca invente ou altere o formato — isso é crítico para o merge correto entre sub-blocos da mesma aba."
+    "meses[].mes": "O valor de 'mes' DEVE ser exatamente igual ao nome da seção indicada em [SEÇÕES NESTE TRECHO: ...]. Se o trecho indica '01 JAN', use '01 JAN'. Se indica '02 FEV', use '02 FEV'. Nunca invente ou altere o formato — isso é crítico para o merge correto entre sub-blocos da mesma aba.",
+    "meses[].totais.total_rateio": "É a célula de totalização do cabeçalho — representa NF + ND juntos. É SEMPRE o maior dos dois valores no cabeçalho (ex: 3.692.546,91 em JAN). Nunca confundir com valor_nd_base, que é menor. Relação: total_rateio = total_nf + valor_nd_base.",
+    "meses[].totais.valor_nd_base": "É o valor da célula 'NOTA DE DÉBITO' do cabeçalho — representa apenas as NDs antes de ajustes individuais. É SEMPRE menor que total_rateio (ex: 2.841.438,62 em JAN). Se você encontrou dois valores grandes no cabeçalho, valor_nd_base é o MENOR deles.",
+    "quantum.participantes": "Extrair apenas as linhas de participantes individuais da tabela QUANTUM. A última linha, rotulada 'TOTAL', NÃO é um participante — deve ser ignorada completamente."
   }
 }

@@ -1,0 +1,5106 @@
+{
+  "process_key": "medicao",
+  "schema_file": "SCHEMA_teste_medicao_v5.json",
+  "passed": false,
+  "summary": {
+    "total_checks": 259,
+    "passed_checks": 256,
+    "failed_checks": 3,
+    "success_rate": 0.9884169884169884,
+    "max_severity": "medio",
+    "counts_by_severity": {
+      "baixo": 1,
+      "medio": 2,
+      "alto": 0
+    }
+  },
+  "checks": [
+    {
+      "check_id": "medicao.required.metadados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco 'metadados' presente",
+      "description": "O documento contém o bloco raiz 'metadados'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "metadados",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.required.resumo_periodo",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco 'resumo_periodo' presente",
+      "description": "O documento contém 'metadados.resumo_periodo'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.resumo_periodo",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.required.ciclos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Lista de ciclos presente",
+      "description": "O documento contém 12 ciclo(s) no nível raiz.",
+      "evidence": {
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.required.itens_orcamentarios",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Árvore orçamentária presente",
+      "description": "O documento contém 3 grupo(s) raiz em 'itens_orcamentarios'.",
+      "evidence": {
+        "root_count": 3
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.itens_orcamentarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.required.titulo",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Título do documento presente",
+      "description": "Título identificado: 'ORÇADO X REALIZADO'.",
+      "evidence": {
+        "titulo": "ORÇADO X REALIZADO"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.titulo",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.required.total_geral_orcado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Total geral orçado presente",
+      "description": "Total geral orçado identificado: 46473711.203765385.",
+      "evidence": {
+        "total_geral_orcado": 46473711.203765385
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.total_geral_orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.required.orcado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Campo resumo_periodo.orcado presente",
+      "description": "O campo resumo_periodo.'orcado' está preenchido com valor numérico.",
+      "evidence": {
+        "orcado": 11280094.969214391
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.required.realizado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Campo resumo_periodo.realizado presente",
+      "description": "O campo resumo_periodo.'realizado' está preenchido com valor numérico.",
+      "evidence": {
+        "realizado": 11294777.740914213
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.resumo_periodo.realizado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.required.delta",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Campo resumo_periodo.delta presente",
+      "description": "O campo resumo_periodo.'delta' está preenchido com valor numérico.",
+      "evidence": {
+        "delta": 14682.771699821576
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.required.saldo_ano_seguinte",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Campo resumo_periodo.saldo_ano_seguinte presente",
+      "description": "O campo resumo_periodo.'saldo_ano_seguinte' está preenchido com valor numérico.",
+      "evidence": {
+        "saldo_ano_seguinte": 35178933.462851174
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.resumo_periodo.saldo_ano_seguinte",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Delta do resumo do período consistente",
+      "description": "O delta do resumo do período é consistente com realizado - orçado.",
+      "evidence": {
+        "orcado": 11280094.969214391,
+        "realizado": 11294777.740914213,
+        "delta_observado": 14682.771699821576,
+        "delta_esperado": 14682.771699821576
+      },
+      "metrics": {
+        "expected": 14682.771699821576,
+        "observed": 14682.771699821576,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.resumo_periodo.total_geral_vs_raiz",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Total geral orçado consistente com soma dos grupos raiz",
+      "description": "O total geral orçado é consistente com a soma dos grupos raiz.",
+      "evidence": {
+        "total_geral_orcado": 46473711.203765385,
+        "soma_grupos_raiz": 46473711.203765385,
+        "root_count": 3
+      },
+      "metrics": {
+        "expected": 46473711.203765385,
+        "observed": 46473711.203765385,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.total_geral_orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos.count_expected",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Quantidade de ciclos no nível raiz",
+      "description": "O documento contém 12 ciclos no nível raiz, em linha com o esperado (12).",
+      "evidence": {
+        "cycle_count": 12,
+        "expected_cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos.identifiers_unique",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Identificadores de ciclo únicos",
+      "description": "Os identificadores dos ciclos são únicos no nível raiz.",
+      "evidence": {
+        "cycle_ids": [
+          "CICLO 01 - JAN",
+          "CICLO 02 - FEV",
+          "CICLO 03 - MAR",
+          "CICLO 04 - ABR",
+          "CICLO 05 - MAI",
+          "CICLO 06 - JUN",
+          "CICLO 07 - JUL",
+          "CICLO 08 - AGO",
+          "CICLO 09 - SET",
+          "CICLO 10 - OUT",
+          "CICLO 11 - NOV",
+          "CICLO 12 - DEZ"
+        ],
+        "distinct_cycle_ids": [
+          "CICLO 01 - JAN",
+          "CICLO 02 - FEV",
+          "CICLO 03 - MAR",
+          "CICLO 04 - ABR",
+          "CICLO 05 - MAI",
+          "CICLO 06 - JUN",
+          "CICLO 07 - JUL",
+          "CICLO 08 - AGO",
+          "CICLO 09 - SET",
+          "CICLO 10 - OUT",
+          "CICLO 11 - NOV",
+          "CICLO 12 - DEZ"
+        ]
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[0].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 01 - JAN: identificador presente",
+      "description": "O ciclo CICLO 01 - JAN possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 01 - JAN"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[0].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[0].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 01 - JAN: consistência de nulos",
+      "description": "O ciclo CICLO 01 - JAN está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": 3797816.484663667,
+        "medicao": 4015489.034999999,
+        "delta": 217672.55033633206
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[0]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[0].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 01 - JAN: delta consistente",
+      "description": "O delta do ciclo CICLO 01 - JAN é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 01 - JAN",
+        "orcado": 3797816.484663667,
+        "medicao": 4015489.034999999,
+        "delta_observado": 217672.55033633206,
+        "delta_esperado": 217672.55033633206
+      },
+      "metrics": {
+        "expected": 217672.55033633206,
+        "observed": 217672.55033633206,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[0].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[1].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 02 - FEV: identificador presente",
+      "description": "O ciclo CICLO 02 - FEV possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 02 - FEV"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[1].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[1].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 02 - FEV: consistência de nulos",
+      "description": "O ciclo CICLO 02 - FEV está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": 3556528.609884058,
+        "medicao": 3612949.715914213,
+        "delta": 56421.10603015497
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[1]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[1].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 02 - FEV: delta consistente",
+      "description": "O delta do ciclo CICLO 02 - FEV é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 02 - FEV",
+        "orcado": 3556528.609884058,
+        "medicao": 3612949.715914213,
+        "delta_observado": 56421.10603015497,
+        "delta_esperado": 56421.10603015497
+      },
+      "metrics": {
+        "expected": 56421.10603015497,
+        "observed": 56421.10603015497,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[1].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[2].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 03 - MAR: identificador presente",
+      "description": "O ciclo CICLO 03 - MAR possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 03 - MAR"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[2].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[2].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 03 - MAR: consistência de nulos",
+      "description": "O ciclo CICLO 03 - MAR está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": 3925749.8746666666,
+        "medicao": 3666338.9899999998,
+        "delta": -259410.88466666685
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[2]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[2].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 03 - MAR: delta consistente",
+      "description": "O delta do ciclo CICLO 03 - MAR é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 03 - MAR",
+        "orcado": 3925749.8746666666,
+        "medicao": 3666338.9899999998,
+        "delta_observado": -259410.88466666685,
+        "delta_esperado": -259410.88466666685
+      },
+      "metrics": {
+        "expected": -259410.88466666685,
+        "observed": -259410.88466666685,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[2].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[3].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 04 - ABR: identificador presente",
+      "description": "O ciclo CICLO 04 - ABR possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 04 - ABR"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[3].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[3].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 04 - ABR: consistência de nulos",
+      "description": "O ciclo CICLO 04 - ABR está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[3]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[3].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 04 - ABR: delta consistente",
+      "description": "O delta do ciclo CICLO 04 - ABR é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 04 - ABR",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[3].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[4].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 05 - MAI: identificador presente",
+      "description": "O ciclo CICLO 05 - MAI possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 05 - MAI"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[4].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[4].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 05 - MAI: consistência de nulos",
+      "description": "O ciclo CICLO 05 - MAI está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[4]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[4].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 05 - MAI: delta consistente",
+      "description": "O delta do ciclo CICLO 05 - MAI é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 05 - MAI",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[4].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[5].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 06 - JUN: identificador presente",
+      "description": "O ciclo CICLO 06 - JUN possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 06 - JUN"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[5].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[5].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 06 - JUN: consistência de nulos",
+      "description": "O ciclo CICLO 06 - JUN está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[5]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[5].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 06 - JUN: delta consistente",
+      "description": "O delta do ciclo CICLO 06 - JUN é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 06 - JUN",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[5].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[6].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 07 - JUL: identificador presente",
+      "description": "O ciclo CICLO 07 - JUL possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 07 - JUL"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[6].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[6].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 07 - JUL: consistência de nulos",
+      "description": "O ciclo CICLO 07 - JUL está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[6]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[6].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 07 - JUL: delta consistente",
+      "description": "O delta do ciclo CICLO 07 - JUL é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 07 - JUL",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[6].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[7].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 08 - AGO: identificador presente",
+      "description": "O ciclo CICLO 08 - AGO possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 08 - AGO"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[7].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[7].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 08 - AGO: consistência de nulos",
+      "description": "O ciclo CICLO 08 - AGO está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[7]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[7].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 08 - AGO: delta consistente",
+      "description": "O delta do ciclo CICLO 08 - AGO é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 08 - AGO",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[7].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[8].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 09 - SET: identificador presente",
+      "description": "O ciclo CICLO 09 - SET possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 09 - SET"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[8].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[8].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 09 - SET: consistência de nulos",
+      "description": "O ciclo CICLO 09 - SET está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[8]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[8].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 09 - SET: delta consistente",
+      "description": "O delta do ciclo CICLO 09 - SET é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 09 - SET",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[8].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[9].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 10 - OUT: identificador presente",
+      "description": "O ciclo CICLO 10 - OUT possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 10 - OUT"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[9].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[9].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 10 - OUT: consistência de nulos",
+      "description": "O ciclo CICLO 10 - OUT está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[9]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[9].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 10 - OUT: delta consistente",
+      "description": "O delta do ciclo CICLO 10 - OUT é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 10 - OUT",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[9].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[10].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 11 - NOV: identificador presente",
+      "description": "O ciclo CICLO 11 - NOV possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 11 - NOV"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[10].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[10].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 11 - NOV: consistência de nulos",
+      "description": "O ciclo CICLO 11 - NOV está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[10]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[10].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 11 - NOV: delta consistente",
+      "description": "O delta do ciclo CICLO 11 - NOV é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 11 - NOV",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[10].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[11].numero",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 12 - DEZ: identificador presente",
+      "description": "O ciclo CICLO 12 - DEZ possui identificador preenchido.",
+      "evidence": {
+        "numero": "CICLO 12 - DEZ"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[11].numero",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[11].null_triplet_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 12 - DEZ: consistência de nulos",
+      "description": "O ciclo CICLO 12 - DEZ está consistente: ou todos os campos numéricos estão preenchidos, ou todos estão nulos.",
+      "evidence": {
+        "orcado": null,
+        "medicao": null,
+        "delta": null
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.ciclos[11]",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.ciclos[11].delta_consistente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Ciclo CICLO 12 - DEZ: delta consistente",
+      "description": "O delta do ciclo CICLO 12 - DEZ é consistente com medição - orçado.",
+      "evidence": {
+        "numero": "CICLO 12 - DEZ",
+        "orcado": null,
+        "medicao": null,
+        "delta_observado": null,
+        "delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.ciclos[11].delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.has_n1",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Árvore contém grupos N1",
+      "description": "Foram identificados 3 grupo(s) N1.",
+      "evidence": {
+        "n1_count": 3
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.itens_orcamentarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.has_n2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Árvore contém itens N2",
+      "description": "Foram identificados 20 item(ns) N2.",
+      "evidence": {
+        "n2_count": 20
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.itens_orcamentarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.has_n3",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Árvore contém subitens N3",
+      "description": "Foram identificados 45 subitem(ns) N3.",
+      "evidence": {
+        "n3_count": 45
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.itens_orcamentarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES' possui nome",
+      "description": "O nó 'COMPONENTES' possui nome preenchido.",
+      "evidence": {
+        "level": "N1",
+        "name": "COMPONENTES"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES' possui ciclos",
+      "description": "O nó 'COMPONENTES' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N1",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.n1_children.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Grupo N1 'COMPONENTES' possui itens filhos",
+      "description": "O grupo N1 'COMPONENTES' possui 14 filho(s).",
+      "evidence": {
+        "child_count": 14
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Diretório de Participantes",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes' possui nome",
+      "description": "O nó 'COMPONENTES/Diretório de Participantes' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Diretório de Participantes"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Diretório de Participantes",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes' possui ciclos",
+      "description": "O nó 'COMPONENTES/Diretório de Participantes' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Diretório de Participantes/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Diretório de Participantes/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Diretório de Participantes/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Diretório de Participantes/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Motor de Conformidade",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade' possui nome",
+      "description": "O nó 'COMPONENTES/Motor de Conformidade' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Motor de Conformidade"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Motor de Conformidade",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade' possui ciclos",
+      "description": "O nó 'COMPONENTES/Motor de Conformidade' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Motor de Conformidade/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Motor de Conformidade/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Motor de Conformidade/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Motor de Conformidade/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Recursos N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2' possui nome",
+      "description": "O nó 'COMPONENTES/Recursos N2' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Recursos N2"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Recursos N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2' possui ciclos",
+      "description": "O nó 'COMPONENTES/Recursos N2' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Recursos N2/Suporte N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2/Suporte N2' possui nome",
+      "description": "O nó 'COMPONENTES/Recursos N2/Suporte N2' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Suporte N2"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2/Suporte N2",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Recursos N2/Suporte N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2/Suporte N2' possui ciclos",
+      "description": "O nó 'COMPONENTES/Recursos N2/Suporte N2' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2/Suporte N2.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Squad Hub",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub' possui nome",
+      "description": "O nó 'COMPONENTES/Squad Hub' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Squad Hub"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Squad Hub",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub' possui ciclos",
+      "description": "O nó 'COMPONENTES/Squad Hub' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Squad Hub/Certificados ICP para MOP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/Certificados ICP para MOP' possui nome",
+      "description": "O nó 'COMPONENTES/Squad Hub/Certificados ICP para MOP' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Certificados ICP para MOP"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/Certificados ICP para MOP",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Squad Hub/Certificados ICP para MOP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/Certificados ICP para MOP' possui ciclos",
+      "description": "O nó 'COMPONENTES/Squad Hub/Certificados ICP para MOP' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/Certificados ICP para MOP.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Squad Hub/Certificações FAPI para MOP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/Certificações FAPI para MOP' possui nome",
+      "description": "O nó 'COMPONENTES/Squad Hub/Certificações FAPI para MOP' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Certificações FAPI para MOP"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/Certificações FAPI para MOP",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Squad Hub/Certificações FAPI para MOP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/Certificações FAPI para MOP' possui ciclos",
+      "description": "O nó 'COMPONENTES/Squad Hub/Certificações FAPI para MOP' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/Certificações FAPI para MOP.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Squad Hub/MOP - Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/MOP - Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Squad Hub/MOP - Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "MOP - Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/MOP - Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Squad Hub/MOP - Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub/MOP - Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Squad Hub/MOP - Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub/MOP - Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Recursos Infra e DevOps",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps' possui nome",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Recursos Infra e DevOps"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Recursos Infra e DevOps",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps' possui ciclos",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista' possui nome",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Incident Manager, Change Management e Agilista"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista' possui ciclos",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps/Incident Manager, Change Management e Agilista.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Recursos Infra e DevOps/Sustentação Infra",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps/Sustentação Infra' possui nome",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps/Sustentação Infra' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação Infra"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps/Sustentação Infra",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Recursos Infra e DevOps/Sustentação Infra",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps/Sustentação Infra' possui ciclos",
+      "description": "O nó 'COMPONENTES/Recursos Infra e DevOps/Sustentação Infra' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps/Sustentação Infra.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Jornadas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas' possui nome",
+      "description": "O nó 'COMPONENTES/Jornadas' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Jornadas"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Jornadas",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Jornadas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas' possui ciclos",
+      "description": "O nó 'COMPONENTES/Jornadas' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Jornadas.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Jornadas/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Jornadas/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Jornadas/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Jornadas/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Jornadas/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Jornadas/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Infra e Serviços Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud' possui nome",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Infra e Serviços Cloud"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Infra e Serviços Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud' possui ciclos",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR' possui nome",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Serviços e Infraestrutura Cloud para DR"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR' possui ciclos",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud/Serviços e Infraestrutura Cloud para DR.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud' possui nome",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Serviços e Aplicação Cloud"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud' possui ciclos",
+      "description": "O nó 'COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud/Serviços e Aplicação Cloud.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Licenças"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Microsoft Defender for Office 365",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Defender for Office 365' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Defender for Office 365' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Microsoft Defender for Office 365"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Defender for Office 365",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Microsoft Defender for Office 365",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Defender for Office 365' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Defender for Office 365' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Defender for Office 365.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Microsoft Defender for Endpoint Plan 2"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Defender for Endpoint Plan 2.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Microsoft Entra ID P3",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Entra ID P3' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Entra ID P3' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Microsoft Entra ID P3"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Entra ID P3",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Microsoft Entra ID P3",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Microsoft Entra ID P3' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Microsoft Entra ID P3' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Microsoft Entra ID P3.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento GitHub Advanced Security",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GitHub Advanced Security' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GitHub Advanced Security' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento GitHub Advanced Security"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GitHub Advanced Security",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento GitHub Advanced Security",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GitHub Advanced Security' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GitHub Advanced Security' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GitHub Advanced Security.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento Tenable",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Tenable' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Tenable' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento Tenable"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Tenable",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento Tenable",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Tenable' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Tenable' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Tenable.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento Ferramenta Assinatura Digital"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Ferramenta Assinatura Digital.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento Microsoft 365 - Governança"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Microsoft 365 - Governança.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento - Serviços de IA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento - Serviços de IA' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento - Serviços de IA' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento - Serviços de IA"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento - Serviços de IA",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento - Serviços de IA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento - Serviços de IA' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento - Serviços de IA' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento - Serviços de IA.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento Atlassian",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Atlassian' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Atlassian' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento Atlassian"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Atlassian",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento Atlassian",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Atlassian' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Atlassian' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Atlassian.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento GitHub Enterprise",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GitHub Enterprise' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GitHub Enterprise' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento GitHub Enterprise"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GitHub Enterprise",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento GitHub Enterprise",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GitHub Enterprise' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GitHub Enterprise' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GitHub Enterprise.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento Dynatrace",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Dynatrace' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Dynatrace' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento Dynatrace"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Dynatrace",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento Dynatrace",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento Dynatrace' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento Dynatrace' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento Dynatrace.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Licenças/Licenciamento GPT Maker",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GPT Maker' possui nome",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GPT Maker' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenciamento GPT Maker"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GPT Maker",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Licenças/Licenciamento GPT Maker",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças/Licenciamento GPT Maker' possui ciclos",
+      "description": "O nó 'COMPONENTES/Licenças/Licenciamento GPT Maker' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Licenças/Licenciamento GPT Maker.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Programa Integrado de Segurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança' possui nome",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Programa Integrado de Segurança"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Programa Integrado de Segurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança' possui ciclos",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)' possui nome",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação (Contrato DropReal)"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)' possui ciclos",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal)' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Sustentação (Contrato DropReal).ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço' possui nome",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Ordens de Serviço"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço' possui ciclos",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Ordens de Serviço.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF' possui nome",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Afiliação OIDF"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF' possui ciclos",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Afiliação OIDF.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança' possui nome",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Eventos de Cybersegurança"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança' possui ciclos",
+      "description": "O nó 'COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança/Eventos de Cybersegurança.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Service Desk",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk' possui nome",
+      "description": "O nó 'COMPONENTES/Service Desk' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Service Desk"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Service Desk",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk' possui ciclos",
+      "description": "O nó 'COMPONENTES/Service Desk' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Service Desk/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Service Desk/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Service Desk/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Service Desk/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Service Desk/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk/Licenças' possui nome",
+      "description": "O nó 'COMPONENTES/Service Desk/Licenças' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Licenças"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk/Licenças",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Service Desk/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk/Licenças' possui ciclos",
+      "description": "O nó 'COMPONENTES/Service Desk/Licenças' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Service Desk/Licenças.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Plataforma de disputas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas' possui nome",
+      "description": "O nó 'COMPONENTES/Plataforma de disputas' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Plataforma de disputas"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Plataforma de disputas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas' possui ciclos",
+      "description": "O nó 'COMPONENTES/Plataforma de disputas' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Plataforma de disputas/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Plataforma de disputas/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Plataforma de disputas/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Plataforma de disputas/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Privacidade de Dados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados' possui nome",
+      "description": "O nó 'COMPONENTES/Privacidade de Dados' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Privacidade de Dados"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Privacidade de Dados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados' possui ciclos",
+      "description": "O nó 'COMPONENTES/Privacidade de Dados' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Privacidade de Dados/DPO as a Service",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados/DPO as a Service' possui nome",
+      "description": "O nó 'COMPONENTES/Privacidade de Dados/DPO as a Service' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "DPO as a Service"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados/DPO as a Service",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Privacidade de Dados/DPO as a Service",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados/DPO as a Service' possui ciclos",
+      "description": "O nó 'COMPONENTES/Privacidade de Dados/DPO as a Service' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados/DPO as a Service.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/FVP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP' possui nome",
+      "description": "O nó 'COMPONENTES/FVP' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "FVP"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/FVP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP' possui ciclos",
+      "description": "O nó 'COMPONENTES/FVP' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/FVP/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/FVP/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/FVP/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/FVP/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/FVP/Certificados ICP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP/Certificados ICP' possui nome",
+      "description": "O nó 'COMPONENTES/FVP/Certificados ICP' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Certificados ICP"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP/Certificados ICP",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/FVP/Certificados ICP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP/Certificados ICP' possui ciclos",
+      "description": "O nó 'COMPONENTES/FVP/Certificados ICP' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/FVP/Certificados ICP.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Mock OPIN",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN' possui nome",
+      "description": "O nó 'COMPONENTES/Mock OPIN' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Mock OPIN"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Mock OPIN",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN' possui ciclos",
+      "description": "O nó 'COMPONENTES/Mock OPIN' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.COMPONENTES/Mock OPIN/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN/Sustentação' possui nome",
+      "description": "O nó 'COMPONENTES/Mock OPIN/Sustentação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Sustentação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN/Sustentação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.COMPONENTES/Mock OPIN/Sustentação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN/Sustentação' possui ciclos",
+      "description": "O nó 'COMPONENTES/Mock OPIN/Sustentação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN/Sustentação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS' possui nome",
+      "description": "O nó 'SERVIÇOS' possui nome preenchido.",
+      "evidence": {
+        "level": "N1",
+        "name": "SERVIÇOS"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS' possui ciclos",
+      "description": "O nó 'SERVIÇOS' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N1",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.n1_children.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Grupo N1 'SERVIÇOS' possui itens filhos",
+      "description": "O grupo N1 'SERVIÇOS' possui 5 filho(s).",
+      "evidence": {
+        "child_count": 5
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado' possui nome",
+      "description": "O nó 'SERVIÇOS/Secretariado' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Secretariado"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Secretariado' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Secretariado/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado/Secretariado' possui nome",
+      "description": "O nó 'SERVIÇOS/Secretariado/Secretariado' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Secretariado"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado/Secretariado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Secretariado/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado/Secretariado' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Secretariado/Secretariado' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado/Secretariado.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Recursos Dedicados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados' possui nome",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Recursos Dedicados"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Recursos Dedicados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Recursos Dedicados/Conselheiro Independente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados/Conselheiro Independente' possui nome",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados/Conselheiro Independente' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Conselheiro Independente"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados/Conselheiro Independente",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Recursos Dedicados/Conselheiro Independente",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados/Conselheiro Independente' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados/Conselheiro Independente' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados/Conselheiro Independente.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações' possui nome",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "CTO - Tecnologia e Operações"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados/CTO - Tecnologia e Operações.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Assessorias",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias' possui nome",
+      "description": "O nó 'SERVIÇOS/Assessorias' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Assessorias"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Assessorias",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Assessorias' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Assessorias/Jurídico",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Jurídico' possui nome",
+      "description": "O nó 'SERVIÇOS/Assessorias/Jurídico' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Jurídico"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Jurídico",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Assessorias/Jurídico",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Jurídico' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Assessorias/Jurídico' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Jurídico.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Assessorias/Auditoria",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Auditoria' possui nome",
+      "description": "O nó 'SERVIÇOS/Assessorias/Auditoria' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Auditoria"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Auditoria",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Assessorias/Auditoria",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Auditoria' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Assessorias/Auditoria' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Auditoria.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Assessorias/Comunicação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Comunicação' possui nome",
+      "description": "O nó 'SERVIÇOS/Assessorias/Comunicação' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Comunicação"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Comunicação",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Assessorias/Comunicação",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias/Comunicação' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Assessorias/Comunicação' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias/Comunicação.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos' possui nome",
+      "description": "O nó 'SERVIÇOS/Eventos' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Eventos"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Eventos' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Eventos/Reuniões",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Reuniões' possui nome",
+      "description": "O nó 'SERVIÇOS/Eventos/Reuniões' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Reuniões"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Reuniões",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Eventos/Reuniões",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Reuniões' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Eventos/Reuniões' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Reuniões.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Eventos/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Eventos' possui nome",
+      "description": "O nó 'SERVIÇOS/Eventos/Eventos' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Eventos"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Eventos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Eventos/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Eventos' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Eventos/Eventos' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Eventos.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Eventos/Outros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Outros' possui nome",
+      "description": "O nó 'SERVIÇOS/Eventos/Outros' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "Outros"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Outros",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Eventos/Outros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos/Outros' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Eventos/Outros' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Eventos/Outros.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Seguros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros' possui nome",
+      "description": "O nó 'SERVIÇOS/Seguros' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Seguros"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Seguros",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Seguros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Seguros' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Seguros.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.SERVIÇOS/Seguros/D&O",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros/D&O' possui nome",
+      "description": "O nó 'SERVIÇOS/Seguros/D&O' possui nome preenchido.",
+      "evidence": {
+        "level": "N3",
+        "name": "D&O"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Seguros/D&O",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.SERVIÇOS/Seguros/D&O",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros/D&O' possui ciclos",
+      "description": "O nó 'SERVIÇOS/Seguros/D&O' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N3",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "SERVIÇOS/Seguros/D&O.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA' possui nome",
+      "description": "O nó 'CONTINGÊNCIA' possui nome preenchido.",
+      "evidence": {
+        "level": "N1",
+        "name": "CONTINGÊNCIA"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "CONTINGÊNCIA",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA' possui ciclos",
+      "description": "O nó 'CONTINGÊNCIA' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N1",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "CONTINGÊNCIA.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.n1_children.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Grupo N1 'CONTINGÊNCIA' possui itens filhos",
+      "description": "O grupo N1 'CONTINGÊNCIA' possui 1 filho(s).",
+      "evidence": {
+        "child_count": 1
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "CONTINGÊNCIA",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_name.CONTINGÊNCIA/Necessidades adicionais projeto",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA/Necessidades adicionais projeto' possui nome",
+      "description": "O nó 'CONTINGÊNCIA/Necessidades adicionais projeto' possui nome preenchido.",
+      "evidence": {
+        "level": "N2",
+        "name": "Necessidades adicionais projeto"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "CONTINGÊNCIA/Necessidades adicionais projeto",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.node_cycles_present.CONTINGÊNCIA/Necessidades adicionais projeto",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA/Necessidades adicionais projeto' possui ciclos",
+      "description": "O nó 'CONTINGÊNCIA/Necessidades adicionais projeto' possui 12 ciclo(s).",
+      "evidence": {
+        "level": "N2",
+        "cycle_count": 12
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "CONTINGÊNCIA/Necessidades adicionais projeto.ciclos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.duplicate_names_by_level",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": false,
+      "title": "Nomes duplicados por nível",
+      "description": "Foram encontrados nomes duplicados por nível na árvore.",
+      "evidence": {
+        "duplicates": {
+          "N3": [
+            "Sustentação"
+          ]
+        }
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.itens_orcamentarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "medio",
+      "passed": false,
+      "title": "Nó 'COMPONENTES': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES' diverge da soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_total_orcado": 32644551.62476539,
+        "children_total_orcado": 36973464.62476539,
+        "child_count": 14
+      },
+      "metrics": {
+        "expected": 32644551.62476539,
+        "observed": 36973464.62476539,
+        "difference": 4328913.0,
+        "abs_difference": 4328913.0,
+        "relative_difference": 0.13260751900528245,
+        "passed": false,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_resumo_orcado": 9084574.05921439,
+        "children_resumo_orcado": 9084574.059214393,
+        "child_count": 14
+      },
+      "metrics": {
+        "expected": 9084574.05921439,
+        "observed": 9084574.059214393,
+        "difference": 1.862645149230957e-09,
+        "abs_difference": 1.862645149230957e-09,
+        "relative_difference": 2.050338449651027e-16,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N1",
+        "resumo_orcado": 9084574.05921439,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Diretório de Participantes",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Diretório de Participantes' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 9196532.0,
+        "children_total_orcado": 9196532.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 9196532.0,
+        "observed": 9196532.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Diretório de Participantes",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Diretório de Participantes' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 2299133.0,
+        "children_resumo_orcado": 2299133.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 2299133.0,
+        "observed": 2299133.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Diretório de Participantes",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Diretório de Participantes': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Diretório de Participantes' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 2299133.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Diretório de Participantes.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Motor de Conformidade",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Motor de Conformidade' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 8436196.0,
+        "children_total_orcado": 8436196.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 8436196.0,
+        "observed": 8436196.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Motor de Conformidade",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Motor de Conformidade' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 2109049.0,
+        "children_resumo_orcado": 2109049.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 2109049.0,
+        "observed": 2109049.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Motor de Conformidade",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Motor de Conformidade': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Motor de Conformidade' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 2109049.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Motor de Conformidade.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Recursos N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Recursos N2' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 4328913.0,
+        "children_total_orcado": 4328913.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 4328913.0,
+        "observed": 4328913.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Recursos N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Recursos N2' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 1059450.0,
+        "children_resumo_orcado": 1059450.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 1059450.0,
+        "observed": 1059450.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Recursos N2",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos N2': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Recursos N2' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 1059450.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos N2.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Squad Hub",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Squad Hub' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 3951879.5652173916,
+        "children_total_orcado": 3951879.5652173916,
+        "child_count": 4
+      },
+      "metrics": {
+        "expected": 3951879.5652173916,
+        "observed": 3951879.5652173916,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Squad Hub",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Squad Hub' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 958383.5652173914,
+        "children_resumo_orcado": 958383.5652173914,
+        "child_count": 4
+      },
+      "metrics": {
+        "expected": 958383.5652173914,
+        "observed": 958383.5652173914,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Squad Hub",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Squad Hub': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Squad Hub' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 958383.5652173914,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Squad Hub.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Recursos Infra e DevOps",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Recursos Infra e DevOps' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 2549153.76,
+        "children_total_orcado": 2549153.76,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 2549153.76,
+        "observed": 2549153.76,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Recursos Infra e DevOps",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Recursos Infra e DevOps' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 596137.44,
+        "children_resumo_orcado": 596137.44,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 596137.44,
+        "observed": 596137.44,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Recursos Infra e DevOps",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Recursos Infra e DevOps': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Recursos Infra e DevOps' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 596137.44,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Recursos Infra e DevOps.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Jornadas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Jornadas' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 1864000.0,
+        "children_total_orcado": 1864000.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 1864000.0,
+        "observed": 1864000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Jornadas",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Jornadas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Jornadas' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 426000.0,
+        "children_resumo_orcado": 426000.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 426000.0,
+        "observed": 426000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Jornadas.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Jornadas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Jornadas': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Jornadas' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 426000.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Jornadas.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Infra e Serviços Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Infra e Serviços Cloud' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 2611270.0,
+        "children_total_orcado": 2611270.0,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 2611270.0,
+        "observed": 2611270.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Infra e Serviços Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Infra e Serviços Cloud' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 652818.9999966667,
+        "children_resumo_orcado": 652818.9999966667,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 652818.9999966667,
+        "observed": 652818.9999966667,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Infra e Serviços Cloud",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Infra e Serviços Cloud': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Infra e Serviços Cloud' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 652818.9999966667,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Infra e Serviços Cloud.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Licenças' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 874400.0,
+        "children_total_orcado": 874400.0,
+        "child_count": 12
+      },
+      "metrics": {
+        "expected": 874400.0,
+        "observed": 874400.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Licenças",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Licenças' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 283100.0000003333,
+        "children_resumo_orcado": 283100.0000003333,
+        "child_count": 12
+      },
+      "metrics": {
+        "expected": 283100.0000003333,
+        "observed": 283100.0000003333,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Licenças.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Licenças",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Licenças': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Licenças' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 283100.0000003333,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Licenças.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Programa Integrado de Segurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Programa Integrado de Segurança' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 1491275.7,
+        "children_total_orcado": 1491275.7,
+        "child_count": 4
+      },
+      "metrics": {
+        "expected": 1491275.7,
+        "observed": 1491275.7,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Programa Integrado de Segurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Programa Integrado de Segurança' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 283350.0,
+        "children_resumo_orcado": 283350.0,
+        "child_count": 4
+      },
+      "metrics": {
+        "expected": 283350.0,
+        "observed": 283350.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Programa Integrado de Segurança",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Programa Integrado de Segurança': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Programa Integrado de Segurança' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 283350.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Programa Integrado de Segurança.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Service Desk",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Service Desk' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 876924.1195479999,
+        "children_total_orcado": 876924.1195479999,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 876924.1195479999,
+        "observed": 876924.1195479999,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Service Desk",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Service Desk",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Service Desk' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 217671.054,
+        "children_resumo_orcado": 217671.054,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 217671.054,
+        "observed": 217671.054,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Service Desk.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Service Desk",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Service Desk': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Service Desk' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 217671.054,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Service Desk.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Plataforma de disputas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Plataforma de disputas' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 244020.0,
+        "children_total_orcado": 244020.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 244020.0,
+        "observed": 244020.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Plataforma de disputas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Plataforma de disputas' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 61005.0,
+        "children_resumo_orcado": 61005.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 61005.0,
+        "observed": 61005.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Plataforma de disputas",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Plataforma de disputas': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Plataforma de disputas' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 61005.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Plataforma de disputas.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Privacidade de Dados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Privacidade de Dados' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 139386.48,
+        "children_total_orcado": 139386.48,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 139386.48,
+        "observed": 139386.48,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Privacidade de Dados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Privacidade de Dados' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 34476.0,
+        "children_resumo_orcado": 34476.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 34476.0,
+        "observed": 34476.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Privacidade de Dados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Privacidade de Dados': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Privacidade de Dados' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 34476.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Privacidade de Dados.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/FVP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/FVP' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 5000.0,
+        "children_total_orcado": 5000.0,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 5000.0,
+        "observed": 5000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/FVP",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/FVP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/FVP' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 5000.0,
+        "children_resumo_orcado": 5000.0,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 5000.0,
+        "observed": 5000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/FVP.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/FVP",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/FVP': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/FVP' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 5000.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/FVP.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.COMPONENTES/Mock OPIN",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'COMPONENTES/Mock OPIN' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 404514.0,
+        "children_total_orcado": 404514.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 404514.0,
+        "observed": 404514.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.COMPONENTES/Mock OPIN",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'COMPONENTES/Mock OPIN' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 99000.0,
+        "children_resumo_orcado": 99000.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 99000.0,
+        "observed": 99000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.COMPONENTES/Mock OPIN",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'COMPONENTES/Mock OPIN': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'COMPONENTES/Mock OPIN' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 99000.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "COMPONENTES/Mock OPIN.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "medio",
+      "passed": false,
+      "title": "Nó 'SERVIÇOS': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS' diverge da soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_total_orcado": 12917910.34,
+        "children_total_orcado": 8588997.34,
+        "child_count": 5
+      },
+      "metrics": {
+        "expected": 12917910.34,
+        "observed": 8588997.34,
+        "difference": -4328913.0,
+        "abs_difference": 4328913.0,
+        "relative_difference": 0.33510938581108,
+        "passed": false,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_resumo_orcado": 2195520.91,
+        "children_resumo_orcado": 2195520.91,
+        "child_count": 5
+      },
+      "metrics": {
+        "expected": 2195520.91,
+        "observed": 2195520.91,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N1",
+        "resumo_orcado": 2195520.91,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS/Secretariado' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 6026463.48,
+        "children_total_orcado": 6026463.48,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 6026463.48,
+        "observed": 6026463.48,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS/Secretariado' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 1490592.0,
+        "children_resumo_orcado": 1490592.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 1490592.0,
+        "observed": 1490592.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS/Secretariado",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Secretariado': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS/Secretariado' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 1490592.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Secretariado.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS/Recursos Dedicados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS/Recursos Dedicados' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 1751954.66,
+        "children_total_orcado": 1751954.66,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 1751954.66,
+        "observed": 1751954.66,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS/Recursos Dedicados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS/Recursos Dedicados' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 431349.70999999996,
+        "children_resumo_orcado": 431349.70999999996,
+        "child_count": 2
+      },
+      "metrics": {
+        "expected": 431349.70999999996,
+        "observed": 431349.70999999996,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS/Recursos Dedicados",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Recursos Dedicados': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS/Recursos Dedicados' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 431349.70999999996,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Recursos Dedicados.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS/Assessorias",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS/Assessorias' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 534350.0,
+        "children_total_orcado": 534350.0,
+        "child_count": 3
+      },
+      "metrics": {
+        "expected": 534350.0,
+        "observed": 534350.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS/Assessorias",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS/Assessorias' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 106100.0,
+        "children_resumo_orcado": 106100.0,
+        "child_count": 3
+      },
+      "metrics": {
+        "expected": 106100.0,
+        "observed": 106100.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS/Assessorias",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Assessorias': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS/Assessorias' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 106100.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Assessorias.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS/Eventos' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 145000.0,
+        "children_total_orcado": 145000.0,
+        "child_count": 3
+      },
+      "metrics": {
+        "expected": 145000.0,
+        "observed": 145000.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Eventos",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS/Eventos' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 36250.0,
+        "children_resumo_orcado": 36250.0,
+        "child_count": 3
+      },
+      "metrics": {
+        "expected": 36250.0,
+        "observed": 36250.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Eventos.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS/Eventos",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Eventos': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS/Eventos' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 36250.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Eventos.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.SERVIÇOS/Seguros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'SERVIÇOS/Seguros' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_total_orcado": 131229.2,
+        "children_total_orcado": 131229.2,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 131229.2,
+        "observed": 131229.2,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Seguros",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.SERVIÇOS/Seguros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'SERVIÇOS/Seguros' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N2",
+        "parent_resumo_orcado": 131229.2,
+        "children_resumo_orcado": 131229.2,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 131229.2,
+        "observed": 131229.2,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Seguros.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.SERVIÇOS/Seguros",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'SERVIÇOS/Seguros': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'SERVIÇOS/Seguros' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N2",
+        "resumo_orcado": 131229.2,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "SERVIÇOS/Seguros.resumo_periodo.delta",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.total_orcado_consistente.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA': total_orcado consistente com filhos",
+      "description": "O total_orcado do nó 'CONTINGÊNCIA' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_total_orcado": 911249.239,
+        "children_total_orcado": 911249.239,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 911249.239,
+        "observed": 911249.239,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "CONTINGÊNCIA",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_orcado_consistente.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA': resumo_periodo.orcado consistente com filhos",
+      "description": "O resumo_periodo.orcado do nó 'CONTINGÊNCIA' é consistente com a soma dos filhos.",
+      "evidence": {
+        "level": "N1",
+        "parent_resumo_orcado": 0.0,
+        "children_resumo_orcado": 0.0,
+        "child_count": 1
+      },
+      "metrics": {
+        "expected": 0.0,
+        "observed": 0.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "CONTINGÊNCIA.resumo_periodo.orcado",
+      "recommendation": null
+    },
+    {
+      "check_id": "medicao.tree.resumo_delta_consistente.CONTINGÊNCIA",
+      "process_key": "medicao",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nó 'CONTINGÊNCIA': resumo_periodo.delta consistente",
+      "description": "O resumo_periodo.delta do nó 'CONTINGÊNCIA' é consistente com realizado - orçado.",
+      "evidence": {
+        "level": "N1",
+        "resumo_orcado": 0.0,
+        "resumo_realizado": null,
+        "resumo_delta_observado": null,
+        "resumo_delta_esperado": null
+      },
+      "metrics": {
+        "expected": null,
+        "observed": null,
+        "difference": null,
+        "abs_difference": null,
+        "relative_difference": null,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "CONTINGÊNCIA.resumo_periodo.delta",
+      "recommendation": null
+    }
+  ],
+  "metadata": {
+    "evaluator": "ValidadorMedicao",
+    "expected_cycle_count": 12,
+    "node_counts": {
+      "total": 68,
+      "n1": 3,
+      "n2": 20,
+      "n3": 45
+    },
+    "duplicate_names_by_level": {
+      "N3": [
+        "Sustentação"
+      ]
+    },
+    "top_level_cycle_count": 12,
+    "root_count": 3
+  },
+  "tolerance": {
+    "abs_tol": 0.01,
+    "rel_tol": 1e-06
+  }
+}

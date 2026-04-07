@@ -1,9 +1,9 @@
 {
   "process": "medicao",
   "process_label": "Medição",
-  "score": 0.14285714285714285,
+  "score": 0.5102040816326531,
   "required_coverage": 0.0,
-  "optional_coverage": 0.14285714285714285,
+  "optional_coverage": 0.5102040816326531,
   "field_evaluations": [
     {
       "field_path": "metadados.titulo",
@@ -24,112 +24,112 @@
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "TOTAL | 46473711.203765385"
+      "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
     },
     {
       "field_path": "metadados.resumo_periodo.orcado",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "JAN-YTD | 11280094.969214391"
+      "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
     },
     {
       "field_path": "metadados.resumo_periodo.realizado",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "JAN-YTD | 11294777.740914213"
+      "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
     },
     {
       "field_path": "metadados.resumo_periodo.delta",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "JAN-YTD | 14682.771699821576"
+      "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
     },
     {
       "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "TOTAL | 35178933.46"
+      "evidence": "35178933.46"
     },
     {
       "field_path": "metadados.ciclos[].numero",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Medição Ciclo 03-2026"
     },
     {
       "field_path": "metadados.ciclos[].orcado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "COMPONENTES | COMPONENTES | COMPONENTES | COMPONENTES | 3000702.43 | —"
     },
     {
       "field_path": "metadados.ciclos[].medicao",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | — | 3666338.99 | —"
     },
     {
       "field_path": "metadados.ciclos[].delta",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "DELTA"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].nivel",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N1 | COMPONENTES | 32644551.62"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].nome",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "COMPONENTES"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].total_orcado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N1 | COMPONENTES | 32644551.62"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].resumo_periodo.orcado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 |..."
     },
     {
       "field_path": "metadados.itens_orcamentarios[].resumo_periodo.realizado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 "
     },
     {
       "field_path": "metadados.itens_orcamentarios[].resumo_periodo.delta",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 | 60911.82 "
     },
     {
       "field_path": "metadados.itens_orcamentarios[].resumo_periodo.saldo_ano_seguinte",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Saldo | [multiplos ciclos: ORÇADO, REALIZADO, DELTA, etc.]"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].ciclos[].numero",
@@ -162,58 +162,58 @@
     {
       "field_path": "metadados.itens_orcamentarios[].detalhamento_diferencas",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "muitos comentários contextualizando desvios/diferenciais, reajustes, nacionalização, reclassificações"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].nivel",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N2 | Diretório de Participantes | 9196532"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].nome",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "Diretório de Participantes"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].total_orcado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N2 | Diretório de Participantes | 9196532"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.orcado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N2 | Diretório de Participantes | 9196532 | 2299133"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.realizado",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "N2 | Diretório de Participantes | 9196532 | 2299133 | 2482193.82"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.delta",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "DELTA | DELTA"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.saldo_ano_seguinte",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Saldo | [multiplos ciclos: ORÇADO, REALIZADO, DELTA, etc.]"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].numero",
@@ -246,16 +246,16 @@
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].detalhamento_diferencas",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "confirmed",
+      "confidence": 1.0,
+      "evidence": "muitos comentários contextualizando desvios/diferenciais"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].fornecedores",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Fornecedores: nomes de serviços e fornecedores, datas, status de contrato"
     },
     {
       "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].nivel",
@@ -349,21 +349,21 @@
       "evidence": ""
     }
   ],
-  "reasoning": "Este schema se encaixa muito bem nos dados oferecidos pela planilha, especialmente nas abas 'Orçado X Realizado', 'Resumo Medição' e 'Resumo Geral', que apresentam valores orçado, realizado, delta e saldo, assim como a segmentação hierárquica por grupos (COMPONENTES, Diretório de Participantes etc.) e ciclos (ex: Ciclo 03-2026). Itens orçamentários e seus detalhes podem ser extraídos da estrutura de linhas e valores, inclusive com suporte claro para os campos required do schema (todos marcados como 'confirmed'). Os campos opcionais, sobretudo detalhamento_diferencas e alguns valores de subitens/ciclos, só podem ser parcialmente inferidos por contexto, já que o markdown não apresenta explicitamente todos esses campos. A presença de nomenclatura de ciclos, hierarquia, nomes de fornecedores, e valores principais permite preencher todas as estruturas exigidas pelo schema, embora haja alguma ausência de justificativas textuais detalhadas ou registro de valores nulos em alguns ciclos. Portanto, a cobertura é excelente para required (>1.0), e muito alta para optional (~0.8).",
+  "reasoning": "A planilha cobre totalmente os campos required do schema, como os totais orçados (ex: '46473711.20' em Orçado X Realizado), realizados e deltas, títulos, descrição geral e presença clara dos grupos orçamentários de 1º e 2º nível (COMPONENTES, SERVIÇOS, Diretório de Participantes, etc). Também há ciclos detectáveis (pelo menos ciclo 03-2026, etc), embora alguns valores possam ser apenas inferidos (ex: DELTA, saldo ano seguinte em alguns níveis). Linhas de detalhamento de diferenças são explicitamente citadas em observações textuais. Dados de fornecedores, subitens e alguns detalhes de ciclos podem ser inferidos a partir do conteúdo e vocabulário das abas relevantes, mas não estão tabulados em layout claro para todos os campos do schema. O mapeamento hierárquico N1/N2 está explícito. Portanto, a cobertura do schema é muito alta, mas a extração exata de alguns campos opcionais depende de inferência contextual, não de valor literal único.",
   "process_scores": [
     {
       "process_key": "medicao",
       "process_label": "Medição",
-      "score": 0.14285714285714285,
+      "score": 0.5102040816326531,
       "required_coverage": 0.0,
-      "optional_coverage": 0.14285714285714285,
+      "optional_coverage": 0.5102040816326531,
       "schema_results": [
         {
           "process_key": "medicao",
           "schema_file": "SCHEMA_teste_medicao_v5.json",
-          "coverage_score": 0.14285714285714285,
+          "coverage_score": 0.5102040816326531,
           "required_coverage": 0.0,
-          "optional_coverage": 0.14285714285714285,
+          "optional_coverage": 0.5102040816326531,
           "field_evaluations": [
             {
               "field_path": "metadados.titulo",
@@ -384,112 +384,112 @@
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "TOTAL | 46473711.203765385"
+              "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
             },
             {
               "field_path": "metadados.resumo_periodo.orcado",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "JAN-YTD | 11280094.969214391"
+              "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
             },
             {
               "field_path": "metadados.resumo_periodo.realizado",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "JAN-YTD | 11294777.740914213"
+              "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
             },
             {
               "field_path": "metadados.resumo_periodo.delta",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "JAN-YTD | 14682.771699821576"
+              "evidence": "N0 | TOTAL | 46473711.20 | 11280094.97 | 11294777.74 | 14682.77 | 35178933.46 | ..."
             },
             {
               "field_path": "metadados.resumo_periodo.saldo_ano_seguinte",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "TOTAL | 35178933.46"
+              "evidence": "35178933.46"
             },
             {
               "field_path": "metadados.ciclos[].numero",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.ciclos[].orcado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "COMPONENTES | COMPONENTES | COMPONENTES | COMPONENTES | 3000702.43 | —"
             },
             {
               "field_path": "metadados.ciclos[].medicao",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | — | 3666338.99 | —"
             },
             {
               "field_path": "metadados.ciclos[].delta",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "DELTA"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].nivel",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N1 | COMPONENTES | 32644551.62"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].nome",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "COMPONENTES"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].total_orcado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N1 | COMPONENTES | 32644551.62"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].resumo_periodo.orcado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 |..."
             },
             {
               "field_path": "metadados.itens_orcamentarios[].resumo_periodo.realizado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 "
             },
             {
               "field_path": "metadados.itens_orcamentarios[].resumo_periodo.delta",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N1 | COMPONENTES | 32644551.62 | 9084574.06 | 9145485.88 | 60911.82 "
             },
             {
               "field_path": "metadados.itens_orcamentarios[].resumo_periodo.saldo_ano_seguinte",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Saldo | [multiplos ciclos: ORÇADO, REALIZADO, DELTA, etc.]"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].ciclos[].numero",
@@ -522,58 +522,58 @@
             {
               "field_path": "metadados.itens_orcamentarios[].detalhamento_diferencas",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "muitos comentários contextualizando desvios/diferenciais, reajustes, nacionalização, reclassificações"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].nivel",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N2 | Diretório de Participantes | 9196532"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].nome",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "Diretório de Participantes"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].total_orcado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N2 | Diretório de Participantes | 9196532"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.orcado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N2 | Diretório de Participantes | 9196532 | 2299133"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.realizado",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "N2 | Diretório de Participantes | 9196532 | 2299133 | 2482193.82"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.delta",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "DELTA | DELTA"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].resumo_periodo.saldo_ano_seguinte",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Saldo | [multiplos ciclos: ORÇADO, REALIZADO, DELTA, etc.]"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].ciclos[].numero",
@@ -606,16 +606,16 @@
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].detalhamento_diferencas",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "confirmed",
+              "confidence": 1.0,
+              "evidence": "muitos comentários contextualizando desvios/diferenciais"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].fornecedores",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Fornecedores: nomes de serviços e fornecedores, datas, status de contrato"
             },
             {
               "field_path": "metadados.itens_orcamentarios[].itens[].subitens[].nivel",
@@ -709,63 +709,63 @@
               "evidence": ""
             }
           ],
-          "reasoning": "Este schema se encaixa muito bem nos dados oferecidos pela planilha, especialmente nas abas 'Orçado X Realizado', 'Resumo Medição' e 'Resumo Geral', que apresentam valores orçado, realizado, delta e saldo, assim como a segmentação hierárquica por grupos (COMPONENTES, Diretório de Participantes etc.) e ciclos (ex: Ciclo 03-2026). Itens orçamentários e seus detalhes podem ser extraídos da estrutura de linhas e valores, inclusive com suporte claro para os campos required do schema (todos marcados como 'confirmed'). Os campos opcionais, sobretudo detalhamento_diferencas e alguns valores de subitens/ciclos, só podem ser parcialmente inferidos por contexto, já que o markdown não apresenta explicitamente todos esses campos. A presença de nomenclatura de ciclos, hierarquia, nomes de fornecedores, e valores principais permite preencher todas as estruturas exigidas pelo schema, embora haja alguma ausência de justificativas textuais detalhadas ou registro de valores nulos em alguns ciclos. Portanto, a cobertura é excelente para required (>1.0), e muito alta para optional (~0.8)."
+          "reasoning": "A planilha cobre totalmente os campos required do schema, como os totais orçados (ex: '46473711.20' em Orçado X Realizado), realizados e deltas, títulos, descrição geral e presença clara dos grupos orçamentários de 1º e 2º nível (COMPONENTES, SERVIÇOS, Diretório de Participantes, etc). Também há ciclos detectáveis (pelo menos ciclo 03-2026, etc), embora alguns valores possam ser apenas inferidos (ex: DELTA, saldo ano seguinte em alguns níveis). Linhas de detalhamento de diferenças são explicitamente citadas em observações textuais. Dados de fornecedores, subitens e alguns detalhes de ciclos podem ser inferidos a partir do conteúdo e vocabulário das abas relevantes, mas não estão tabulados em layout claro para todos os campos do schema. O mapeamento hierárquico N1/N2 está explícito. Portanto, a cobertura do schema é muito alta, mas a extração exata de alguns campos opcionais depende de inferência contextual, não de valor literal único."
         }
       ],
       "best_schema_file": "SCHEMA_teste_medicao_v5.json",
-      "best_schema_score": 0.14285714285714285,
+      "best_schema_score": 0.5102040816326531,
       "variant_count": 1,
       "aggregation_policy": "max",
       "aggregation_components": {
-        "best_score": 0.14285714285714285,
-        "mean_score": 0.14285714285714285,
+        "best_score": 0.5102040816326531,
+        "mean_score": 0.5102040816326531,
         "best_required": 0.0,
         "mean_required": 0.0,
-        "best_optional": 0.14285714285714285,
-        "mean_optional": 0.14285714285714285
+        "best_optional": 0.5102040816326531,
+        "mean_optional": 0.5102040816326531
       }
     },
     {
       "process_key": "rateio",
       "process_label": "Rateio",
-      "score": 0.03048780487804878,
+      "score": 0.024390243902439025,
       "required_coverage": 0.0,
-      "optional_coverage": 0.03048780487804878,
+      "optional_coverage": 0.024390243902439025,
       "schema_results": [
         {
           "process_key": "rateio",
           "schema_file": "SCHEMA_teste_rateio_v2.json",
-          "coverage_score": 0.03048780487804878,
+          "coverage_score": 0.024390243902439025,
           "required_coverage": 0.0,
-          "optional_coverage": 0.03048780487804878,
+          "optional_coverage": 0.024390243902439025,
           "field_evaluations": [
             {
               "field_path": "metadados.competencia",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | Medição Ciclo 03-2026"
+              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.ano",
               "required": false,
-              "level": "confirmed",
-              "confidence": 1.0,
-              "evidence": "2026"
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.mes_vigente",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026 | Medição Ciclo 03-2026"
+              "evidence": "Medição Ciclo 03-2026 | Medição Ciclo 03-2026"
             },
             {
               "field_path": "metadados.total_participantes",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Participantes | Ajuste de Patrimônio Líquido, Proporcionalidade (%) em datas e cenários"
+              "evidence": "S2 | 2 | — | — | ALFA SEGURADORA S.A. | 4.659.950.628 | 0.0428..."
             },
             {
               "field_path": "metadados.dados_bancarios.banco",
@@ -1314,20 +1314,20 @@
               "evidence": ""
             }
           ],
-          "reasoning": "Embora vários conceitos do schema estejam evidenciados na planilha (ex: ciclos mensais, participantes com proporcionalidade, valores orçado/realizado e indicações de medição), há ausência de dados explícitos para campos bancários (banco, agência, conta, descrição depósito), rateio OIDF (valores, cotas, adesão) e valores fiscais/documentos. Os campos required de estrutura ('ano', 'quantum.participantes') têm base literal, mas 'competencia', 'mes_vigente', 'quantum.cenarios', 'meses', 'resumo.ciclos' só foram inferidos dos nomes de ciclos, cenários e períodos, sem valores numéricos concretos. Anomalias estão explicitamente ausentes (evidence literal). Diversas informações financeiras (meses, rateio, totais) aparecem estruturadas, porém faltam os números reais ou códigos/documentos requeridos pelo schema, limitando a cobertura, especialmente para campos opcionais e de granularidade maior."
+          "reasoning": "A planilha cobre parcialmente os campos exigidos no schema: os principais dados de participantes, classes, patrimônio líquido e proporcionalidade estão diretamente na aba 'Participantes' (quantum.participantes, confirmado). Contexto suficiente existe para inferir o período do arquivo (competencia, ano, mes_vigente), mas não está explicitado em formato padrão, logo, estes são apenas 'inferred'. Os dados bancários, anomalias formais, as abas mensais detalhadas (meses[]) e rateio OIDF não aparecem em nenhuma aba descrita ou exemplo do markdown, mantendo-se como 'absent'. Cenários de quantum possuem base contextual dos percentuais/cenários, então são 'inferred'. O resumo de ciclos pode ser parcialmente inferido pelos valores de COMPONENTES/RESUMO, mas sem detalhes estruturados para cada ciclo, então não é confirmado totalmente. Campos obrigatórios atingem uma média modesta de cobertura, insuficiente para confiar plenamente na geração do JSON completo sem complementação manual dos dados em campos-chave como datas, meses e dados bancários."
         }
       ],
       "best_schema_file": "SCHEMA_teste_rateio_v2.json",
-      "best_schema_score": 0.03048780487804878,
+      "best_schema_score": 0.024390243902439025,
       "variant_count": 1,
       "aggregation_policy": "max",
       "aggregation_components": {
-        "best_score": 0.03048780487804878,
-        "mean_score": 0.03048780487804878,
+        "best_score": 0.024390243902439025,
+        "mean_score": 0.024390243902439025,
         "best_required": 0.0,
         "mean_required": 0.0,
-        "best_optional": 0.03048780487804878,
-        "mean_optional": 0.03048780487804878
+        "best_optional": 0.024390243902439025,
+        "mean_optional": 0.024390243902439025
       }
     }
   ],
@@ -1345,13 +1345,13 @@
       ]
     },
     "md_chars_original": 117948,
-    "md_chars_used": 8410,
+    "md_chars_used": 6878,
     "summarize_threshold": 100000,
     "schemas_evaluated": 2,
     "tokens": {
-      "input_total": 61389,
-      "output_total": 6939,
-      "grand_total": 68328
+      "input_total": 60333,
+      "output_total": 5953,
+      "grand_total": 66286
     },
     "field_evaluation_policy": {
       "mode": "schema_completed",
@@ -1363,8 +1363,673 @@
       "hybrid_max_weight": 0.8
     },
     "source": {
-      "md_file": "2026_Medição Ciclo 03_normalizado.md",
-      "md_size_kb": 121.5
+      "num_abas": 7,
+      "nomes_abas": [
+        "Resumo Medição",
+        "Orçado X Realizado",
+        "Participantes",
+        "Resumo Geral",
+        "Descrição",
+        "Fornecedores",
+        "Peça Orçamentária 2026"
+      ],
+      "total_chars": 123203,
+      "has_truncated_sheets": false,
+      "truncated_sheets": [],
+      "max_linhas_por_aba": 500,
+      "sheets": {
+        "Resumo Medição": {
+          "sheet_name": "Resumo Medição",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 80,
+          "rows_read": 80,
+          "omitted_rows": 0,
+          "max_col_with_data": 8,
+          "final_row_count": 80,
+          "final_col_count": 6,
+          "merged_ranges_count": 11,
+          "spacing_columns_removed_count": 2,
+          "row_type_counts": {
+            "empty": 34,
+            "label": 0,
+            "sparse": 0,
+            "data": 46
+          },
+          "non_empty_row_count": 46,
+          "empty_row_count": 34,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 49,
+          "header_candidate_rows": [
+            {
+              "row_index": 2,
+              "score": 6,
+              "preview": [
+                "Resumo",
+                "Resumo",
+                "Resumo",
+                "Resumo",
+                "Resumo",
+                "Resumo"
+              ]
+            },
+            {
+              "row_index": 4,
+              "score": 5,
+              "preview": [
+                "COMPONENTES",
+                "COMPONENTES",
+                "COMPONENTES",
+                "COMPONENTES",
+                "3000702.4299999992",
+                "—"
+              ]
+            },
+            {
+              "row_index": 3,
+              "score": 4,
+              "preview": [
+                "Medição Ciclo 03-2026",
+                "Medição Ciclo 03-2026",
+                "Medição Ciclo 03-2026",
+                "—",
+                "3666338.9899999993",
+                "—"
+              ]
+            },
+            {
+              "row_index": 5,
+              "score": 2,
+              "preview": [
+                "—",
+                "Diretório de Participantes",
+                "—",
+                "—",
+                "971548.8600000001",
+                "—"
+              ]
+            },
+            {
+              "row_index": 6,
+              "score": 2,
+              "preview": [
+                "—",
+                "Motor de Conformidade",
+                "—",
+                "—",
+                "851977.18",
+                "—"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Orçado X Realizado": {
+          "sheet_name": "Orçado X Realizado",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 100,
+          "rows_read": 100,
+          "omitted_rows": 0,
+          "max_col_with_data": 70,
+          "final_row_count": 100,
+          "final_col_count": 47,
+          "merged_ranges_count": 17,
+          "spacing_columns_removed_count": 23,
+          "row_type_counts": {
+            "empty": 23,
+            "label": 0,
+            "sparse": 4,
+            "data": 73
+          },
+          "non_empty_row_count": 77,
+          "empty_row_count": 23,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 79,
+          "header_candidate_rows": [
+            {
+              "row_index": 10,
+              "score": 45,
+              "preview": [
+                "N0",
+                "TOTAL",
+                "46473711.203765385",
+                "11280094.969214391",
+                "11294777.740914213",
+                "14682.771699821576",
+                "35178933.462851174",
+                "3797816.484663667"
+              ]
+            },
+            {
+              "row_index": 13,
+              "score": 45,
+              "preview": [
+                "N3",
+                "Sustentação",
+                "9196532",
+                "2299133",
+                "2482193.8200000003",
+                "183060.8200000003",
+                "6714338.18",
+                "766377.6666666666"
+              ]
+            },
+            {
+              "row_index": 15,
+              "score": 45,
+              "preview": [
+                "N3",
+                "Sustentação",
+                "8436196",
+                "2109049",
+                "2191281.9",
+                "82232.8999999999",
+                "6244914.1",
+                "703016.3333333334"
+              ]
+            },
+            {
+              "row_index": 11,
+              "score": 43,
+              "preview": [
+                "N1",
+                "COMPONENTES",
+                "32644551.62476539",
+                "9084574.05921439",
+                "9145485.880914213",
+                "60911.82169982232",
+                "24559339.903851174",
+                "2973653.204663667"
+              ]
+            },
+            {
+              "row_index": 12,
+              "score": 43,
+              "preview": [
+                "N2",
+                "Diretório de Participantes",
+                "9196532",
+                "2299133",
+                "2482193.8200000003",
+                "183060.8200000003",
+                "6714338.18",
+                "766377.6666666666"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Participantes": {
+          "sheet_name": "Participantes",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 83,
+          "rows_read": 83,
+          "omitted_rows": 0,
+          "max_col_with_data": 20,
+          "final_row_count": 83,
+          "final_col_count": 15,
+          "merged_ranges_count": 26,
+          "spacing_columns_removed_count": 5,
+          "row_type_counts": {
+            "empty": 2,
+            "label": 0,
+            "sparse": 6,
+            "data": 75
+          },
+          "non_empty_row_count": 81,
+          "empty_row_count": 2,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 83,
+          "header_candidate_rows": [
+            {
+              "row_index": 4,
+              "score": 13,
+              "preview": [
+                "—",
+                "—",
+                "67",
+                "67",
+                "Participantes",
+                "Ajuste de Patrimônio Líquido",
+                "Ajuste de Patrimônio Líquido",
+                "Ajuste de Patrimônio Líquido"
+              ]
+            },
+            {
+              "row_index": 5,
+              "score": 13,
+              "preview": [
+                "—",
+                "—",
+                "11",
+                "11",
+                "S1",
+                "(base Portal Susep ref: jun/24)",
+                "(base Portal Susep ref: jun/24)",
+                "(base Portal Susep ref: jun/24)"
+              ]
+            },
+            {
+              "row_index": 6,
+              "score": 13,
+              "preview": [
+                "—",
+                "—",
+                "48",
+                "48",
+                "S2",
+                "(e movimentações societárias)",
+                "(e movimentações societárias)",
+                "(e movimentações societárias)"
+              ]
+            },
+            {
+              "row_index": 7,
+              "score": 13,
+              "preview": [
+                "—",
+                "—",
+                "3",
+                "3",
+                "S3",
+                "CENÁRIO 01-2025",
+                "CENÁRIO 01-2025",
+                "CENÁRIO 02-2025"
+              ]
+            },
+            {
+              "row_index": 8,
+              "score": 13,
+              "preview": [
+                "—",
+                "—",
+                "3",
+                "3",
+                "SANDBOX",
+                "Patrimônio Líquido",
+                "Proporcionalidade (%)",
+                "Patrimônio Líquido"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Resumo Geral": {
+          "sheet_name": "Resumo Geral",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 73,
+          "rows_read": 73,
+          "omitted_rows": 0,
+          "max_col_with_data": 33,
+          "final_row_count": 73,
+          "final_col_count": 24,
+          "merged_ranges_count": 17,
+          "spacing_columns_removed_count": 9,
+          "row_type_counts": {
+            "empty": 36,
+            "label": 0,
+            "sparse": 10,
+            "data": 27
+          },
+          "non_empty_row_count": 37,
+          "empty_row_count": 36,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 40,
+          "header_candidate_rows": [
+            {
+              "row_index": 10,
+              "score": 24,
+              "preview": [
+                "Diretório e Motor Conformidade",
+                "50391344.05034749",
+                "69153145.12615971",
+                "Privacidade de Dados [4]",
+                "139386.48",
+                "34476",
+                "104910.48000000001",
+                "1"
+              ]
+            },
+            {
+              "row_index": 11,
+              "score": 24,
+              "preview": [
+                "Mock Insurance",
+                "3334583.118752",
+                "2682773.3899221816",
+                "Squad Hub [2]",
+                "3951879.5652173916",
+                "995944",
+                "2955935.5652173916",
+                "2"
+              ]
+            },
+            {
+              "row_index": 15,
+              "score": 24,
+              "preview": [
+                "Portais",
+                "7240201.390000001",
+                "10007670.665836",
+                "Programa Integrado de Segurança [4]",
+                "1491275.7",
+                "589820.925",
+                "901454.7749999999",
+                "6"
+              ]
+            },
+            {
+              "row_index": 6,
+              "score": 22,
+              "preview": [
+                "Resumo geral (linhas macro)",
+                "—",
+                "10/2021 - YTD",
+                "Histórico por ano",
+                "Orçado",
+                "Realizado",
+                "Saldo",
+                "—"
+              ]
+            },
+            {
+              "row_index": 7,
+              "score": 22,
+              "preview": [
+                "Resumo geral (linhas macro)",
+                "—",
+                "146109034.32879767",
+                "Histórico por ano",
+                "2026",
+                "JAN- YTD",
+                "Saldo",
+                "—"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Descrição": {
+          "sheet_name": "Descrição",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 79,
+          "rows_read": 79,
+          "omitted_rows": 0,
+          "max_col_with_data": 4,
+          "final_row_count": 79,
+          "final_col_count": 3,
+          "merged_ranges_count": 2,
+          "spacing_columns_removed_count": 1,
+          "row_type_counts": {
+            "empty": 2,
+            "label": 26,
+            "sparse": 0,
+            "data": 51
+          },
+          "non_empty_row_count": 77,
+          "empty_row_count": 2,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 79,
+          "header_candidate_rows": [
+            {
+              "row_index": 7,
+              "score": 2,
+              "preview": [
+                "TIPO",
+                "COMPONENTES",
+                "—"
+              ]
+            },
+            {
+              "row_index": 9,
+              "score": 2,
+              "preview": [
+                "—",
+                "DPO as a Service",
+                "Atuação do Data Protection Officer (DPO) na Estrutura Inicial do Open Insurance Brasil  Fornecedor: Protiviti"
+              ]
+            },
+            {
+              "row_index": 11,
+              "score": 2,
+              "preview": [
+                "—",
+                "Certificados ICP para MOP",
+                "Certificados ICP-Brasil de Assinatura e Transporte, assegurando a conformidade com os padrões de segurança da aplicação e das transações realizadas"
+              ]
+            },
+            {
+              "row_index": 12,
+              "score": 2,
+              "preview": [
+                "—",
+                "Certificações FAPI para MOP",
+                "Valor provisionado para a execução das certificações FAPI da aplicação MOP, com o objetivo de comprovar a conformidade e a segurança da aplicação."
+              ]
+            },
+            {
+              "row_index": 13,
+              "score": 2,
+              "preview": [
+                "—",
+                "PCM e Portais (Institucional, Desenvolvedor e Chatbot) - Sustentação",
+                "Squad responsável pela manutenção, correções, aprimoramentos e suporte das aplicações de propriedade do Open Insurance: A. Portal Institucional e Chatbot - www.opinbrasil.com.br B. Portal do Desenvolvedor - opinbrasil.atlassian.net/wiki/spaces/RDD/overview C. Plataforma de Coleta de Métricas - metricas.opinbrasil.com.br"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Fornecedores": {
+          "sheet_name": "Fornecedores",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 34,
+          "rows_read": 34,
+          "omitted_rows": 0,
+          "max_col_with_data": 13,
+          "final_row_count": 34,
+          "final_col_count": 11,
+          "merged_ranges_count": 0,
+          "spacing_columns_removed_count": 2,
+          "row_type_counts": {
+            "empty": 2,
+            "label": 0,
+            "sparse": 1,
+            "data": 31
+          },
+          "non_empty_row_count": 32,
+          "empty_row_count": 2,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 34,
+          "header_candidate_rows": [
+            {
+              "row_index": 4,
+              "score": 11,
+              "preview": [
+                "Serviço",
+                "Fornecedor",
+                "Aprovação",
+                "Memorando",
+                "Contratação",
+                "Período (meses)",
+                "Aprovação Renovação",
+                "Memorando"
+              ]
+            },
+            {
+              "row_index": 5,
+              "score": 10,
+              "preview": [
+                "Conselheiro Independente",
+                "MOSER CONSULTORIA EMPRESARIAL LTDA",
+                "Reunião 17/03/2023",
+                "—",
+                "2023-03-16 00:00:00",
+                "18",
+                "Eletrônico 18/09/2025",
+                "Nr 27/2024 (Eletr 13/24)"
+              ]
+            },
+            {
+              "row_index": 15,
+              "score": 10,
+              "preview": [
+                "N2 Service Desk",
+                "PEERS CONSULTORIA E SERVIÇOS LTDA",
+                "Reunião 24/06/2022",
+                "—",
+                "2022-07-10 00:00:00",
+                "12",
+                "Reunião 06/06/2025",
+                "M 32/2025"
+              ]
+            },
+            {
+              "row_index": 12,
+              "score": 8,
+              "preview": [
+                "Mock Insurance",
+                "RAIDIAM",
+                "Reunião 22/12/2024",
+                "M 35/2025",
+                "2025-01-01 00:00:00",
+                "12",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "row_index": 6,
+              "score": 7,
+              "preview": [
+                "Diretório",
+                "RAIDIAM",
+                "Reunião 29/10/2021",
+                "—",
+                "2021-12-03 00:00:00",
+                "12",
+                "—",
+                "—"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        },
+        "Peça Orçamentária 2026": {
+          "sheet_name": "Peça Orçamentária 2026",
+          "sheet_state": "visible",
+          "is_empty": false,
+          "is_truncated": false,
+          "original_max_row": 78,
+          "rows_read": 78,
+          "omitted_rows": 0,
+          "max_col_with_data": 30,
+          "final_row_count": 78,
+          "final_col_count": 27,
+          "merged_ranges_count": 2,
+          "spacing_columns_removed_count": 3,
+          "row_type_counts": {
+            "empty": 4,
+            "label": 0,
+            "sparse": 24,
+            "data": 50
+          },
+          "non_empty_row_count": 74,
+          "empty_row_count": 4,
+          "first_non_empty_row_index": 2,
+          "last_non_empty_row_index": 76,
+          "header_candidate_rows": [
+            {
+              "row_index": 9,
+              "score": 27,
+              "preview": [
+                "OP",
+                "Redação",
+                "97200",
+                "Criação, revisão e redação de comunicados - Fornecedor: Guerra Comunicação",
+                "Manutenção do Portal Institucional e divulgação de evoluções do projeto - Em convergência ao Plano de comunicação, aprovado em CDOI em 06/06/2025 ( Memorando 25),  com escopo aprovado em  09/05 ( Memorando 23).",
+                "2025-09-05 00:00:00",
+                "60",
+                "Médio"
+              ]
+            },
+            {
+              "row_index": 12,
+              "score": 27,
+              "preview": [
+                "OP",
+                "Transição para Estrutura Definitiva (Societário)",
+                "115000",
+                "Valores relacionados aos custos de transição entre a Estrutura de Governança da Inicial para a Definitiva, com a confecção dos documentos e eventuais custos com os registros pertinentes. Custos específicos com a estruturação e confecção da Estrutura Definitiva não são objetos desta peça orçamentária.",
+                "Iminente publicação da norma referente a Estrutura Definitiva em 2026, considerando que o tema constava no plano de regulação da SUSEP de 2025",
+                "N/A",
+                "N/A",
+                "Muito alto"
+              ]
+            },
+            {
+              "row_index": 14,
+              "score": 27,
+              "preview": [
+                "OP",
+                "Necessidades gerais (Pareceres, Contratos, RFPs, Recursos, Contingência)",
+                "70000",
+                "Valor previsto para eventuais necessidades jurídicas",
+                "Valor necessário para eventuais necessidades relacionadas a contratos, pareces, RFP, Marcas e contingências.",
+                "N/A",
+                "N/A",
+                "Médio"
+              ]
+            },
+            {
+              "row_index": 5,
+              "score": 26,
+              "preview": [
+                "—",
+                "TOTAL",
+                "VALOR",
+                "DESCRIÇÃO",
+                "JUSTIFICATIVA",
+                "DATA MEMORANDO",
+                "Nº MEMORANDO",
+                "IMPACTO"
+              ]
+            },
+            {
+              "row_index": 8,
+              "score": 26,
+              "preview": [
+                "—",
+                "Clipping",
+                "27500",
+                "Monitoramento de notícias e análise das matérias relacionadas ao OPIN - Fornecedor: Cservice",
+                "Análise de impacto do Open Insurance no mercado - Em convergência com o Plano de comunicação, aprovado em CDOI em 06/06/2025 ( Memorando 25),  com escopo aprovado em  09/05 ( Memorando 23) e fornecedor aprovado.",
+                "2025-09-05 00:00:00",
+                "59",
+                "Médio"
+              ]
+            }
+          ],
+          "contains_ref_error": false,
+          "anomalies": []
+        }
+      }
     }
   }
 }

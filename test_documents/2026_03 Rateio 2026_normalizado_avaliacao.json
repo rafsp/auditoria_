@@ -1,0 +1,935 @@
+{
+  "process_key": "rateio",
+  "schema_file": "SCHEMA_teste_rateio_v2.json",
+  "passed": false,
+  "summary": {
+    "total_checks": 51,
+    "passed_checks": 50,
+    "failed_checks": 1,
+    "success_rate": 0.9803921568627451,
+    "max_severity": "medio",
+    "counts_by_severity": {
+      "baixo": 0,
+      "medio": 1,
+      "alto": 0
+    }
+  },
+  "checks": [
+    {
+      "check_id": "rateio.required.metadados",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco 'metadados' presente",
+      "description": "O documento contém o bloco 'metadados'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "metadados",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.required.quantum",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco 'quantum' presente",
+      "description": "O documento contém o bloco 'quantum'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "quantum",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.required.meses",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco 'meses' presente",
+      "description": "O documento contém 3 mês(es) extraído(s).",
+      "evidence": {
+        "month_count": 3
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.required.competencia",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Competência presente",
+      "description": "Competência identificada: '03/2026'.",
+      "evidence": {
+        "competencia": "03/2026"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.competencia",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.required.mes_vigente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês vigente presente",
+      "description": "Mês vigente identificado: 'MAR'.",
+      "evidence": {
+        "mes_vigente": "MAR"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.mes_vigente",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.required.total_participantes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Total de participantes presente",
+      "description": "Total de participantes identificado: 66.0.",
+      "evidence": {
+        "total_participantes": 66.0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.total_participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.cenarios_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Cenários de QUANTUM presentes",
+      "description": "Foram identificados 2 cenário(s) de QUANTUM.",
+      "evidence": {
+        "scenario_count": 2
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "quantum.cenarios",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.participantes_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Participantes de QUANTUM presentes",
+      "description": "Foram identificados 66 participante(s) em QUANTUM.",
+      "evidence": {
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "quantum.participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.participant_count_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Quantidade de participantes em QUANTUM consistente com metadados",
+      "description": "A quantidade de participantes em QUANTUM é consistente com metadados.total_participantes.",
+      "evidence": {
+        "metadados.total_participantes": 66.0,
+        "quantum.participant_count": 66
+      },
+      "metrics": {
+        "expected": 66.0,
+        "observed": 66.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "quantum.participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.cenario_total_prop.0",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Cenário 'CENÁRIO 01-2026': total_proporcionalidade consistente",
+      "description": "A total_proporcionalidade do cenário é consistente com 1.0.",
+      "evidence": {
+        "cenario": {
+          "identificador": "CENÁRIO 01-2026",
+          "base_referencia": "jun/25",
+          "total_patrimonio": 111830564633.8949,
+          "total_proporcionalidade": 1.0000000000000004
+        }
+      },
+      "metrics": {
+        "expected": 1.0,
+        "observed": 1.0000000000000004,
+        "difference": 4.440892098500626e-16,
+        "abs_difference": 4.440892098500626e-16,
+        "relative_difference": 4.440892098500626e-16,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "quantum.cenarios[0].total_proporcionalidade",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.cenario_total_prop.1",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Cenário 'CENÁRIO 02-2026': total_proporcionalidade consistente",
+      "description": "A total_proporcionalidade do cenário é consistente com 1.0.",
+      "evidence": {
+        "cenario": {
+          "identificador": "CENÁRIO 02-2026",
+          "base_referencia": "dez/25",
+          "total_patrimonio": 108555223753.7286,
+          "total_proporcionalidade": 1
+        }
+      },
+      "metrics": {
+        "expected": 1.0,
+        "observed": 1.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "quantum.cenarios[1].total_proporcionalidade",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.participantes_nome_preenchido",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Participantes de QUANTUM com nome preenchido",
+      "description": "Todos os participantes de QUANTUM possuem nome preenchido.",
+      "evidence": {
+        "missing_name_count": 0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "quantum.participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.participantes_com_proporcionalidade",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Participantes de QUANTUM com proporcionalidade em ao menos um cenário",
+      "description": "Todos os participantes possuem proporcionalidade em ao menos um cenário.",
+      "evidence": {
+        "missing_prop_count": 0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "quantum.participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.quantum.participantes_nomes_unicos",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Nomes de participantes em QUANTUM são únicos",
+      "description": "Não foram encontrados nomes duplicados em QUANTUM.",
+      "evidence": {
+        "repeated_names": []
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "quantum.participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: identificador presente",
+      "description": "O mês 01 JAN possui identificador preenchido.",
+      "evidence": {
+        "mes": "01 JAN"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].numero_mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: número do mês presente",
+      "description": "O mês 01 JAN possui 'numero_mes' preenchido.",
+      "evidence": {
+        "numero_mes": 1
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].numero_mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].totais",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: bloco 'totais' presente",
+      "description": "O mês 01 JAN possui bloco 'totais'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].totais",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].participantes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: lista de participantes presente",
+      "description": "O mês 01 JAN possui 66 participante(s).",
+      "evidence": {
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].participant_names_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: participantes com nome preenchido",
+      "description": "Todos os participantes do mês 01 JAN possuem nome preenchido.",
+      "evidence": {
+        "missing_name_count": 0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].participant_names_unique",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: nomes de participantes únicos",
+      "description": "Não há nomes duplicados entre os participantes do mês 01 JAN.",
+      "evidence": {
+        "repeated_names": []
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: identificador presente",
+      "description": "O mês 02 FEV possui identificador preenchido.",
+      "evidence": {
+        "mes": "02 FEV"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].numero_mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: número do mês presente",
+      "description": "O mês 02 FEV possui 'numero_mes' preenchido.",
+      "evidence": {
+        "numero_mes": 2
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].numero_mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].totais",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: bloco 'totais' presente",
+      "description": "O mês 02 FEV possui bloco 'totais'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].totais",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].participantes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: lista de participantes presente",
+      "description": "O mês 02 FEV possui 66 participante(s).",
+      "evidence": {
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].participant_names_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: participantes com nome preenchido",
+      "description": "Todos os participantes do mês 02 FEV possuem nome preenchido.",
+      "evidence": {
+        "missing_name_count": 0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].participant_names_unique",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: nomes de participantes únicos",
+      "description": "Não há nomes duplicados entre os participantes do mês 02 FEV.",
+      "evidence": {
+        "repeated_names": []
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: identificador presente",
+      "description": "O mês 03 MAR possui identificador preenchido.",
+      "evidence": {
+        "mes": "03 MAR"
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].numero_mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: número do mês presente",
+      "description": "O mês 03 MAR possui 'numero_mes' preenchido.",
+      "evidence": {
+        "numero_mes": 3
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].numero_mes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].totais",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: bloco 'totais' presente",
+      "description": "O mês 03 MAR possui bloco 'totais'.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].totais",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].participantes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: lista de participantes presente",
+      "description": "O mês 03 MAR possui 66 participante(s).",
+      "evidence": {
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].participant_names_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: participantes com nome preenchido",
+      "description": "Todos os participantes do mês 03 MAR possuem nome preenchido.",
+      "evidence": {
+        "missing_name_count": 0
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].participant_names_unique",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: nomes de participantes únicos",
+      "description": "Não há nomes duplicados entre os participantes do mês 03 MAR.",
+      "evidence": {
+        "repeated_names": []
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses.identifiers_unique",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Identificadores mensais únicos",
+      "description": "Os identificadores mensais em 'meses' são únicos.",
+      "evidence": {
+        "month_ids": [
+          "01 JAN",
+          "02 FEV",
+          "03 MAR"
+        ],
+        "distinct_month_ids": [
+          "01 JAN",
+          "02 FEV",
+          "03 MAR"
+        ]
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses.mes_vigente_consistente",
+      "process_key": "rateio",
+      "severity": "medio",
+      "passed": false,
+      "title": "Mês vigente coerente com último mês presente",
+      "description": "O mês vigente diverge do mês de maior número em 'meses'.",
+      "evidence": {
+        "mes_vigente": "MAR",
+        "last_mes_label": "03 MAR",
+        "mes_vigente_num": null,
+        "last_mes_num": 3
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "metadados.mes_vigente",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses.total_participantes_ultimo_mes",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Total de participantes coerente com mês de maior número",
+      "description": "metadados.total_participantes é coerente com a quantidade de participantes do mês de maior número.",
+      "evidence": {
+        "metadados.total_participantes": 66.0,
+        "last_month_participant_count": 66,
+        "last_month": "03 MAR"
+      },
+      "metrics": {
+        "expected": 66.0,
+        "observed": 66.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "metadados.total_participantes",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].total_nf_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: total_nf consistente com soma das NFs",
+      "description": "O total_nf do mês 01 JAN é consistente com a soma de nota_fiscal.valor_final.",
+      "evidence": {
+        "total_nf": 851108.29,
+        "sum_nf": 851108.29,
+        "participant_count": 66
+      },
+      "metrics": {
+        "expected": 851108.29,
+        "observed": 851108.29,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[0].totais.total_nf",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].total_rateio_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: total_rateio consistente com total_nf + valor_nd_base",
+      "description": "O total_rateio do mês 01 JAN é consistente com total_nf + valor_nd_base.",
+      "evidence": {
+        "total_rateio": 3692546.91,
+        "total_nf": 851108.29,
+        "valor_nd_base": 2841438.62,
+        "expected_total_rateio": 3692546.91
+      },
+      "metrics": {
+        "expected": 3692546.91,
+        "observed": 3692546.91,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[0].totais.total_rateio",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].nf_liquido_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: líquido das NFs consistente",
+      "description": "Todas as NFs do mês 01 JAN possuem líquido consistente com bruto - IRRF - PCC.",
+      "evidence": {
+        "nf_liquido_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].participantes[].nota_fiscal",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[0].nd_valor_total_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 01 JAN: valor total das NDs consistente",
+      "description": "Todas as NDs do mês 01 JAN possuem valor_total consistente com devido_no_mes + multa_juros_devidos.",
+      "evidence": {
+        "nd_total_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[0].participantes[].nota_debito",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].total_nf_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: total_nf consistente com soma das NFs",
+      "description": "O total_nf do mês 02 FEV é consistente com a soma de nota_fiscal.valor_final.",
+      "evidence": {
+        "total_nf": 851108.29,
+        "sum_nf": 851108.29,
+        "participant_count": 66
+      },
+      "metrics": {
+        "expected": 851108.29,
+        "observed": 851108.29,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[1].totais.total_nf",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].total_rateio_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: total_rateio consistente com total_nf + valor_nd_base",
+      "description": "O total_rateio do mês 02 FEV é consistente com total_nf + valor_nd_base.",
+      "evidence": {
+        "total_rateio": 3612949.715914213,
+        "total_nf": 851108.29,
+        "valor_nd_base": 2761841.425914213,
+        "expected_total_rateio": 3612949.715914213
+      },
+      "metrics": {
+        "expected": 3612949.715914213,
+        "observed": 3612949.715914213,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[1].totais.total_rateio",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].nf_liquido_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: líquido das NFs consistente",
+      "description": "Todas as NFs do mês 02 FEV possuem líquido consistente com bruto - IRRF - PCC.",
+      "evidence": {
+        "nf_liquido_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].participantes[].nota_fiscal",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[1].nd_valor_total_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 02 FEV: valor total das NDs consistente",
+      "description": "Todas as NDs do mês 02 FEV possuem valor_total consistente com devido_no_mes + multa_juros_devidos.",
+      "evidence": {
+        "nd_total_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[1].participantes[].nota_debito",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].total_nf_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: total_nf consistente com soma das NFs",
+      "description": "O total_nf do mês 03 MAR é consistente com a soma de nota_fiscal.valor_final.",
+      "evidence": {
+        "total_nf": 851108.29,
+        "sum_nf": 851108.29,
+        "participant_count": 66
+      },
+      "metrics": {
+        "expected": 851108.29,
+        "observed": 851108.29,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[2].totais.total_nf",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].total_rateio_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: total_rateio consistente com total_nf + valor_nd_base",
+      "description": "O total_rateio do mês 03 MAR é consistente com total_nf + valor_nd_base.",
+      "evidence": {
+        "total_rateio": 3666338.9899999998,
+        "total_nf": 851108.29,
+        "valor_nd_base": 2815230.6999999997,
+        "expected_total_rateio": 3666338.9899999998
+      },
+      "metrics": {
+        "expected": 3666338.9899999998,
+        "observed": 3666338.9899999998,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "meses[2].totais.total_rateio",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].nf_liquido_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: líquido das NFs consistente",
+      "description": "Todas as NFs do mês 03 MAR possuem líquido consistente com bruto - IRRF - PCC.",
+      "evidence": {
+        "nf_liquido_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].participantes[].nota_fiscal",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.meses[2].nd_valor_total_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Mês 03 MAR: valor total das NDs consistente",
+      "description": "Todas as NDs do mês 03 MAR possuem valor_total consistente com devido_no_mes + multa_juros_devidos.",
+      "evidence": {
+        "nd_total_inconsistente": 0,
+        "participant_count": 66
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "meses[2].participantes[].nota_debito",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.oidf.block_present",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "Bloco OIDF presente",
+      "description": "O bloco 'rateio_oidf' foi encontrado no documento.",
+      "evidence": {},
+      "metrics": {},
+      "tags": [],
+      "path": "rateio_oidf",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.oidf.valor_por_cota_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "OIDF: valor por cota consistente",
+      "description": "O valor_por_cota do OIDF é consistente com valor_estimado / total_cotas.",
+      "evidence": {
+        "valor_estimado": 322942.125,
+        "total_cotas": 65.0,
+        "valor_por_cota": null,
+        "valor_por_cota_calculado": 4968.340384615384
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "rateio_oidf.valor_por_cota",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.oidf.total_cotas_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "OIDF: total de cotas consistente com soma dos participantes",
+      "description": "O total_cotas do OIDF é consistente com a soma das cotas dos participantes.",
+      "evidence": {
+        "total_cotas": 65.0,
+        "sum_cotas": 65.0,
+        "participant_count": 66
+      },
+      "metrics": {
+        "expected": 65.0,
+        "observed": 65.0,
+        "difference": 0.0,
+        "abs_difference": 0.0,
+        "relative_difference": 0.0,
+        "passed": true,
+        "abs_tol": 0.01,
+        "rel_tol": 1e-06
+      },
+      "tags": [],
+      "path": "rateio_oidf.total_cotas",
+      "recommendation": null
+    },
+    {
+      "check_id": "rateio.oidf.valor_inicial_participantes_consistente",
+      "process_key": "rateio",
+      "severity": "baixo",
+      "passed": true,
+      "title": "OIDF: valor inicial dos participantes consistente com cotas × valor_por_cota",
+      "description": "Os valores iniciais dos participantes do OIDF são consistentes com cotas × valor_por_cota.",
+      "evidence": {
+        "inconsistent_initial_value_count": 0,
+        "participant_count": 66,
+        "valor_por_cota_usado": 4968.340384615384
+      },
+      "metrics": {},
+      "tags": [],
+      "path": "rateio_oidf.participantes",
+      "recommendation": null
+    }
+  ],
+  "metadata": {
+    "evaluator": "ValidadorRateio",
+    "month_count": 3,
+    "quantum_participant_count": 66,
+    "quantum_scenario_count": 2,
+    "oidf_participant_count": 66
+  },
+  "tolerance": {
+    "abs_tol": 0.01,
+    "rel_tol": 1e-06
+  }
+}
