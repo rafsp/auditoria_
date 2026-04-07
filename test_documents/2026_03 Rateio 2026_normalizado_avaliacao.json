@@ -1,16 +1,16 @@
 {
   "process_key": "rateio",
   "schema_file": "SCHEMA_teste_rateio_v2.json",
-  "passed": false,
+  "passed": true,
   "summary": {
     "total_checks": 51,
-    "passed_checks": 50,
-    "failed_checks": 1,
-    "success_rate": 0.9803921568627451,
-    "max_severity": "medio",
+    "passed_checks": 51,
+    "failed_checks": 0,
+    "success_rate": 1.0,
+    "max_severity": null,
     "counts_by_severity": {
       "baixo": 0,
-      "medio": 1,
+      "medio": 0,
       "alto": 0
     }
   },
@@ -550,14 +550,14 @@
     {
       "check_id": "rateio.meses.mes_vigente_consistente",
       "process_key": "rateio",
-      "severity": "medio",
-      "passed": false,
+      "severity": "baixo",
+      "passed": true,
       "title": "Mês vigente coerente com último mês presente",
-      "description": "O mês vigente diverge do mês de maior número em 'meses'.",
+      "description": "O mês vigente é coerente com o mês de maior número em 'meses'.",
       "evidence": {
         "mes_vigente": "MAR",
         "last_mes_label": "03 MAR",
-        "mes_vigente_num": null,
+        "mes_vigente_num": 3,
         "last_mes_num": 3
       },
       "metrics": {},

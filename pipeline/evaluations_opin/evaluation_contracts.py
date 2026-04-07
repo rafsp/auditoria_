@@ -32,7 +32,12 @@ class SeverityLevel(str, Enum):
         if isinstance(value, cls):
             return value
 
-        normalized = str(value).strip().lower()
+        # Robust to module reloads: accept any enum-like with a matching .value
+        raw_value = getattr(value, "value", None)
+        if raw_value is not None:
+            normalized = str(raw_value).strip().lower()
+        else:
+            normalized = str(value).strip().lower()
         aliases = {
             "baixo": cls.BAIXO,
             "low": cls.BAIXO,

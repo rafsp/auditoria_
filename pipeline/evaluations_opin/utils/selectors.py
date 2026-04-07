@@ -23,11 +23,13 @@ _PATH_INDEX_RE = re.compile(r"([^[\]]+)|\[(\d+)\]")
 def resolve_payload(doc_or_payload: ProcessDocument | Mapping[str, Any]) -> dict[str, Any]:
     """
     Resolve o payload raiz, aceitando:
-      - ProcessDocument
+      - ProcessDocument (ou qualquer objeto com .payload dict — robusto a reloads)
       - dict/mapping bruto
     """
-    if isinstance(doc_or_payload, ProcessDocument):
-        return doc_or_payload.payload
+    # Duck-type check first: handles post-reload instances where isinstance fails
+    payload_attr = getattr(doc_or_payload, "payload", None)
+    if payload_attr is not None and isinstance(payload_attr, dict):
+        return payload_attr
 
     if isinstance(doc_or_payload, Mapping):
         return dict(doc_or_payload)
@@ -39,8 +41,10 @@ def resolve_process_key(doc_or_payload: ProcessDocument | Mapping[str, Any], def
     """
     Resolve o process_key quando disponível.
     """
-    if isinstance(doc_or_payload, ProcessDocument):
-        return doc_or_payload.process_key
+    # Duck-type check first: handles post-reload instances where isinstance fails
+    pk_attr = getattr(doc_or_payload, "process_key", None)
+    if pk_attr is not None:
+        return str(pk_attr).strip().lower()
 
     if isinstance(doc_or_payload, Mapping):
         value = doc_or_payload.get("process_key", default)
