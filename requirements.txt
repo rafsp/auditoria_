@@ -11,6 +11,7 @@ openai
 azure-ai-contentunderstanding
 azure-identity
 PeersBrainSDK-1.0.1.zip
+openpyxl
  
 # LLM prompts
 pyyaml>=6.0
