@@ -254,12 +254,7 @@ USERS = {
         "password": "Peers@2026",
         "name": "POC Terceiros",
         "role": "admin",
-    },
-    "teste": {
-        "password": "teste",
-        "name": "Teste",
-        "role": "admin",
-    },
+    }
 }
 
 
