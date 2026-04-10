@@ -22,5 +22,5 @@ svglib>=0.9
  
 # --- OPCIONAL: descomente pra produção (Azure) ---
 psycopg2-binary>=2.9
-# azure-storage-blob>=12.19
+azure-storage-blob>=12.19
  
