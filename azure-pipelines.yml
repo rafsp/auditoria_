@@ -32,8 +32,13 @@ stages:
       inputs:
         versionSpec: '3.12'
 
+    - task: PipAuthenticate@1
+      displayName: "Authenticate to private feeds (Azure Artifacts)"
+      inputs:
+        artifactFeeds: "Data Science Team/DataScience,peersconsulting"
+
     - script: |
-        pip install -r requirements.txt
+        pip install -r requirements-prod.txt
         pip install ruff
         ruff check . --select E,F,W
       displayName: 'Lint'

@@ -10,6 +10,11 @@ python-dotenv>=1.0
 plotly>=5.18
 pyyaml>=6.0
 reportlab>=4.0
+openai
+azure-ai-contentunderstanding
+azure-identity
+--extra-index-url=https://pkgs.dev.azure.com/peersconsulting/_packaging/peersconsulting/pypi/simple/
+PeersBrainSDK
 
 # PostgreSQL (Azure)
 psycopg2-binary>=2.9
