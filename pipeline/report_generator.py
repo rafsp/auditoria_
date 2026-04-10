@@ -120,7 +120,7 @@ def _get_styles():
     return styles
 
 
-def _build_header(story, styles, company_name, cnpj, periodo, flow_type):
+def _build_header(story, styles, periodo, flow_type):
     """Página 1 - Capa com brand."""
     # Tenta usar logo SVG
     logo = _get_logo_drawing()
@@ -159,8 +159,6 @@ def _build_header(story, styles, company_name, cnpj, periodo, flow_type):
 
     # Info da empresa
     info_data = [
-        ["Empresa:", company_name or "—"],
-        ["CNPJ:", cnpj or "—"],
         ["Período de Apuração:", periodo or "—"],
         ["Fluxo:", flow_type.title() if flow_type else "—"],
         ["Data do Relatório:", datetime.now().strftime("%d/%m/%Y %H:%M")],
@@ -221,7 +219,7 @@ def _build_summary(story, styles, checks, total_docs):
         story.append(Spacer(1, 16))
         story.append(Paragraph("Verificações reprovadas", styles["subheading"]))
         for c in failed_checks:
-            story.append(Paragraph(f"✗ {c['name']}: {c['message']}", styles["check_fail"]))
+            story.append(Paragraph(f"✗ {c['title']}: {c['description']}", styles["check_fail"]))
 
 
 def _build_checks_detail(story, styles, checks):
@@ -238,11 +236,11 @@ def _build_checks_detail(story, styles, checks):
 
         # Box do check
         check_data = [[
-            Paragraph(f"{icon} {check['name']}", ParagraphStyle(
+            Paragraph(f"{icon} {check['title']}", ParagraphStyle(
                 f"chk_{i}", fontName="Helvetica-Bold", fontSize=10, textColor=text_color
             )),
         ], [
-            Paragraph(check.get("message", "—"), ParagraphStyle(
+            Paragraph(f"{check.get("process_key", "—")} - {check.get("description", "—")}", ParagraphStyle(
                 f"msg_{i}", fontName="Helvetica", fontSize=9, textColor=NEUE_BLUE_02
             )),
         ]]
@@ -281,8 +279,6 @@ def _build_footer(canvas_obj, doc_obj):
 
 
 def generate_report_pdf(
-    company_name: str,
-    cnpj: str,
     periodo: str,
     flow_type: str,
     checks: list[dict],
@@ -304,7 +300,7 @@ def generate_report_pdf(
     styles = _get_styles()
     story = []
 
-    _build_header(story, styles, company_name, cnpj, periodo, flow_type)
+    _build_header(story, styles, periodo, flow_type)
     _build_summary(story, styles, checks, total_docs)
     _build_checks_detail(story, styles, checks)
 

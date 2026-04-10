@@ -20,6 +20,7 @@ from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
 from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional, posicional_para_markdown
 from pipeline.auditor_opin.process_classifier import ProcessClassifier
+from pipeline.evaluations_opin.evaluation_orchestrator import create_default_orchestrator
 
 logger = logging.getLogger(__name__)
 
@@ -318,26 +319,74 @@ def process_batch(batch_id: int, callback=None):
         session.commit()
         _notify(ProcessingStatus.VALIDATING, "Executando validações cruzadas...")
 
-        # Roteia para o validator correto baseado no flow_type
-        validator = _get_validator(batch.flow_type)
-        checks = validator.run_all_checks(all_docs)
+        eval_result_list = []
 
-        report = ValidationReport(
-            batch_id=batch.id,
-            checks=[
-                {
-                    "name": c.name,
-                    "passed": c.passed,
-                    "message": c.message,
-                    "details": c.details,
-                }
-                for c in checks
-            ],
-            passed=sum(1 for c in checks if c.passed),
-            failed=sum(1 for c in checks if not c.passed),
-            total=len(checks),
-        )
-        session.add(report)
+        # Tolerancia configuravel: abs_tol=0.01 (centavos), rel_tol=1e-6
+        orch = create_default_orchestrator(abs_tol=0.01, rel_tol=1e-6)
+        for doc in all_docs:
+            if orch.supports_process(doc.doc_type):
+                # TODO: passar essas declarações pro próprio extrator
+                schema_file = DOCUMENT_SCHEMAS[doc.doc_type]
+                eval_result = orch.evaluate_payload(
+                    process_key=doc.doc_type,
+                    payload_or_output=doc.extracted_data,
+                    schema_file=schema_file,
+                    assume_transposer_wrapper=False,
+                )
+
+                eval_result_list.append(eval_result)
+            else:
+                logger.warning(f"Documento não suportado: {doc.original_filename} - (tipo: {doc.doc_type})")
+        
+        total_checks_data = []
+        passed_count = 0
+        failed_count = 0
+        total_count = 0
+        for result in eval_result_list:
+            print(f'Processo avaliado : {result.process_key}')
+            print(f'Schema            : {result.schema_file}')
+            print(f'Passou geral      : {result.passed}')
+
+            summ = result.build_summary()
+            s    = summ.to_dict()
+
+            status_icon = '✅' if result.passed else '❌'
+            print(f'{status_icon}  Passou geral : {result.passed}')
+            print(f'Total de checks  : {s["total_checks"]}')
+            print(f'  OK             : {s["passed_checks"]}')
+            print(f'  Falhou         : {s["failed_checks"]}')
+            print(f'  Taxa de sucesso: {s["success_rate"]:.1%}')
+            print(f'  Severidade max : {s["max_severity"] or "(nenhuma falha)"}')
+            print()
+            print('Falhas por severidade:')
+            for sev, n in s['counts_by_severity'].items():
+                bar = '█' * n
+                print(f'  {sev:<8}: {n:>4}  {bar}')
+
+            passed_count += s["passed_checks"]
+            failed_count += s["failed_checks"]
+            total_count += s["total_checks"]
+
+            check_list = [check.to_dict() for check in result.checks]
+            total_checks_data += check_list
+
+        if batch.report:
+            # Atualiza relatório existente
+            batch.report.checks = total_checks_data
+            batch.report.passed = passed_count
+            batch.report.failed = failed_count
+            batch.report.total = total_count
+            report = batch.report
+        else:
+            # Cria novo relatório
+            report = ValidationReport(
+                batch_id=batch.id,
+                checks=total_checks_data,
+                passed=passed_count,
+                failed=failed_count,
+                total=total_count,
+            )
+            session.add(report)
 
         # Finaliza
         for doc in batch.documents:
