@@ -44,7 +44,8 @@ class DocumentBatch(Base):
     __tablename__ = "document_batches"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    company_id = Column(Integer, ForeignKey("companies.id"), nullable=False)
+    company_id = Column(Integer, ForeignKey("companies.id"), nullable=True)
+    periodo = Column(String(50), nullable=True)
     flow_type = Column(String(50), default="recebimento")
     status = Column(Enum(ProcessingStatus), default=ProcessingStatus.PENDING)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))

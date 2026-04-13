@@ -217,11 +217,6 @@ CUSTOM_CSS = f"""
         color: {WHITE} !important;
         font-weight: 500 !important;
     }}
-
-    /* === HIDE STREAMLIT DEFAULTS === */
-    #MainMenu, footer {{
-        visibility: hidden;
-    }}
 </style>
 """
 
@@ -275,14 +270,14 @@ def render_status_badge(status: str) -> str:
     return f'<span class="status-badge {css_class}">{labels.get(status, status)}</span>'
 
 
-def render_check_result(name: str, passed: bool, message: str) -> str:
+def render_check_result(name: str, passed: bool, message: str, doc_type: str) -> str:
     """Renderiza resultado de check de validação."""
     css = "check-pass" if passed else "check-fail"
     icon = "✓" if passed else "✗"
     return f"""
     <div class="{css}">
         <div class="check-name">{icon} {name}</div>
-        <div class="check-msg">{message}</div>
+        <div class="check-msg">{doc_type} - {message}</div>
     </div>
     """
 

@@ -203,50 +203,37 @@ def render_metric_v3(label, value, trend=None, trend_dir="neutral", icon="📊")
 
 def render_filters(session, show_flow=False):
     """Filtros de empresa, período e fluxo."""
-    companies = session.query(Company).filter(Company.is_active == True).order_by(Company.name).all()
-    company_map = {"Todas as Empresas": None, **{c.name: c.id for c in companies}}
-
-    num_cols = 4 if show_flow else 3
+    
+    num_cols = 3 if show_flow else 2
     cols = st.columns(num_cols)
 
     with cols[0]:
-        selected = st.selectbox("🏢 Empresa", list(company_map.keys()), key="f_company")
-        company_id = company_map[selected]
-
-    with cols[1]:
         now = datetime.now()
         months = ["Todos os períodos"] + [
-            (now - timedelta(days=30 * i)).strftime("%m/%Y") for i in range(12)
+            (now - timedelta(days=30 * i)).strftime("%m/%Y") for i in range(61)
         ]
         period = st.selectbox("📅 Período", months, key="f_period")
 
     flow = None
     if show_flow:
-        with cols[2]:
-            flow = st.selectbox("📁 Fluxo", ["Todos", "recebimento", "parcelamento", "compensacao", "fgts"], key="f_flow")
+        with cols[1]:
+            flow = st.selectbox("📁 Fluxo", ["Todos", "auditoria-opin", "recebimento", "parcelamento", "compensacao", "fgts"], key="f_flow")
             flow = None if flow == "Todos" else flow
 
-    status_col = cols[3 if show_flow else 2]
+    status_col = cols[2 if show_flow else 1]
     with status_col:
         status_filter = st.selectbox("📋 Status", ["Todos", "Conforme", "Não Conforme", "Pendente"], key="f_status")
 
-    start_date, end_date = None, None
+    period_return = None
     if period != "Todos os períodos":
-        m, y = int(period.split("/")[0]), int(period.split("/")[1])
-        start_date = datetime(y, m, 1)
-        _, last_day = monthrange(y, m)
-        end_date = datetime(y, m, last_day, 23, 59, 59)
+        period_return = period
 
-    return company_id, start_date, end_date, flow, status_filter
+    return period_return, flow, status_filter
 
-def query_batches(session, company_id=None, start=None, end=None, flow=None, status=None, limit=50):
+def query_batches(session, period=None, flow=None, status=None, limit=50):
     q = session.query(DocumentBatch)
-    if company_id:
-        q = q.filter(DocumentBatch.company_id == company_id)
-    if start:
-        q = q.filter(DocumentBatch.created_at >= start)
-    if end:
-        q = q.filter(DocumentBatch.created_at <= end)
+    if period:
+        q = q.filter(DocumentBatch.periodo == period)
     if flow:
         q = q.filter(DocumentBatch.flow_type == flow)
     if status == "Conforme":
@@ -267,12 +254,7 @@ USERS = {
         "password": "Peers@2026",
         "name": "POC Terceiros",
         "role": "admin",
-    },
-    "teste": {
-        "password": "teste",
-        "name": "Teste",
-        "role": "admin",
-    },
+    }
 }
 
 
@@ -435,8 +417,8 @@ def page_dashboard():
         )
 
         # Filtros
-        company_id, start, end, flow, status = render_filters(session, show_flow=True)
-        batches = query_batches(session, company_id, start, end, flow, status, limit=500)
+        period, flow, status = render_filters(session, show_flow=True)
+        batches = query_batches(session, period, flow, status, limit=500)
 
         st.markdown("<br>", unsafe_allow_html=True)
 
@@ -510,7 +492,7 @@ def page_dashboard():
                 if b.report and b.report.checks:
                     for c in b.report.checks:
                         if not c.get("passed"):
-                            name = c["name"]
+                            name = c["title"]
                             fail_reasons[name] = fail_reasons.get(name, 0) + 1
 
             if fail_reasons:
@@ -662,9 +644,7 @@ def page_detalhes():
             st.error("Batch não encontrado.")
             return
 
-        company_name = batch.company.name if batch.company else "—"
-        cnpj = _extract_field(batch, "cnpj")
-        periodo = _extract_field(batch, "periodo_de_apuracao")
+        periodo = batch.periodo if batch.periodo else "—"
         score = _batch_score(batch)
 
         # Breadcrumb
@@ -691,10 +671,6 @@ def page_detalhes():
             st.markdown(
                 f'<div style="background:#F8FAFB;border-radius:12px;padding:1.2rem;margin-bottom:1rem;">'
                 f'<div style="font-weight:700;color:#011334;font-size:1rem;margin-bottom:8px;">Dados da Auditoria</div>'
-                f'<div style="font-size:0.8rem;color:#677185;margin-bottom:4px;">Empresa</div>'
-                f'<div style="font-size:0.85rem;color:#011334;margin-bottom:8px;">{company_name}</div>'
-                f'<div style="font-size:0.8rem;color:#677185;margin-bottom:4px;">CNPJ</div>'
-                f'<div style="font-size:0.85rem;color:#011334;margin-bottom:8px;">{cnpj}</div>'
                 f'<div style="font-size:0.8rem;color:#677185;margin-bottom:4px;">Período</div>'
                 f'<div style="font-size:0.85rem;color:#011334;margin-bottom:8px;">{periodo}</div>'
                 f'<div style="font-size:0.8rem;color:#677185;margin-bottom:4px;">Fluxo</div>'
@@ -726,6 +702,7 @@ def page_detalhes():
             all_checks = len(checks)
             violated = sum(1 for c in checks if not c.get("passed"))
             validated = sum(1 for c in checks if c.get("passed"))
+            doc_types = set([c["process_key"] for c in checks])
 
             tab1, tab2, tab3 = st.tabs([
                 f"Todas ({all_checks})",
@@ -739,8 +716,8 @@ def page_detalhes():
                 icon = "✅" if is_pass else "❌"
                 st.markdown(
                     f'<div class="{css_class}">'
-                    f'<div style="font-weight:600;font-size:0.9rem;color:#011334;">{icon} {check["name"]}</div>'
-                    f'<div style="font-size:0.8rem;color:#677185;margin-top:4px;">{check.get("message", "")}</div>'
+                    f'<div style="font-weight:600;font-size:0.9rem;color:#011334;">{icon} {check["title"]}</div>'
+                    f'<div style="font-size:0.8rem;color:#677185;margin-top:4px;">{check.get("description", "")}</div>'
                     f'</div>',
                     unsafe_allow_html=True
                 )
@@ -749,8 +726,10 @@ def page_detalhes():
                         st.json(check["details"])
 
             with tab1:
-                for c in checks:
-                    render_check_card(c)
+                for type in doc_types:
+                    with st.expander(f"{type}:"):
+                        [render_check_card(c) for c in checks if c["process_key"] == type]
+                        
             with tab2:
                 failed = [c for c in checks if not c.get("passed")]
                 if failed:
@@ -794,7 +773,7 @@ def page_detalhes():
             if batch.report:
                 try:
                     pdf_bytes = generate_report_pdf(
-                        company_name=company_name, cnpj=cnpj, periodo=periodo,
+                        periodo=periodo,
                         flow_type=batch.flow_type, checks=checks,
                         total_docs=len(batch.documents),
                     )
@@ -828,13 +807,6 @@ def page_upload():
             unsafe_allow_html=True
         )
 
-        companies = session.query(Company).filter(Company.is_active == True).order_by(Company.name).all()
-        company_options = {c.name: c.id for c in companies}
-
-        if not company_options:
-            st.warning("Cadastre uma empresa primeiro na aba 'Empresas'.")
-            return
-
         # Layout: Parâmetros | Upload area
         param_col, upload_col = st.columns([1, 2])
 
@@ -844,7 +816,23 @@ def page_upload():
                 '⚙️ Parâmetros da Auditoria</div>',
                 unsafe_allow_html=True
             )
-            selected_company = st.selectbox("🏢 Empresa", list(company_options.keys()))
+            now = datetime.now()
+            
+            # Começamos 3 meses no futuro
+            y, m = now.year, now.month
+            if m > 12: 
+                y += 1
+                m -= 12
+                
+            months = []
+            for _ in range(61):  # 3 meses futuro + mês atual + 60 meses passado
+                months.append(f"{m:02d}/{y}")
+                m -= 1
+                if m == 0:
+                    m = 12
+                    y -= 1
+            
+            selected_period = st.selectbox("📅 Período", months)
             flow_type = st.selectbox("📁 Fluxo", ["auditoria-opin", "recebimento", "parcelamento", "compensacao", "fgts"])
 
             # Aviso de validação
@@ -857,8 +845,27 @@ def page_upload():
             )
 
         with upload_col:
+            # Exibe arquivos que já estão neste lote, caso ele exista
+            existing_batch = session.query(DocumentBatch).filter(
+                DocumentBatch.periodo == selected_period,
+                DocumentBatch.flow_type == flow_type
+            ).first()
+
+            if existing_batch and existing_batch.documents:
+                st.markdown(f"**Arquivos já anexados neste lote (#{existing_batch.id})**")
+                for doc in list(existing_batch.documents):
+                    dc1, dc2 = st.columns([5, 1])
+                    with dc1:
+                        st.caption(f"📄 {doc.original_filename}")
+                    with dc2:
+                        if st.button("Excluir", key=f"del_upd_{doc.id}", use_container_width=True):
+                            session.delete(doc)
+                            session.commit()
+                            st.rerun()
+                st.divider()
+
             uploaded_files = st.file_uploader(
-                "Arraste os arquivos aqui ou selecione",
+                "Arraste os novos arquivos aqui ou selecione",
                 type=["pdf", "docx", "xlsx", "xlsm"],
                 accept_multiple_files=True,
                 help="Suporte: PDF, DOCX, XLSX e XLSM. Tamanho máximo: 50MB.",
@@ -884,15 +891,25 @@ def page_upload():
                 valid_count = sum(1 for f in uploaded_files if f.name.lower().endswith(".pdf"))
                 st.caption(f"{valid_count} arquivo(s) pronto(s)")
 
-                if st.button("🚀 Iniciar Auditoria", type="primary", use_container_width=True):
-                    company_id = company_options[selected_company]
+                if st.button("🚀 Iniciar Upload", type="primary", use_container_width=True):
                     storage = get_storage()
 
-                    batch = DocumentBatch(
-                        company_id=company_id, flow_type=flow_type,
-                        status=ProcessingStatus.PENDING,
-                    )
-                    session.add(batch)
+                    # Verifica se já existe um batch para este período e fluxo
+                    batch = session.query(DocumentBatch).filter(
+                        DocumentBatch.periodo == selected_period,
+                        DocumentBatch.flow_type == flow_type
+                    ).first()
+
+                    if batch:
+                        batch.status = ProcessingStatus.PENDING
+                        batch.error_message = None
+                    else:
+                        batch = DocumentBatch(
+                            periodo=selected_period, flow_type=flow_type,
+                            status=ProcessingStatus.PENDING,
+                        )
+                        session.add(batch)
+                    
                     session.flush()
 
                     progress = st.progress(0, text="Fazendo upload...")
@@ -901,7 +918,7 @@ def page_upload():
                     for i, file in enumerate(uploaded_files):
                         if detect_ext(f.name) not in SUPPORTED_EXTS:
                             continue
-                        blob_name = generate_blob_name(selected_company, file.name)
+                        blob_name = generate_blob_name(selected_period.replace("/", "-"), file.name)
                         file_bytes = file.read()
                         blob_path = storage.upload(file_bytes, blob_name)
                         doc = Document(
@@ -929,19 +946,18 @@ def page_processamento():
     try:
         st.markdown('<h2 style="color:#011334;">Pipeline de Processamento</h2>', unsafe_allow_html=True)
 
-        company_id, start, end, flow, status = render_filters(session, show_flow=True)
-        batches = query_batches(session, company_id, start, end, flow, status, limit=20)
+        period, flow, status = render_filters(session, show_flow=True)
+        batches = query_batches(session, period, flow, status, limit=20)
 
         if not batches:
             st.info("Nenhum batch encontrado.")
             return
 
         for batch in batches:
-            company_name = batch.company.name if batch.company else "—"
-            periodo = _extract_field(batch, "periodo_de_apuracao")
+            periodo = batch.periodo if batch.periodo else "—"
 
             with st.expander(
-                f"Batch #{batch.id} — {company_name} ({batch.flow_type}) — {periodo}",
+                f"Batch #{batch.id} — {periodo} ({batch.flow_type})",
                 expanded=(batch.status != ProcessingStatus.COMPLETED)
             ):
                 st.markdown(render_pipeline_steps(batch.status.value), unsafe_allow_html=True)
@@ -957,7 +973,7 @@ def page_processamento():
 
                 b1, b2 = st.columns(2)
                 with b1:
-                    if batch.status in (ProcessingStatus.PENDING, ProcessingStatus.FAILED):
+                    if batch.status in (ProcessingStatus.PENDING, ProcessingStatus.FAILED, ProcessingStatus.COMPLETED):
                         if st.button("▶ Executar pipeline", key=f"run_{batch.id}", type="primary"):
                             status_container = st.status("Iniciando pipeline...", expanded=True)
                             try:
@@ -1001,12 +1017,10 @@ def page_relatorios():
     try:
         st.markdown('<h2 style="color:#011334;">Relatórios</h2>', unsafe_allow_html=True)
 
-        company_id, start, end, flow, status = render_filters(session, show_flow=True)
+        period, flow, status = render_filters(session, show_flow=True)
 
         q = session.query(ValidationReport).join(DocumentBatch)
-        if company_id: q = q.filter(DocumentBatch.company_id == company_id)
-        if start: q = q.filter(DocumentBatch.created_at >= start)
-        if end: q = q.filter(DocumentBatch.created_at <= end)
+        if period: q = q.filter(DocumentBatch.periodo == period)
         if flow: q = q.filter(DocumentBatch.flow_type == flow)
 
         reports = q.order_by(ValidationReport.created_at.desc()).limit(20).all()
@@ -1017,10 +1031,10 @@ def page_relatorios():
 
         for report in reports:
             batch = report.batch
-            company_name = batch.company.name if batch and batch.company else "—"
+            periodo = batch.periodo if batch and batch.periodo else "—"
             score = round(report.passed / report.total * 100) if report.total else 0
 
-            with st.expander(f"Batch #{report.batch_id} — {company_name} — {score}% aprovação"):
+            with st.expander(f"Batch #{report.batch_id} — {periodo} — {score}% aprovação"):
                 cols = st.columns(3)
                 with cols[0]:
                     st.markdown(render_metric_v3("Aprovados", str(report.passed), icon="✅"), unsafe_allow_html=True)
@@ -1031,7 +1045,7 @@ def page_relatorios():
 
                 if report.checks:
                     for c in report.checks:
-                        st.markdown(render_check_result(c["name"], c["passed"], c["message"]), unsafe_allow_html=True)
+                        st.markdown(render_check_result(c["name"], c["passed"], c["message"], c["process_key"]), unsafe_allow_html=True)
 
                 dl1, dl2 = st.columns(2)
                 with dl1:
@@ -1040,10 +1054,8 @@ def page_relatorios():
                         mime="application/json", key=f"rpt_{report.id}")
                 with dl2:
                     try:
-                        cnpj = _extract_field(batch, "cnpj") if batch else ""
-                        periodo = _extract_field(batch, "periodo_de_apuracao") if batch else ""
                         pdf = generate_report_pdf(
-                            company_name=company_name, cnpj=cnpj, periodo=periodo,
+                            periodo=periodo,
                             flow_type=batch.flow_type if batch else "",
                             checks=report.checks or [], total_docs=len(batch.documents) if batch else 0)
                         st.download_button("📥 PDF", data=pdf, file_name=f"rel_{report.batch_id}.pdf",
