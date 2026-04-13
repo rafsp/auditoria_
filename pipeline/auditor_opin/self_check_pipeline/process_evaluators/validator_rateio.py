@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-from pipeline.evaluations_opin.evaluation_contracts import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import (
     CheckResult,
     NumericTolerance,
     ProcessDocument,
@@ -13,13 +13,13 @@ from pipeline.evaluations_opin.evaluation_contracts import (
     SeverityLevel,
     build_process_evaluation_result,
 )
-from pipeline.evaluations_opin.process_evaluators.base_validador import BaseValidador
-from pipeline.evaluations_opin.utils.math_checks import (
+from pipeline.auditor_opin.self_check_pipeline.process_evaluators.base_validador import BaseValidador
+from pipeline.auditor_opin.self_check_pipeline.utils.math_checks import (
     coerce_float,
     safe_sum,
     within_tolerance,
 )
-from pipeline.evaluations_opin.utils.selectors import (
+from pipeline.auditor_opin.self_check_pipeline.utils.selectors import (
     get_dict,
     get_list,
     get_metadados,

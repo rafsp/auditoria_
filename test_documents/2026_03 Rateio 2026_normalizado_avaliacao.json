@@ -1,16 +1,16 @@
 {
   "process_key": "rateio",
   "schema_file": "SCHEMA_teste_rateio_v2.json",
-  "passed": true,
+  "passed": false,
   "summary": {
     "total_checks": 51,
-    "passed_checks": 51,
-    "failed_checks": 0,
-    "success_rate": 1.0,
-    "max_severity": null,
+    "passed_checks": 50,
+    "failed_checks": 1,
+    "success_rate": 0.9803921568627451,
+    "max_severity": "medio",
     "counts_by_severity": {
       "baixo": 0,
-      "medio": 0,
+      "medio": 1,
       "alto": 0
     }
   },
@@ -122,9 +122,9 @@
       "severity": "baixo",
       "passed": true,
       "title": "Participantes de QUANTUM presentes",
-      "description": "Foram identificados 66 participante(s) em QUANTUM.",
+      "description": "Foram identificados 67 participante(s) em QUANTUM.",
       "evidence": {
-        "participant_count": 66
+        "participant_count": 67
       },
       "metrics": {},
       "tags": [],
@@ -134,21 +134,21 @@
     {
       "check_id": "rateio.quantum.participant_count_consistente",
       "process_key": "rateio",
-      "severity": "baixo",
-      "passed": true,
+      "severity": "medio",
+      "passed": false,
       "title": "Quantidade de participantes em QUANTUM consistente com metadados",
-      "description": "A quantidade de participantes em QUANTUM é consistente com metadados.total_participantes.",
+      "description": "A quantidade de participantes em QUANTUM diverge de metadados.total_participantes.",
       "evidence": {
         "metadados.total_participantes": 66.0,
-        "quantum.participant_count": 66
+        "quantum.participant_count": 67
       },
       "metrics": {
         "expected": 66.0,
-        "observed": 66.0,
-        "difference": 0.0,
-        "abs_difference": 0.0,
-        "relative_difference": 0.0,
-        "passed": true,
+        "observed": 67.0,
+        "difference": 1.0,
+        "abs_difference": 1.0,
+        "relative_difference": 0.015151515151515152,
+        "passed": false,
         "abs_tol": 0.01,
         "rel_tol": 1e-06
       },
@@ -197,15 +197,15 @@
           "identificador": "CENÁRIO 02-2026",
           "base_referencia": "dez/25",
           "total_patrimonio": 108555223753.7286,
-          "total_proporcionalidade": 1
+          "total_proporcionalidade": 0.9999999999999998
         }
       },
       "metrics": {
         "expected": 1.0,
-        "observed": 1.0,
-        "difference": 0.0,
-        "abs_difference": 0.0,
-        "relative_difference": 0.0,
+        "observed": 0.9999999999999998,
+        "difference": -2.220446049250313e-16,
+        "abs_difference": 2.220446049250313e-16,
+        "relative_difference": 2.220446049250313e-16,
         "passed": true,
         "abs_tol": 0.01,
         "rel_tol": 1e-06
@@ -924,7 +924,7 @@
   "metadata": {
     "evaluator": "ValidadorRateio",
     "month_count": 3,
-    "quantum_participant_count": 66,
+    "quantum_participant_count": 67,
     "quantum_scenario_count": 2,
     "oidf_participant_count": 66
   },

@@ -18,8 +18,8 @@ from pipeline.ocr_content_understanding import ocr_pdf
 # from pipeline.classifier import classify_document
 from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
-from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional, posicional_para_markdown
-from pipeline.auditor_opin.process_classifier import ProcessClassifier
+from pipeline.auditor_opin.processing_pipeline.sheet_preprocessor import extrair_posicional, posicional_para_markdown
+from pipeline.auditor_opin.processing_pipeline.process_classifier import ProcessClassifier
 
 logger = logging.getLogger(__name__)
 

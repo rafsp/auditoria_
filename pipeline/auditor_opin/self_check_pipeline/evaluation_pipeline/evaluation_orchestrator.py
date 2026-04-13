@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from pipeline.evaluations_opin.evaluation_contracts import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_pipeline.evaluation_contracts import (
     CheckResult,
     NumericTolerance,
     ProcessDocument,
@@ -14,8 +14,8 @@ from pipeline.evaluations_opin.evaluation_contracts import (
     build_process_document,
     build_process_evaluation_result,
 )
-from pipeline.evaluations_opin.process_evaluators.validator_medicao import ValidadorMedicao
-from pipeline.evaluations_opin.process_evaluators.validator_rateio import ValidadorRateio
+from pipeline.auditor_opin.self_check_pipeline.evaluation_pipeline.process_evaluators.validator_medicao import ValidadorMedicao
+from pipeline.auditor_opin.self_check_pipeline.evaluation_pipeline.process_evaluators.validator_rateio import ValidadorRateio
 
 
 # ---------------------------------------------------------------------------

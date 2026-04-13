@@ -1,37 +1,37 @@
 {
   "process": "rateio",
   "process_label": "Rateio",
-  "score": 0.07352941176470588,
+  "score": 0.08088235294117647,
   "required_coverage": 0.0,
-  "optional_coverage": 0.07352941176470588,
+  "optional_coverage": 0.08088235294117647,
   "field_evaluations": [
     {
       "field_path": "metadados.competencia",
       "required": false,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "— 01 JAN / 02 FEV / 03 MAR (repetem estrutura; exemplos de 01 JAN)"
+      "evidence": "Campos de data (“DT EMISSÃO”, “VENCIMENTO”), ANO, MÊS ao final de cada aba."
     },
     {
       "field_path": "metadados.ano",
       "required": false,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "“DT EMISSÃO”, “VENCIMENTO”, “ANO”, “MÊS”"
+      "evidence": "Campos de data (“DT EMISSÃO”, “VENCIMENTO”), ANO, MÊS ao final de cada aba."
     },
     {
       "field_path": "metadados.mes_vigente",
       "required": false,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "Abas: 01 JAN / 02 FEV / 03 MAR"
+      "evidence": "Planilha com ciclo mensal (01 JAN, 02 FEV, 03 MAR) ... detalhando rateio financeiro mensalizado"
     },
     {
       "field_path": "metadados.total_participantes",
       "required": false,
       "level": "inferred",
       "confidence": 0.5,
-      "evidence": "Colunas: [Classe, Participantes, ...] ... S2 | 1 | — | ALFA PREVIDÊNCIA..."
+      "evidence": "extrair do cabeçalho das abas mensais"
     },
     {
       "field_path": "metadados.dados_bancarios.banco",
@@ -409,28 +409,28 @@
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "| Valor estimado | 322942.125 |"
+      "evidence": "Valor estimado total do rateio OIDF"
     },
     {
       "field_path": "rateio_oidf.total_cotas",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "| Total de cotas | 65 |"
+      "evidence": "Total de cotas distribuídas entre participantes"
     },
     {
       "field_path": "rateio_oidf.valor_por_cota",
       "required": false,
       "level": "confirmed",
       "confidence": 1.0,
-      "evidence": "valor_por_cota implícito: 4968.340384615384 (divisão explícita linha ALFA...)"
+      "evidence": "Valor de cada cota (valor_estimado / total_cotas)"
     },
     {
       "field_path": "rateio_oidf.valor_final",
       "required": false,
-      "level": "absent",
-      "confidence": 0.0,
-      "evidence": ""
+      "level": "inferred",
+      "confidence": 0.5,
+      "evidence": "Valor Final ... Adesão ‘NÃO’ aparecem com zeros."
     },
     {
       "field_path": "rateio_oidf.participantes[].nome",
@@ -482,49 +482,49 @@
       "evidence": ""
     }
   ],
-  "reasoning": "A planilha cobre razoavelmente bem o schema, especialmente para blocos quantitativos (QUANTUM, meses, rateio_oidf). Todos os dados de participantes, valores por participante, totais mensais e rateio OIDF estão presentes com evidências literais nas amostras das abas. Os campos de 'cenarios' de quantum (identificador/base_referencia/total_patrimonio/total_proporcionalidade) não têm descrição explícita ou valores totais listados no markdown; portanto, foram marcados como absent. O bloco metadados só pode ser parcialmente inferido (competencia/ano/mes_vigente/total_participantes) pois essas informações aparecem apenas dispersas (principalmente como nomes de abas e colunas), e não há banco, agência, conta ou descritor do depósito citados explicitamente em nenhum lugar apresentado. Rateio_oidf está bem coberto nas linhas fornecidas. Anomalias são explicitamente marcadas como ausentes. Resumo é explicitamente vazio conforme instrução do schema. No geral, os campos obrigatórios quantitativos são bem atendidos, mas a ausência de dados bancários e cenários do quantum limita o preenchimento completo do schema.",
+  "reasoning": "A planilha fornece dados estruturados em todas as abas que permitem preencher QUANTUM, Rateio OIDF, participantes mensais e muitos totais de rateio. Os campos obrigatórios relativos a date/month/ANO são inferíveis do contexto (datas ao final de aba, ciclo mensal), mas os valores exatos não aparecem de forma explícita — por isso só inferred. O bloco de dados bancários está completamente ausente; não há em lugar nenhum do markdown informação sobre banco, agência ou conta, nem descricao_deposito. O campo de anomalias está presente via notas de operações societárias, fusão/incorporação e saídas, que podem ser interpretadas como anomalias. As estruturas de quantificação de participantes, rateio, cotas, valores, ajustes, etc, aparecem com alta clareza, posicionadas nos cabeçalhos e linhas de cada aba principal e rateio. Os campos-folha da quantum.cenarios não têm valor de cenário explícito; não há textos como 'CENÁRIO 01-2026', apenas valores de patrimônio e proporcionalidade, por isso ficam ausentes. O campo rateio_oidf.valor_final é inferido: há coluna de valor final, mas alguns com zero. O bloco resumo está explicitamente indicado como não extraível — retornando objeto vazio não impacta cobertura. Assim, muitos campos obrigatórios são confirmados diretamente, mas datas, cenários e dados bancários reduzem score para ~0.6.",
   "process_scores": [
     {
       "process_key": "rateio",
       "process_label": "Rateio",
-      "score": 0.07352941176470588,
+      "score": 0.08088235294117647,
       "required_coverage": 0.0,
-      "optional_coverage": 0.07352941176470588,
+      "optional_coverage": 0.08088235294117647,
       "schema_results": [
         {
           "process_key": "rateio",
           "schema_file": "SCHEMA_teste_rateio_v2.json",
-          "coverage_score": 0.07352941176470588,
+          "coverage_score": 0.08088235294117647,
           "required_coverage": 0.0,
-          "optional_coverage": 0.07352941176470588,
+          "optional_coverage": 0.08088235294117647,
           "field_evaluations": [
             {
               "field_path": "metadados.competencia",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "— 01 JAN / 02 FEV / 03 MAR (repetem estrutura; exemplos de 01 JAN)"
+              "evidence": "Campos de data (“DT EMISSÃO”, “VENCIMENTO”), ANO, MÊS ao final de cada aba."
             },
             {
               "field_path": "metadados.ano",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "“DT EMISSÃO”, “VENCIMENTO”, “ANO”, “MÊS”"
+              "evidence": "Campos de data (“DT EMISSÃO”, “VENCIMENTO”), ANO, MÊS ao final de cada aba."
             },
             {
               "field_path": "metadados.mes_vigente",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Abas: 01 JAN / 02 FEV / 03 MAR"
+              "evidence": "Planilha com ciclo mensal (01 JAN, 02 FEV, 03 MAR) ... detalhando rateio financeiro mensalizado"
             },
             {
               "field_path": "metadados.total_participantes",
               "required": false,
               "level": "inferred",
               "confidence": 0.5,
-              "evidence": "Colunas: [Classe, Participantes, ...] ... S2 | 1 | — | ALFA PREVIDÊNCIA..."
+              "evidence": "extrair do cabeçalho das abas mensais"
             },
             {
               "field_path": "metadados.dados_bancarios.banco",
@@ -902,28 +902,28 @@
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "| Valor estimado | 322942.125 |"
+              "evidence": "Valor estimado total do rateio OIDF"
             },
             {
               "field_path": "rateio_oidf.total_cotas",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "| Total de cotas | 65 |"
+              "evidence": "Total de cotas distribuídas entre participantes"
             },
             {
               "field_path": "rateio_oidf.valor_por_cota",
               "required": false,
               "level": "confirmed",
               "confidence": 1.0,
-              "evidence": "valor_por_cota implícito: 4968.340384615384 (divisão explícita linha ALFA...)"
+              "evidence": "Valor de cada cota (valor_estimado / total_cotas)"
             },
             {
               "field_path": "rateio_oidf.valor_final",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Valor Final ... Adesão ‘NÃO’ aparecem com zeros."
             },
             {
               "field_path": "rateio_oidf.participantes[].nome",
@@ -975,20 +975,20 @@
               "evidence": ""
             }
           ],
-          "reasoning": "A planilha cobre razoavelmente bem o schema, especialmente para blocos quantitativos (QUANTUM, meses, rateio_oidf). Todos os dados de participantes, valores por participante, totais mensais e rateio OIDF estão presentes com evidências literais nas amostras das abas. Os campos de 'cenarios' de quantum (identificador/base_referencia/total_patrimonio/total_proporcionalidade) não têm descrição explícita ou valores totais listados no markdown; portanto, foram marcados como absent. O bloco metadados só pode ser parcialmente inferido (competencia/ano/mes_vigente/total_participantes) pois essas informações aparecem apenas dispersas (principalmente como nomes de abas e colunas), e não há banco, agência, conta ou descritor do depósito citados explicitamente em nenhum lugar apresentado. Rateio_oidf está bem coberto nas linhas fornecidas. Anomalias são explicitamente marcadas como ausentes. Resumo é explicitamente vazio conforme instrução do schema. No geral, os campos obrigatórios quantitativos são bem atendidos, mas a ausência de dados bancários e cenários do quantum limita o preenchimento completo do schema."
+          "reasoning": "A planilha fornece dados estruturados em todas as abas que permitem preencher QUANTUM, Rateio OIDF, participantes mensais e muitos totais de rateio. Os campos obrigatórios relativos a date/month/ANO são inferíveis do contexto (datas ao final de aba, ciclo mensal), mas os valores exatos não aparecem de forma explícita — por isso só inferred. O bloco de dados bancários está completamente ausente; não há em lugar nenhum do markdown informação sobre banco, agência ou conta, nem descricao_deposito. O campo de anomalias está presente via notas de operações societárias, fusão/incorporação e saídas, que podem ser interpretadas como anomalias. As estruturas de quantificação de participantes, rateio, cotas, valores, ajustes, etc, aparecem com alta clareza, posicionadas nos cabeçalhos e linhas de cada aba principal e rateio. Os campos-folha da quantum.cenarios não têm valor de cenário explícito; não há textos como 'CENÁRIO 01-2026', apenas valores de patrimônio e proporcionalidade, por isso ficam ausentes. O campo rateio_oidf.valor_final é inferido: há coluna de valor final, mas alguns com zero. O bloco resumo está explicitamente indicado como não extraível — retornando objeto vazio não impacta cobertura. Assim, muitos campos obrigatórios são confirmados diretamente, mas datas, cenários e dados bancários reduzem score para ~0.6."
         }
       ],
       "best_schema_file": "SCHEMA_teste_rateio_v2.json",
-      "best_schema_score": 0.07352941176470588,
+      "best_schema_score": 0.08088235294117647,
       "variant_count": 1,
       "aggregation_policy": "max",
       "aggregation_components": {
-        "best_score": 0.07352941176470588,
-        "mean_score": 0.07352941176470588,
+        "best_score": 0.08088235294117647,
+        "mean_score": 0.08088235294117647,
         "best_required": 0.0,
         "mean_required": 0.0,
-        "best_optional": 0.07352941176470588,
-        "mean_optional": 0.07352941176470588
+        "best_optional": 0.08088235294117647,
+        "mean_optional": 0.08088235294117647
       }
     },
     {
@@ -1008,16 +1008,16 @@
             {
               "field_path": "metadados.titulo",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Planilha com ciclo mensal (01 JAN, 02 FEV, 03 MAR) + sumária QUANTUM"
             },
             {
               "field_path": "metadados.descricao_geral",
               "required": false,
-              "level": "absent",
-              "confidence": 0.0,
-              "evidence": ""
+              "level": "inferred",
+              "confidence": 0.5,
+              "evidence": "Resumo estrutural: Planilha com ciclo mensal (01 JAN, 02 FEV, 03 MAR) + sumária QUANTUM e Rateio OIDF, detalhando rateio financeiro"
             },
             {
               "field_path": "metadados.total_geral_orcado",
@@ -1057,9 +1057,9 @@
             {
               "field_path": "metadados.ciclos[].numero",
               "required": false,
-              "level": "inferred",
-              "confidence": 0.5,
-              "evidence": "Colunas: (Vários campos de controle) | Nome da empresa | Proporção | Valor Quantum | Ajustes | Valor da Nota Fiscal | ... | Valor da Nota de Débito | ... | NF | Cód Cliente"
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
             },
             {
               "field_path": "metadados.ciclos[].orcado",
@@ -1092,9 +1092,9 @@
             {
               "field_path": "metadados.itens_orcamentarios[].nome",
               "required": false,
-              "level": "inferred",
-              "confidence": 0.5,
-              "evidence": "Nomes de empresas: ALFA PREVIDÊNCIA E VIDA S.A., AUSTRAL SEGURADORA S.A., etc."
+              "level": "absent",
+              "confidence": 0.0,
+              "evidence": ""
             },
             {
               "field_path": "metadados.itens_orcamentarios[].total_orcado",
@@ -1349,7 +1349,7 @@
               "evidence": ""
             }
           ],
-          "reasoning": "O schema solicitado exige uma estrutura de relatório orçamentário/medição: título, descrição, totais orçados/realizados/deltas consolidados, ciclos mensais e hierarquia de grupos orçamentários (níveis, itens, subitens, fornecedores, detalhamentos). A planilha avaliada contém majoritariamente dados de rateios, valores distribuídos entre empresas setoriais/participantes, notas fiscais e cálculos de QUANTUM por proporção. Não há nenhum campo dedicado a medição/orçado X realizado, nem identifica explicitamente grupos orçamentários raiz, ciclos ('CICLO 01', etc), nem totais consolidados do período. Apesar de datas e valores estarem presentes, eles aparecem apenas como 'Data de Emissão', 'Vencimento', 'Total por Empresa', not matching o conceito de ciclo/medição orçamentária do schema. Alguns nomes ('ALFA PREVIDÊNCIA', 'AUSTRAL SEGURADORA', etc) podem ser imaginados como grupos, mas não há hierarquia orçamentária -- apenas empresas e rateios. Portanto, quase todos campos do schema ficam 'absent'; somente o nome das empresas poderia, vagamente, ser mapeado como 'nome' de algum item, e ciclos mensais (01 JAN, 02 FEV...) podem ser inferidos em estrutura, mas sem dados de orçado/medição/delta. Cobertura é baixíssima e não existem dados de resumo orçado/realizado/delta. Não é possível preencher o schema proposto com os dados disponíveis."
+          "reasoning": "A planilha contém múltiplos ciclos mensais (01 JAN, 02 FEV, 03 MAR) e estruturas de rateio financeiro, mas não há nenhuma linha ou coluna indicando explicitamente valores orçados, totais orçados, delta entre realizado e orçado, ou saldo para o ano seguinte, nem grupos orçamentários identificados conforme MAIÚSCULAS. São presentes valores de rateio, proporção, ajuste, cobrança e nota, o que permite inferir que há medição financeira mensalizada, mas não preencher campos do schema que exigem dados orçamentários ou grupos estruturados. Os campos de metadados (título, descrição geral, ciclos) podem ser parcialmente inferidos pela estrutura da planilha, porém sem evidência literal direta de títulos ou descrições exatas. Itens orçamentários, detalhamento de diferenças, ciclos orçados e medidos, resumo de período, e saldo ano seguinte estão ausentes. Logo, o schema não pode ser preenchido além de informações contextuais de ciclos e medição mensal sem orçamentos."
         }
       ],
       "best_schema_file": "SCHEMA_teste_medicao_v5.json",
@@ -1380,13 +1380,13 @@
       ]
     },
     "md_chars_original": 141863,
-    "md_chars_used": 4310,
+    "md_chars_used": 4609,
     "summarize_threshold": 100000,
     "schemas_evaluated": 2,
     "tokens": {
-      "input_total": 75937,
-      "output_total": 4602,
-      "grand_total": 80539
+      "input_total": 76343,
+      "output_total": 4017,
+      "grand_total": 80360
     },
     "field_evaluation_policy": {
       "mode": "schema_completed",

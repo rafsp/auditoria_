@@ -24,7 +24,7 @@
         "identificador": "CENÁRIO 02-2026",
         "base_referencia": "dez/25",
         "total_patrimonio": 108555223753.7286,
-        "total_proporcionalidade": 1
+        "total_proporcionalidade": 0.9999999999999998
       }
     ],
     "participantes": [
@@ -790,7 +790,7 @@
         "numero_saida": null,
         "nome": "TRADITIO COMPANHIA DE SEGUROS",
         "cenario_1": {
-          "patrimonio_liquido": 7060122521.53,
+          "patrimonio_liquido": 7060122521.529999,
           "proporcionalidade": 0.06313231579079531
         },
         "cenario_2": {
@@ -950,6 +950,20 @@
         "cenario_2": {
           "patrimonio_liquido": 255798006,
           "proporcionalidade": 0.0023563859679411694
+        }
+      },
+      {
+        "classe": null,
+        "numero": null,
+        "numero_saida": null,
+        "nome": "TOTAL",
+        "cenario_1": {
+          "patrimonio_liquido": 111830564633.8949,
+          "proporcionalidade": 1.0000000000000004
+        },
+        "cenario_2": {
+          "patrimonio_liquido": 108555223753.7286,
+          "proporcionalidade": 1
         }
       }
     ]
@@ -5077,8 +5091,8 @@
           },
           "nota_debito": {
             "valor_base": 6540.838135381438,
-            "ajustes_entrantes": 0,
-            "ajustes": 160.83,
+            "ajustes_entrantes": 160.83,
+            "ajustes": 0,
             "valor_final": 6701.668135381438,
             "numero_nd": "ND5580",
             "cod_cliente": "767",
@@ -5287,8 +5301,8 @@
           },
           "nota_debito": {
             "valor_base": 145879.91108991954,
-            "ajustes_entrantes": 0,
-            "ajustes": 10343.92,
+            "ajustes_entrantes": 10343.92,
+            "ajustes": 0,
             "valor_final": 156223.83108991955,
             "numero_nd": "ND5587",
             "cod_cliente": "782",
@@ -5437,8 +5451,8 @@
           },
           "nota_debito": {
             "valor_base": 268112.6468457627,
-            "ajustes_entrantes": 0,
-            "ajustes": 2152.95,
+            "ajustes_entrantes": 2152.95,
+            "ajustes": 0,
             "valor_final": 270265.5968457627,
             "numero_nd": "ND5592",
             "cod_cliente": "987",
@@ -5617,8 +5631,8 @@
           },
           "nota_debito": {
             "valor_base": 21.0613592922971,
-            "ajustes_entrantes": 0,
-            "ajustes": 3.04,
+            "ajustes_entrantes": 3.04,
+            "ajustes": 0,
             "valor_final": 24.1013592922971,
             "numero_nd": "ND5598",
             "cod_cliente": "787",
@@ -5647,8 +5661,8 @@
           },
           "nota_debito": {
             "valor_base": 4161.145583637733,
-            "ajustes_entrantes": 0,
-            "ajustes": 541.8100000000001,
+            "ajustes_entrantes": 541.8100000000001,
+            "ajustes": 0,
             "valor_final": 4702.955583637733,
             "numero_nd": "ND5599",
             "cod_cliente": "834",
@@ -5677,8 +5691,8 @@
           },
           "nota_debito": {
             "valor_base": 149785.17756140506,
-            "ajustes_entrantes": 0,
-            "ajustes": 10272.66,
+            "ajustes_entrantes": 10272.66,
+            "ajustes": 0,
             "valor_final": 160057.83756140506,
             "numero_nd": "ND5600",
             "cod_cliente": "836",
@@ -5797,8 +5811,8 @@
           },
           "nota_debito": {
             "valor_base": 1839.1316142087044,
-            "ajustes_entrantes": 0,
-            "ajustes": 44.46,
+            "ajustes_entrantes": 44.46,
+            "ajustes": 0,
             "valor_final": 1883.5916142087044,
             "numero_nd": "ND5604",
             "cod_cliente": "950",
@@ -5853,7 +5867,7 @@
             "irrf": 528.7952187635252,
             "pcc": 1639.2651781669283,
             "liquido": 33084.95418730457,
-            "referencia_arquivo": "26_03_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE"
+            "referencia_arquivo": "26_03_ITAU VIDA E PREVIDÊNCIA S.A._NFE"
           },
           "nota_debito": {
             "valor_base": 116607.21683851317,
@@ -5866,8 +5880,8 @@
             "multa_juros_devidos": 0,
             "valor_total": 116607.21683851317,
             "valor_por_extenso": "Cento e dezesseis mil seiscentos e sete reais e vinte e dois centavos",
-            "referencia_nfe": "26_03_ITAÚ VIDA E PREVIDÊNCIA S.A._NFE",
-            "referencia_nd": "26_03_ITAÚ VIDA E PREVIDÊNCIA S.A._ND_"
+            "referencia_nfe": "26_03_ITAU VIDA E PREVIDÊNCIA S.A._NFE",
+            "referencia_nd": "26_03_ITAU VIDA E PREVIDÊNCIA S.A._ND_"
           }
         },
         {
@@ -6007,8 +6021,8 @@
           },
           "nota_debito": {
             "valor_base": 78420.70366004748,
-            "ajustes_entrantes": 0,
-            "ajustes": 4850.24,
+            "ajustes_entrantes": 4850.24,
+            "ajustes": 0,
             "valor_final": 83270.94366004749,
             "numero_nd": "ND5611",
             "cod_cliente": "966",
@@ -6217,8 +6231,8 @@
           },
           "nota_debito": {
             "valor_base": 175729.07089992712,
-            "ajustes_entrantes": 0,
-            "ajustes": 6074.56,
+            "ajustes_entrantes": 6074.56,
+            "ajustes": 0,
             "valor_final": 181803.6308999271,
             "numero_nd": "ND5618",
             "cod_cliente": "985",
@@ -6247,13 +6261,13 @@
           },
           "nota_debito": {
             "valor_base": 11131.037136208417,
-            "ajustes_entrantes": 0,
-            "ajustes": 327.6,
+            "ajustes_entrantes": 327.6,
+            "ajustes": 0,
             "valor_final": 11458.637136208417,
             "numero_nd": "ND5619",
             "cod_cliente": "986",
-            "devido_no_mes": 11131.037136208417,
-            "multa_juros_devidos": 327.6,
+            "devido_no_mes": 11458.637136208417,
+            "multa_juros_devidos": 0,
             "valor_total": 11458.637136208417,
             "valor_por_extenso": "Onze mil quatrocentos e cinquenta e oito reais e sessenta e quatro centavos",
             "referencia_nfe": "26_03_PORTO SEGURO VIDA E PREVIDÊNCIA S.A._NFE",
@@ -6522,8 +6536,8 @@
             "valor_final": 45982.35497860487,
             "numero_nd": "ND5628",
             "cod_cliente": "1018",
-            "devido_no_mes": 40761.46497860487,
-            "multa_juros_devidos": 5220.889999999999,
+            "devido_no_mes": 45982.35497860487,
+            "multa_juros_devidos": 0,
             "valor_total": 45982.35497860487,
             "valor_por_extenso": "Quarenta e cinco mil novecentos e oitenta e dois reais e trinta e cinco centavos",
             "referencia_nfe": "26_03_SUL AMÉRICA SEGUROS DE PESSOAS E PREVIDÊNCIA S.A._NFE",
@@ -6612,8 +6626,8 @@
             "valor_final": 178824.04357634173,
             "numero_nd": "ND5631",
             "cod_cliente": "1027",
-            "devido_no_mes": 177732.03357634172,
-            "multa_juros_devidos": 1092.01,
+            "devido_no_mes": 178824.04357634173,
+            "multa_juros_devidos": 0,
             "valor_total": 178824.04357634173,
             "valor_por_extenso": "Cento e setenta e oito mil oitocentos e vinte e quatro reais e quatro centavos",
             "referencia_nfe": "26_03_TRADITIO COMPANHIA DE SEGUROS_NFE",
@@ -6672,8 +6686,8 @@
             "valor_final": 9132.384477754418,
             "numero_nd": "ND5633",
             "cod_cliente": "1040",
-            "devido_no_mes": 7466.074477754419,
-            "multa_juros_devidos": 1666.3100000000002,
+            "devido_no_mes": 9132.384477754418,
+            "multa_juros_devidos": 0,
             "valor_total": 9132.384477754418,
             "valor_por_extenso": "Nove mil cento e trinta e dois reais e trinta e oito centavos",
             "referencia_nfe": "26_03_XP VIDA E PREVIDÊNCIA S.A._NFE",
@@ -6732,8 +6746,8 @@
             "valor_final": 9657.90036336649,
             "numero_nd": "ND5635",
             "cod_cliente": "1256",
-            "devido_no_mes": 9175.88036336649,
-            "multa_juros_devidos": 482.02,
+            "devido_no_mes": 9657.90036336649,
+            "multa_juros_devidos": 0,
             "valor_total": 9657.90036336649,
             "valor_por_extenso": "Nove mil seiscentos e cinquenta e sete reais e noventa centavos",
             "referencia_nfe": "26_03_XS4 CAPITALIZAÇÃO S.A._NFE",
@@ -6882,8 +6896,8 @@
             "valor_final": 60632.122343562776,
             "numero_nd": "ND5640",
             "cod_cliente": "1047",
-            "devido_no_mes": 59020.42234356278,
-            "multa_juros_devidos": 1611.7,
+            "devido_no_mes": 60632.122343562776,
+            "multa_juros_devidos": 0,
             "valor_total": 60632.122343562776,
             "valor_por_extenso": "Sessenta mil seiscentos e trinta e dois reais e doze centavos",
             "referencia_nfe": "26_03_ZURICH MINAS BRASIL SEGUROS S.A._NFE",

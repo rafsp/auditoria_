@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Iterable, Mapping
 
-from pipeline.evaluations_opin.evaluation_contracts import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import (
     CheckResult,
     SeverityLevel,
 )

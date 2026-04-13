@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-from pipeline.evaluations_opin.evaluation_contracts import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import (
     CheckResult,
     NumericTolerance,
     ProcessDocument,
@@ -12,14 +12,14 @@ from pipeline.evaluations_opin.evaluation_contracts import (
     SeverityLevel,
     build_process_evaluation_result,
 )
-from pipeline.evaluations_opin.process_evaluators.base_validador import BaseValidador
-from pipeline.evaluations_opin.utils.math_checks import (
+from pipeline.auditor_opin.self_check_pipeline.process_evaluators.base_validador import BaseValidador
+from pipeline.auditor_opin.self_check_pipeline.utils.math_checks import (
     build_numeric_metrics,
     coerce_float,
     safe_sum,
     within_tolerance,
 )
-from pipeline.evaluations_opin.utils.selectors import (
+from pipeline.auditor_opin.self_check_pipeline.utils.selectors import (
     get_dict,
     get_list,
     get_medicao_ciclos,
@@ -28,7 +28,7 @@ from pipeline.evaluations_opin.utils.selectors import (
     get_number,
     get_str,
 )
-from pipeline.evaluations_opin.utils.tree_ops import (
+from pipeline.auditor_opin.self_check_pipeline.utils.tree_ops import (
     TreeNode,
     count_tree_nodes,
     get_child_count,
@@ -38,6 +38,7 @@ from pipeline.evaluations_opin.utils.tree_ops import (
     get_node_resumo_periodo_value,
     get_nodes_by_level,
     iter_tree_nodes,
+    sum_children_cycle_field,
     sum_children_numeric,
     sum_children_resumo_periodo,
 )
@@ -112,6 +113,8 @@ class ValidadorMedicao(BaseValidador):
         checks.extend(self._check_ciclos(doc))
         checks.extend(self._check_tree_integrity(doc))
         checks.extend(self._check_tree_numeric_consistency(doc))
+        checks.extend(self._check_tree_cycle_children_consistency(doc))
+        checks.extend(self._check_tree_ytd_consistency(doc))
 
         result.extend_checks(checks)
 
@@ -724,6 +727,143 @@ class ValidadorMedicao(BaseValidador):
                     },
                 )
             )
+
+        return checks
+
+    # ---------------------------------------------------------------------
+    # 6) Coerência por ciclo entre pai e filhos
+    # ---------------------------------------------------------------------
+
+    def _check_tree_cycle_children_consistency(self, doc: ProcessDocument) -> list[CheckResult]:
+        """
+        Para cada nó com filhos, verifica que cada ciclo do nó pai ≈ soma do mesmo
+        ciclo nos filhos diretos. Cobre os campos: orcado, medicao, delta.
+        """
+        checks: list[CheckResult] = []
+
+        for node in iter_tree_nodes(doc):
+            if get_child_count(node) == 0:
+                continue
+
+            for cycle in get_node_cycles(node):
+                cycle_num = cycle.get("numero")
+                if cycle_num is None:
+                    continue
+
+                cycle_label = str(cycle_num).strip()
+
+                for field_name, severity in [
+                    ("orcado", SeverityLevel.MEDIO),
+                    ("medicao", SeverityLevel.MEDIO),
+                    ("delta", SeverityLevel.BAIXO),
+                ]:
+                    parent_value = coerce_float(cycle.get(field_name))
+                    children_sum = sum_children_cycle_field(node, cycle_num, field_name)
+
+                    passed, metrics = within_tolerance(
+                        expected=parent_value,
+                        observed=children_sum,
+                        tolerance=self.tolerance,
+                    )
+                    checks.append(
+                        self._build_check(
+                            process_key=doc.process_key,
+                            check_id=f"medicao.tree.ciclo_{field_name}_consistente.{node.path}.ciclo_{cycle_label}",
+                            title=f"Nó '{node.path}' ciclo {cycle_label}: {field_name} consistente com filhos",
+                            passed=passed,
+                            severity_fail=severity,
+                            description_ok=(
+                                f"O {field_name} do ciclo {cycle_label} no nó '{node.path}' "
+                                f"é consistente com a soma dos filhos."
+                            ),
+                            description_fail=(
+                                f"O {field_name} do ciclo {cycle_label} no nó '{node.path}' "
+                                f"diverge da soma dos filhos."
+                            ),
+                            path=f"{node.path}.ciclos[{cycle_label}].{field_name}",
+                            metrics=metrics,
+                            evidence={
+                                "level": node.level,
+                                "cycle_number": cycle_num,
+                                f"parent_{field_name}": parent_value,
+                                f"children_sum_{field_name}": children_sum,
+                                "child_count": get_child_count(node),
+                            },
+                        )
+                    )
+
+        return checks
+
+    # ---------------------------------------------------------------------
+    # 7) Coerência YTD: resumo_periodo ≈ soma dos ciclos (por nó)
+    # ---------------------------------------------------------------------
+
+    def _check_tree_ytd_consistency(self, doc: ProcessDocument) -> list[CheckResult]:
+        """
+        Para cada nó, verifica que o resumo do período (JAN-YTD) é coerente com a
+        soma acumulada dos ciclos preenchidos:
+          - resumo_periodo.orcado   ≈ Σ ciclos[N].orcado
+          - resumo_periodo.realizado ≈ Σ ciclos[N].medicao
+          - resumo_periodo.delta    ≈ Σ ciclos[N].delta
+        """
+        checks: list[CheckResult] = []
+
+        # (resumo_field, cycle_field, severidade)
+        ytd_checks = [
+            ("orcado",    "orcado",   SeverityLevel.MEDIO),
+            ("realizado", "medicao",  SeverityLevel.MEDIO),
+            ("delta",     "delta",    SeverityLevel.BAIXO),
+        ]
+
+        for node in iter_tree_nodes(doc):
+            cycles = get_node_cycles(node)
+            if not cycles:
+                continue
+
+            for resumo_field, cycle_field, severity in ytd_checks:
+                resumo_value = get_node_resumo_periodo_value(node, resumo_field)
+                if resumo_value is None:
+                    continue
+
+                cycle_sum = safe_sum(
+                    coerce_float(c.get(cycle_field))
+                    for c in cycles
+                )
+                non_null_count = sum(
+                    1 for c in cycles if coerce_float(c.get(cycle_field)) is not None
+                )
+
+                passed, metrics = within_tolerance(
+                    expected=resumo_value,
+                    observed=cycle_sum,
+                    tolerance=self.tolerance,
+                )
+                checks.append(
+                    self._build_check(
+                        process_key=doc.process_key,
+                        check_id=f"medicao.tree.ytd_{resumo_field}_consistente.{node.path}",
+                        title=f"Nó '{node.path}': resumo_periodo.{resumo_field} (YTD) ≈ Σ ciclos.{cycle_field}",
+                        passed=passed,
+                        severity_fail=severity,
+                        description_ok=(
+                            f"O resumo_periodo.{resumo_field} do nó '{node.path}' "
+                            f"é consistente com a soma acumulada dos ciclos ({non_null_count} preenchido(s))."
+                        ),
+                        description_fail=(
+                            f"O resumo_periodo.{resumo_field} do nó '{node.path}' "
+                            f"diverge da soma acumulada dos ciclos ({non_null_count} preenchido(s))."
+                        ),
+                        path=f"{node.path}.resumo_periodo.{resumo_field}",
+                        metrics=metrics,
+                        evidence={
+                            "level": node.level,
+                            f"resumo_{resumo_field}": resumo_value,
+                            f"sum_ciclos_{cycle_field}": cycle_sum,
+                            "cycle_count": len(cycles),
+                            "non_null_cycle_count": non_null_count,
+                        },
+                    )
+                )
 
         return checks
 
