@@ -164,8 +164,8 @@ FLOW_REQUIRED_DOCS = {
 }
 
 DOCUMENT_EXTRACTORS = {
-    "medicao": "pipeline.auditor_opin.data_transposer_medicao",
-    "rateio": "pipeline.auditor_opin.data_transposer_rateio",
+    "medicao": "pipeline.auditor_opin.processing_pipeline.data_transposer_medicao",
+    "rateio": "pipeline.auditor_opin.processing_pipeline.data_transposer_rateio",
 }
 
 DOCUMENT_SCHEMAS = {
