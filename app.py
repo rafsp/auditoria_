@@ -25,6 +25,7 @@ from theme import (
     PAGE_CONFIG, CUSTOM_CSS, render_header, render_metric_card,
     render_status_badge, render_check_result, render_pipeline_steps,
 )
+from login_ui import login_ui
 
 # --- Setup ---
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -248,15 +249,6 @@ def query_batches(session, period=None, flow=None, status=None, limit=50):
 def detect_ext(filename: str) -> str:
     return os.path.splitext(filename.lower())[1]
 
-# --- Credenciais POC ---
-USERS = {
-    "poc.terceiros@peers.com.br": {
-        "password": "Peers@2026",
-        "name": "POC Terceiros",
-        "role": "admin",
-    }
-}
-
 
 def page_login():
     """Tela de login com brand PEERS — fundo escuro, card centralizado."""
@@ -314,22 +306,7 @@ def page_login():
         st.markdown('<div class="login-title">DocFlow</div>', unsafe_allow_html=True)
         st.markdown('<div class="login-subtitle">Gestão Inteligente de Documentos Fiscais</div>', unsafe_allow_html=True)
 
-        with st.form("login_form"):
-            email = st.text_input("E-mail", placeholder="seu.email@peers.com.br", label_visibility="collapsed")
-            password = st.text_input("Senha", type="password", placeholder="Senha", label_visibility="collapsed")
-
-            submitted = st.form_submit_button("Entrar", type="primary", use_container_width=True)
-
-            if submitted:
-                user = USERS.get(email)
-                if user and user["password"] == password:
-                    st.session_state["authenticated"] = True
-                    st.session_state["user_email"] = email
-                    st.session_state["user_name"] = user["name"]
-                    st.session_state["user_role"] = user["role"]
-                    st.rerun()
-                else:
-                    st.error("E-mail ou senha inválidos.")
+        login_ui()            
 
     st.markdown(
         '<div class="login-footer">PEERS Consulting + Technology © 2026</div>',

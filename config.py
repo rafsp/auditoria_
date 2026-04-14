@@ -79,6 +79,21 @@ class LLMConfig:
         ).split(",") if x.strip()
     ])
 
+@dataclass(frozen=True)
+class SSOConfig:
+    client_id: str = field(default_factory=lambda: os.getenv(
+        "AZURE_SSO_CLIENT_ID", ""
+    ))
+    tenant_id: str = field(default_factory=lambda: os.getenv(
+        "AZURE_SSO_TENANT_ID", ""
+    ))
+    client_secret: str = field(default_factory=lambda: os.getenv(
+        "AZURE_SSO_CLIENT_SECRET", ""
+    ))
+    redirect_uri: str = field(default_factory=lambda: os.getenv(
+        "AZURE_SSO_REDIRECT_URI", "http://localhost:8501/"
+    ))
+
 
 @dataclass(frozen=True)
 class AppConfig:
@@ -88,6 +103,7 @@ class AppConfig:
     llm: LLMConfig = field(default_factory=LLMConfig)
     app_name: str = "DocFlow"
     app_version: str = "0.1.0"
+    sso_config: SSOConfig = field(default_factory=SSOConfig)
 
 
 # Singleton
