@@ -522,3 +522,164 @@ def build_process_evaluation_result(
         metadata=dict(deepcopy(dict(metadata or {}))),
         tolerance=tolerance or NumericTolerance(),
     )
+
+
+# ---------------------------------------------------------------------------
+# Contratos da onda 2 — Reconciliação cruzada entre processos
+# ---------------------------------------------------------------------------
+
+class ReconciliationStatus(str, Enum):
+    """
+    Status de uma reconciliação entre dois processos.
+    """
+    MATCHED = "matched"
+    EXPLAINED_GAP = "explained_gap"
+    UNEXPLAINED_GAP = "unexplained_gap"
+    MISSING_DATA = "missing_data"
+
+
+@dataclass(slots=True)
+class ReconciliationResult:
+    """
+    Resultado de uma reconciliação pontual entre source e target.
+    """
+    reconciliation_id: str
+    source_process: str
+    target_process: str
+    severity: SeverityLevel
+    status: ReconciliationStatus
+    title: str
+    description: str
+
+    source_value: float | None = None
+    target_value: float | None = None
+    difference: float | None = None
+
+    explained_components: dict[str, float] = field(default_factory=dict)
+    evidence: dict[str, Any] = field(default_factory=dict)
+    metrics: dict[str, Any] = field(default_factory=dict)
+    tags: list[str] = field(default_factory=list)
+
+    @classmethod
+    def build(
+        cls,
+        *,
+        reconciliation_id: str,
+        source_process: str,
+        target_process: str,
+        severity: SeverityLevel | str,
+        status: ReconciliationStatus | str,
+        title: str,
+        description: str,
+        source_value: float | None = None,
+        target_value: float | None = None,
+        difference: float | None = None,
+        explained_components: Mapping[str, float] | None = None,
+        evidence: Mapping[str, Any] | None = None,
+        metrics: Mapping[str, Any] | None = None,
+        tags: Iterable[str] | None = None,
+    ) -> "ReconciliationResult":
+        return cls(
+            reconciliation_id=str(reconciliation_id).strip(),
+            source_process=str(source_process).strip().lower(),
+            target_process=str(target_process).strip().lower(),
+            severity=SeverityLevel.coerce(severity),
+            status=ReconciliationStatus(status) if isinstance(status, str) else status,
+            title=str(title).strip(),
+            description=str(description).strip(),
+            source_value=source_value,
+            target_value=target_value,
+            difference=difference,
+            explained_components=dict(deepcopy(dict(explained_components or {}))),
+            evidence=dict(deepcopy(dict(evidence or {}))),
+            metrics=dict(deepcopy(dict(metrics or {}))),
+            tags=list(tags or []),
+        )
+
+    @property
+    def passed(self) -> bool:
+        return self.status == ReconciliationStatus.MATCHED
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "reconciliation_id": self.reconciliation_id,
+            "source_process": self.source_process,
+            "target_process": self.target_process,
+            "severity": self.severity.value,
+            "status": self.status.value,
+            "passed": self.passed,
+            "title": self.title,
+            "description": self.description,
+            "source_value": self.source_value,
+            "target_value": self.target_value,
+            "difference": self.difference,
+            "explained_components": deepcopy(self.explained_components),
+            "evidence": deepcopy(self.evidence),
+            "metrics": deepcopy(self.metrics),
+            "tags": list(self.tags),
+        }
+
+
+@dataclass(slots=True)
+class CrossProcessEvaluationResult:
+    """
+    Resultado consolidado da onda 2 — reconciliação cruzada entre dois processos.
+    """
+    source_process: str
+    target_process: str
+    reconciliations: list[ReconciliationResult] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+    tolerance: NumericTolerance = field(default_factory=NumericTolerance)
+
+    @property
+    def passed(self) -> bool:
+        return all(r.passed for r in self.reconciliations)
+
+    @property
+    def matched_count(self) -> int:
+        return sum(1 for r in self.reconciliations if r.status == ReconciliationStatus.MATCHED)
+
+    @property
+    def explained_count(self) -> int:
+        return sum(1 for r in self.reconciliations if r.status == ReconciliationStatus.EXPLAINED_GAP)
+
+    @property
+    def unexplained_count(self) -> int:
+        return sum(1 for r in self.reconciliations if r.status == ReconciliationStatus.UNEXPLAINED_GAP)
+
+    def extend_reconciliations(self, reconciliations: Iterable[ReconciliationResult]) -> None:
+        self.reconciliations.extend(reconciliations)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source_process": self.source_process,
+            "target_process": self.target_process,
+            "passed": self.passed,
+            "summary": {
+                "total": len(self.reconciliations),
+                "matched": self.matched_count,
+                "explained_gap": self.explained_count,
+                "unexplained_gap": self.unexplained_count,
+            },
+            "reconciliations": [r.to_dict() for r in self.reconciliations],
+            "metadata": deepcopy(self.metadata),
+            "tolerance": self.tolerance.to_dict(),
+        }
+
+
+def build_cross_process_evaluation_result(
+    *,
+    source_process: str,
+    target_process: str,
+    metadata: Mapping[str, Any] | None = None,
+    tolerance: NumericTolerance | None = None,
+) -> CrossProcessEvaluationResult:
+    """
+    Helper para inicializar um resultado de reconciliação cruzada vazio.
+    """
+    return CrossProcessEvaluationResult(
+        source_process=str(source_process).strip().lower(),
+        target_process=str(target_process).strip().lower(),
+        metadata=dict(deepcopy(dict(metadata or {}))),
+        tolerance=tolerance or NumericTolerance(),
+    )

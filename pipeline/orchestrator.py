@@ -18,9 +18,9 @@ from pipeline.ocr_content_understanding import ocr_pdf
 # from pipeline.classifier import classify_document
 from pipeline.extractor import extract_data, extract_data_chunked
 from pipeline.extraction_validator import validate_extraction
-from pipeline.auditor_opin.sheet_preprocessor import extrair_posicional, posicional_para_markdown
-from pipeline.auditor_opin.process_classifier import ProcessClassifier
-from pipeline.evaluations_opin.evaluation_orchestrator import create_default_orchestrator
+from pipeline.auditor_opin.processing_pipeline.sheet_preprocessor import extrair_posicional, posicional_para_markdown
+from pipeline.auditor_opin.processing_pipeline.process_classifier import ProcessClassifier
+from pipeline.auditor_opin.self_check_pipeline.evaluation_orchestrator import create_default_orchestrator
 
 logger = logging.getLogger(__name__)
 
@@ -164,8 +164,8 @@ FLOW_REQUIRED_DOCS = {
 }
 
 DOCUMENT_EXTRACTORS = {
-    "medicao": "pipeline.auditor_opin.data_transposer_medicao",
-    "rateio": "pipeline.auditor_opin.data_transposer_rateio",
+    "medicao": "pipeline.auditor_opin.processing_pipeline.data_transposer_medicao",
+    "rateio": "pipeline.auditor_opin.processing_pipeline.data_transposer_rateio",
 }
 
 DOCUMENT_SCHEMAS = {

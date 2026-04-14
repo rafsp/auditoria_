@@ -30,7 +30,7 @@ from ._transposer_shared import (
 )
 
 if TYPE_CHECKING:
-    from process_classifier import ClassificationResult
+    from pipeline.auditor_opin.processing_pipeline.process_classifier import ClassificationResult
 
 
 TRANSPOSERS: dict[str, Callable] = {

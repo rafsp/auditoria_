@@ -919,7 +919,7 @@ class ProcessClassifier:
         - a classificação continua usando self.model / self._client normalmente.
         """
         try:
-            from sheet_preprocessor import (
+            from pipeline.auditor_opin.processing_pipeline.sheet_preprocessor import (
                 extrair_posicional,
                 posicional_para_markdown,
                 processar_arquivo,

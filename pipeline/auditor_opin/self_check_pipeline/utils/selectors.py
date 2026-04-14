@@ -5,8 +5,8 @@ import re
 from copy import deepcopy
 from typing import Any, Iterable, Iterator, Mapping, Sequence
 
-from pipeline.evaluations_opin.evaluation_contracts import ProcessDocument
-from pipeline.evaluations_opin.utils.math_checks import coerce_float
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import ProcessDocument
+from pipeline.auditor_opin.self_check_pipeline.utils.math_checks import coerce_float
 
 
 # ---------------------------------------------------------------------------

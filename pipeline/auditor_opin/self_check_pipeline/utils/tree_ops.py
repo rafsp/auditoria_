@@ -5,9 +5,9 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Iterator, Mapping
 
-from pipeline.evaluations_opin.evaluation_contracts import ProcessDocument
-from pipeline.evaluations_opin.utils.math_checks import coerce_float, safe_sum
-from pipeline.evaluations_opin.utils.selectors import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import ProcessDocument
+from pipeline.auditor_opin.self_check_pipeline.utils.math_checks import coerce_float, safe_sum
+from pipeline.auditor_opin.self_check_pipeline.utils.selectors import (
     get_list,
     resolve_payload,
 )
@@ -376,6 +376,32 @@ def sum_children_numeric(
         if isinstance(child, Mapping):
             values.append(child.get(field_name))
     return safe_sum(values)
+
+
+def sum_children_cycle_field(
+    node: TreeNode | Mapping[str, Any],
+    cycle_number: Any,
+    field_name: str,
+) -> float | None:
+    """
+    Soma um campo de ciclo nos filhos diretos para um número de ciclo específico.
+
+    Retorna None se nenhum filho tiver o ciclo identificado (ciclo ausente na estrutura).
+    Retorna a soma dos valores encontrados (ignorando filhos sem o ciclo ou com campo null).
+    """
+    raw = node.raw if isinstance(node, TreeNode) else node
+    values: list[Any] = []
+    found_cycle_in_any_child = False
+
+    for child in _get_direct_children(raw):
+        if not isinstance(child, Mapping):
+            continue
+        cycle = get_cycle_by_number(child, cycle_number)
+        if cycle is not None:
+            found_cycle_in_any_child = True
+            values.append(cycle.get(field_name))
+
+    return safe_sum(values) if found_cycle_in_any_child else None
 
 
 def sum_children_resumo_periodo(

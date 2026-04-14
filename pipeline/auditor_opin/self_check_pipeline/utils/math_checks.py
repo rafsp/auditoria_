@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable
 
-from pipeline.evaluations_opin.evaluation_contracts import (
+from pipeline.auditor_opin.self_check_pipeline.evaluation_contracts import (
     DEFAULT_ABS_TOL,
     DEFAULT_REL_TOL,
     NumericTolerance,
