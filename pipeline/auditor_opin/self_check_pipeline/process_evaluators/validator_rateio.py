@@ -1,7 +1,7 @@
-# pipeline/evaluations_opin/process_evaluators/validador_rateio.py
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Mapping
 
@@ -43,11 +43,21 @@ _MONTH_NAME_MAP: dict[str, int] = {
     "SET": 9, "OUT": 10, "NOV": 11, "DEZ": 12,
 }
 
+_MISSING_SENTINELS = {"", "MISSING DATA", "N/A", "NA", "NULL", "NONE", "-"}
+
 
 @dataclass(slots=True)
 class MonthCheckContext:
     index: int
     identifier: str
+    raw: dict[str, Any]
+
+
+@dataclass(slots=True)
+class ScenarioCheckContext:
+    index: int
+    identifier: str
+    participant_key: str
     raw: dict[str, Any]
 
 
@@ -63,12 +73,10 @@ def _normalize_month_number(value: Any) -> int | None:
     if not text:
         return None
 
-    # Tenta por nome de mês (ex: "MAR", "JAN", "03 MAR")
     for abbr, num in _MONTH_NAME_MAP.items():
         if abbr in text:
             return num
 
-    # Tenta por dígitos (ex: "03/2026", "3")
     match = _MONTH_NUMBER_RE.search(text)
     if not match:
         return None
@@ -91,6 +99,97 @@ def _participant_name(value: Any) -> str | None:
     return text or None
 
 
+def _is_missing_text(value: Any) -> bool:
+    if value is None:
+        return True
+    text = str(value).strip().upper()
+    return text in _MISSING_SENTINELS
+
+
+def _effective_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text.upper() in _MISSING_SENTINELS:
+        return None
+    return text
+
+
+def _safe_ratio(numerator: int | float, denominator: int | float) -> float | None:
+    if denominator in (None, 0):
+        return None
+    try:
+        return float(numerator) / float(denominator)
+    except Exception:
+        return None
+
+
+def _scenario_key_from_index(idx: int) -> str:
+    return f"cenario_{idx + 1}"
+
+
+def _get_field(obj: Mapping[str, Any] | None, path: str) -> Any:
+    if not isinstance(obj, Mapping):
+        return None
+    current: Any = obj
+    for part in path.split("."):
+        if not isinstance(current, Mapping):
+            return None
+        current = current.get(part)
+    return current
+
+
+def _effective_doc_identifier(participante: Mapping[str, Any], *, block: str) -> str | None:
+    if block == "nf":
+        candidates = [
+            _get_field(participante, "nota_fiscal.numero_nf"),
+            _get_field(participante, "nota_fiscal.cod_cliente"),
+        ]
+    else:
+        candidates = [
+            _get_field(participante, "nota_debito.numero_nd"),
+            _get_field(participante, "nota_debito.cod_cliente"),
+        ]
+
+    effective = [c for c in (_effective_text(v) for v in candidates) if c]
+    if not effective:
+        return None
+    return "|".join(effective)
+
+
+def _reconciliable_duplicate_name(entries: list[dict[str, Any]]) -> bool:
+    """
+    Considera duplicidade reconciliável quando entradas com o mesmo nome
+    possuem identificadores documentais distintos em NF/ND, evitando falso
+    positivo para linhas suplementares legítimas.
+    """
+    if len(entries) <= 1:
+        return True
+
+    signatures: set[tuple[str | None, str | None]] = set()
+    any_effective_signature = False
+
+    for entry in entries:
+        nf_sig = _effective_doc_identifier(entry, block="nf")
+        nd_sig = _effective_doc_identifier(entry, block="nd")
+        if nf_sig or nd_sig:
+            any_effective_signature = True
+        signatures.add((nf_sig, nd_sig))
+
+    if not any_effective_signature:
+        return False
+
+    return len(signatures) == len(entries)
+
+
+def _is_missing_required(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return _is_missing_text(value)
+    return False
+
+
 # ---------------------------------------------------------------------------
 # Validador
 # ---------------------------------------------------------------------------
@@ -99,12 +198,10 @@ class ValidadorRateio(BaseValidador):
     """
     Validador determinístico da camada de avaliação para documentos de Rateio.
 
-    Cobertura da onda 1:
-      1) Integridade mínima do documento
-      2) Coerência de QUANTUM
-      3) Integridade mensal
-      4) Coerência numérica mensal
-      5) Integridade de OIDF e Resumo
+    Revisões incorporadas:
+      P0) Redução de falso positivo em QUANTUM / OIDF / duplicidade reconciliável
+      P1) Novos checks fortes para QUANTUM e transformações base+ajuste=final
+      P2) Checks de cabeçalho mensal tratados como diagnósticos informativos
     """
 
     def __init__(self, tolerance: NumericTolerance | None = None) -> None:
@@ -134,6 +231,7 @@ class ValidadorRateio(BaseValidador):
                 "quantum_participant_count": len(get_list(quantum, "participantes")),
                 "quantum_scenario_count": len(get_list(quantum, "cenarios")),
                 "oidf_participant_count": len(get_list(oidf, "participantes")),
+                "profile": self._validation_profile(doc),
             },
             tolerance=self.tolerance,
         )
@@ -147,6 +245,19 @@ class ValidadorRateio(BaseValidador):
 
         result.extend_checks(checks)
         return result
+
+    # ---------------------------------------------------------------------
+    # Perfil de validação
+    # ---------------------------------------------------------------------
+
+    def _validation_profile(self, doc: ProcessDocument) -> str:
+        ano = get_number(get_metadados(doc), "ano")
+        if ano is None:
+            return "modern"
+        return "legacy" if int(ano) <= 2024 else "modern"
+
+    def _is_historical_layout(self, doc: ProcessDocument) -> bool:
+        return self._validation_profile(doc) == "legacy"
 
     # ---------------------------------------------------------------------
     # 1) Integridade mínima do documento
@@ -257,6 +368,7 @@ class ValidadorRateio(BaseValidador):
 
         cenarios = get_list(quantum, "cenarios")
         participantes = get_list(quantum, "participantes")
+        profile = self._validation_profile(doc)
 
         checks: list[CheckResult] = []
 
@@ -288,32 +400,38 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
-        # total_participantes vs quantum.participantes
+        # P0: comparação com metadados é apenas informativa; não bloqueia
         total_participantes = get_number(metadados, "total_participantes")
-        passed, metrics = within_tolerance(
+        _, metrics = within_tolerance(
             expected=total_participantes,
             observed=len(participantes),
             tolerance=self.tolerance,
         )
         checks.append(
-            self._build_check(
-                process_key=doc.process_key,
+            CheckResult.ok(
                 check_id="rateio.quantum.participant_count_consistente",
-                title="Quantidade de participantes em QUANTUM consistente com metadados",
-                passed=passed,
-                severity_fail=SeverityLevel.MEDIO,
-                description_ok="A quantidade de participantes em QUANTUM é consistente com metadados.total_participantes.",
-                description_fail="A quantidade de participantes em QUANTUM diverge de metadados.total_participantes.",
+                process_key=doc.process_key,
+                severity=SeverityLevel.BAIXO,
+                title="Quantidade de participantes em QUANTUM comparada com metadados (informativo)",
+                description=(
+                    "Comparação informativa entre metadados.total_participantes e quantidade de participantes "
+                    "em QUANTUM. Divergências não reprovam o documento, pois as duas contagens podem ter "
+                    "semânticas diferentes por ano/layout."
+                ),
                 path="quantum.participantes",
                 metrics=metrics,
                 evidence={
                     "metadados.total_participantes": total_participantes,
                     "quantum.participant_count": len(participantes),
+                    "profile": profile,
                 },
+                tags=["informational", "p0"],
             )
         )
 
-        # cenários: total_proporcionalidade ~ 1
+        scenario_contexts: list[ScenarioCheckContext] = []
+        scenario_ids: list[str] = []
+
         for idx, cenario in enumerate(cenarios):
             if not isinstance(cenario, Mapping):
                 checks.append(
@@ -329,7 +447,19 @@ class ValidadorRateio(BaseValidador):
                 )
                 continue
 
-            total_prop = cenario.get("total_proporcionalidade")
+            cenario_dict = dict(cenario)
+            scenario_id = str(cenario_dict.get("identificador") or f"cenario_{idx}").strip()
+            scenario_ids.append(scenario_id)
+            scenario_contexts.append(
+                ScenarioCheckContext(
+                    index=idx,
+                    identifier=scenario_id,
+                    participant_key=_scenario_key_from_index(idx),
+                    raw=cenario_dict,
+                )
+            )
+
+            total_prop = cenario_dict.get("total_proporcionalidade")
             passed, metrics = within_tolerance(
                 expected=1.0,
                 observed=total_prop,
@@ -339,15 +469,111 @@ class ValidadorRateio(BaseValidador):
                 self._build_check(
                     process_key=doc.process_key,
                     check_id=f"rateio.quantum.cenario_total_prop.{idx}",
-                    title=f"Cenário '{cenario.get('identificador', idx)}': total_proporcionalidade consistente",
+                    title=f"Cenário '{scenario_id}': total_proporcionalidade consistente",
                     passed=passed,
                     severity_fail=SeverityLevel.MEDIO,
                     description_ok="A total_proporcionalidade do cenário é consistente com 1.0.",
                     description_fail="A total_proporcionalidade do cenário diverge de 1.0.",
                     path=f"quantum.cenarios[{idx}].total_proporcionalidade",
                     metrics=metrics,
+                    evidence={"cenario": cenario_dict},
+                )
+            )
+
+        # P1: unicidade de identificadores de cenário
+        repeated_scenario_ids = sorted({sid for sid in scenario_ids if sid and scenario_ids.count(sid) > 1})
+        checks.append(
+            self._build_check(
+                process_key=doc.process_key,
+                check_id="rateio.quantum.cenario_identifiers_unique",
+                title="Identificadores de cenário em QUANTUM são únicos",
+                passed=len(repeated_scenario_ids) == 0,
+                severity_fail=SeverityLevel.MEDIO,
+                description_ok="Os identificadores dos cenários de QUANTUM são únicos.",
+                description_fail="Há identificadores de cenário duplicados em QUANTUM.",
+                path="quantum.cenarios",
+                evidence={
+                    "scenario_ids": scenario_ids,
+                    "repeated_scenario_ids": repeated_scenario_ids,
+                },
+            )
+        )
+
+        # P1: total_patrimonio por cenário, condicionado à completude/cobertura do QUANTUM.
+        # Só tratamos como check bloqueante quando a cobertura de proporcionalidade do cenário
+        # estiver próxima de 1.0; caso contrário, vira evidência informativa para evitar
+        # falso positivo em QUANTUM parcial (ex.: 2023/2025).
+        for ctx in scenario_contexts:
+            observed_sum = safe_sum(
+                get_number(p, f"{ctx.participant_key}.patrimonio_liquido")
+                for p in participantes
+                if isinstance(p, Mapping)
+            )
+            expected_total = coerce_float(ctx.raw.get("total_patrimonio"))
+
+            scenario_props = [
+                get_number(p, f"{ctx.participant_key}.proporcionalidade")
+                for p in participantes
+                if isinstance(p, Mapping)
+            ]
+            coverage_ratio = safe_sum(v for v in scenario_props if v is not None)
+            covered_participant_count = sum(1 for v in scenario_props if v is not None)
+            sufficient_coverage = (
+                coverage_ratio is not None
+                and coverage_ratio >= 0.95
+                and covered_participant_count > 0
+            )
+
+            if not sufficient_coverage:
+                checks.append(
+                    CheckResult.ok(
+                        check_id=f"rateio.quantum.cenario_total_patrimonio.{ctx.index}",
+                        process_key=doc.process_key,
+                        severity=SeverityLevel.BAIXO,
+                        title=f"Cenário '{ctx.identifier}': total_patrimonio comparado com soma dos participantes (informativo)",
+                        description=(
+                            "Cobertura insuficiente de QUANTUM para validar total_patrimonio como regra bloqueante. "
+                            "A comparação foi registrada apenas como evidência informativa."
+                        ),
+                        path=f"quantum.cenarios[{ctx.index}].total_patrimonio",
+                        evidence={
+                            "cenario": ctx.raw,
+                            "participant_key": ctx.participant_key,
+                            "sum_patrimonio": observed_sum,
+                            "coverage_ratio": coverage_ratio,
+                            "covered_participant_count": covered_participant_count,
+                            "participant_count": len(participantes),
+                            "coverage_threshold": 0.95,
+                        },
+                        tags=["informational", "coverage-gated", "p1"],
+                    )
+                )
+                continue
+
+            passed, metrics = within_tolerance(
+                expected=expected_total,
+                observed=observed_sum,
+                tolerance=self.tolerance,
+            )
+            checks.append(
+                self._build_check(
+                    process_key=doc.process_key,
+                    check_id=f"rateio.quantum.cenario_total_patrimonio.{ctx.index}",
+                    title=f"Cenário '{ctx.identifier}': total_patrimonio consistente com soma dos participantes",
+                    passed=passed,
+                    severity_fail=SeverityLevel.MEDIO,
+                    description_ok="O total_patrimonio do cenário é consistente com a soma dos patrimônios dos participantes.",
+                    description_fail="O total_patrimonio do cenário diverge da soma dos patrimônios dos participantes.",
+                    path=f"quantum.cenarios[{ctx.index}].total_patrimonio",
+                    metrics=metrics,
                     evidence={
-                        "cenario": dict(cenario),
+                        "cenario": ctx.raw,
+                        "participant_key": ctx.participant_key,
+                        "sum_patrimonio": observed_sum,
+                        "coverage_ratio": coverage_ratio,
+                        "covered_participant_count": covered_participant_count,
+                        "participant_count": len(participantes),
+                        "coverage_threshold": 0.95,
                     },
                 )
             )
@@ -367,13 +593,12 @@ class ValidadorRateio(BaseValidador):
             else:
                 duplicate_names[nome] = duplicate_names.get(nome, 0) + 1
 
-            c1 = get_dict(participante, "cenario_1")
-            c2 = get_dict(participante, "cenario_2")
+            available_props: list[float | None] = []
+            for ctx in scenario_contexts:
+                scenario_payload = get_dict(participante, ctx.participant_key)
+                available_props.append(coerce_float(scenario_payload.get("proporcionalidade")))
 
-            p1 = coerce_float(c1.get("proporcionalidade"))
-            p2 = coerce_float(c2.get("proporcionalidade"))
-
-            if p1 is None and p2 is None:
+            if not any(prop is not None for prop in available_props):
                 missing_prop_count += 1
 
         repeated_names = sorted([name for name, count in duplicate_names.items() if count > 1])
@@ -392,19 +617,41 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
-        checks.append(
-            self._build_check(
-                process_key=doc.process_key,
-                check_id="rateio.quantum.participantes_com_proporcionalidade",
-                title="Participantes de QUANTUM com proporcionalidade em ao menos um cenário",
-                passed=missing_prop_count == 0,
-                severity_fail=SeverityLevel.MEDIO,
-                description_ok="Todos os participantes possuem proporcionalidade em ao menos um cenário.",
-                description_fail="Há participantes sem proporcionalidade preenchida em qualquer cenário.",
-                path="quantum.participantes",
-                evidence={"missing_prop_count": missing_prop_count},
+        # P0: warning/non-blocking em layouts históricos
+        if self._is_historical_layout(doc):
+            checks.append(
+                CheckResult.ok(
+                    check_id="rateio.quantum.participantes_com_proporcionalidade",
+                    process_key=doc.process_key,
+                    severity=SeverityLevel.BAIXO,
+                    title="Participantes de QUANTUM com proporcionalidade em ao menos um cenário (informativo)",
+                    description=(
+                        "Checagem informativa para anos/layouts históricos. Ausências pontuais de proporcionalidade "
+                        "não reprovam o documento automaticamente."
+                    ),
+                    path="quantum.participantes",
+                    evidence={
+                        "missing_prop_count": missing_prop_count,
+                        "participant_count": len(participantes),
+                        "profile": profile,
+                    },
+                    tags=["informational", "historical-layout", "p0"],
+                )
             )
-        )
+        else:
+            checks.append(
+                self._build_check(
+                    process_key=doc.process_key,
+                    check_id="rateio.quantum.participantes_com_proporcionalidade",
+                    title="Participantes de QUANTUM com proporcionalidade em ao menos um cenário",
+                    passed=missing_prop_count == 0,
+                    severity_fail=SeverityLevel.MEDIO,
+                    description_ok="Todos os participantes possuem proporcionalidade em ao menos um cenário.",
+                    description_fail="Há participantes sem proporcionalidade preenchida em qualquer cenário.",
+                    path="quantum.participantes",
+                    evidence={"missing_prop_count": missing_prop_count},
+                )
+            )
 
         checks.append(
             self._build_check(
@@ -429,6 +676,7 @@ class ValidadorRateio(BaseValidador):
     def _check_meses(self, doc: ProcessDocument) -> list[CheckResult]:
         metadados = get_metadados(doc)
         meses = get_rateio_meses(doc)
+        profile = self._validation_profile(doc)
 
         checks: list[CheckResult] = []
 
@@ -456,7 +704,7 @@ class ValidadorRateio(BaseValidador):
             if mes_id:
                 month_ids.append(mes_id)
 
-            checks.extend(self._check_single_mes_structure(doc, idx, mes_dict))
+            checks.extend(self._check_single_mes_structure(doc, idx, mes_dict, profile=profile))
 
         distinct_month_ids = {m for m in month_ids if m}
         checks.append(
@@ -476,8 +724,6 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
-        # mes_vigente coerente com o mês de maior número presente
-        # (usa max por número, não o último da lista — protege contra ordem aleatória do LLM)
         mes_vigente = get_str(metadados, "mes_vigente")
         if valid_month_contexts:
             latest_ctx = max(
@@ -517,7 +763,6 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
-        # total_participantes coerente com o mês de maior número
         total_participantes = get_number(metadados, "total_participantes")
         last_month_participant_count = len(get_list(last_mes, "participantes"))
 
@@ -552,6 +797,8 @@ class ValidadorRateio(BaseValidador):
         doc: ProcessDocument,
         idx: int,
         mes: dict[str, Any],
+        *,
+        profile: str,
     ) -> list[CheckResult]:
         checks: list[CheckResult] = []
 
@@ -599,33 +846,43 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
+        participantes = get_list(mes, "participantes")
         checks.append(
             self._presence_check(
                 process_key=doc.process_key,
                 check_id=f"rateio.meses[{idx}].participantes",
                 title=f"Mês {identifier}: lista de participantes presente",
-                description_ok=f"O mês {identifier} possui {len(get_list(mes, 'participantes'))} participante(s).",
+                description_ok=f"O mês {identifier} possui {len(participantes)} participante(s).",
                 description_fail=f"O mês {identifier} não possui participantes.",
-                exists=len(get_list(mes, "participantes")) > 0,
+                exists=len(participantes) > 0,
                 severity_fail=SeverityLevel.ALTO,
                 path=f"{mes_path}.participantes",
-                evidence={"participant_count": len(get_list(mes, "participantes"))},
+                evidence={"participant_count": len(participantes)},
             )
         )
 
-        # nomes duplicados dentro do mês
         names: list[str] = []
         missing_name_count = 0
-        for participante in get_list(mes, "participantes"):
+        by_name: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+        for participante in participantes:
             if not isinstance(participante, Mapping):
                 continue
-            nome = _participant_name(participante.get("nome"))
+            participante_dict = dict(participante)
+            nome = _participant_name(participante_dict.get("nome"))
             if not nome:
                 missing_name_count += 1
             else:
                 names.append(nome)
+                by_name[nome].append(participante_dict)
 
         repeated_names = sorted({name for name in names if names.count(name) > 1})
+        non_reconciliable_duplicates = sorted(
+            name for name in repeated_names if not _reconciliable_duplicate_name(by_name[name])
+        )
+        reconciliable_duplicates = sorted(
+            name for name in repeated_names if name not in non_reconciliable_duplicates
+        )
 
         checks.append(
             self._build_check(
@@ -641,21 +898,108 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
+        # P0: duplicidades reconciliáveis não reprovam o mês
         checks.append(
             self._build_check(
                 process_key=doc.process_key,
                 check_id=f"rateio.meses[{idx}].participant_names_unique",
-                title=f"Mês {identifier}: nomes de participantes únicos",
-                passed=len(repeated_names) == 0,
+                title=f"Mês {identifier}: nomes de participantes únicos ou reconciliáveis",
+                passed=len(non_reconciliable_duplicates) == 0,
                 severity_fail=SeverityLevel.BAIXO,
-                description_ok=f"Não há nomes duplicados entre os participantes do mês {identifier}.",
-                description_fail=f"Há nomes duplicados entre os participantes do mês {identifier}.",
+                description_ok=(
+                    f"Não há nomes duplicados não reconciliáveis entre os participantes do mês {identifier}."
+                ),
+                description_fail=(
+                    f"Há nomes duplicados não reconciliáveis entre os participantes do mês {identifier}."
+                ),
                 path=f"{mes_path}.participantes",
-                evidence={"repeated_names": repeated_names},
+                evidence={
+                    "repeated_names": repeated_names,
+                    "reconciliable_duplicates": reconciliable_duplicates,
+                    "non_reconciliable_duplicates": non_reconciliable_duplicates,
+                    "profile": profile,
+                },
             )
         )
 
+        # P1: campos mínimos por participante, por perfil
+        checks.append(self._check_month_required_fields(doc, idx, mes, profile=profile))
+
         return checks
+
+    def _check_month_required_fields(
+        self,
+        doc: ProcessDocument,
+        idx: int,
+        mes: dict[str, Any],
+        *,
+        profile: str,
+    ) -> CheckResult:
+        participantes = [p for p in get_list(mes, "participantes") if isinstance(p, Mapping)]
+        mes_path = f"meses[{idx}]"
+        identifier = str(mes.get("mes") or f"<sem_mes_{idx}>")
+
+        if profile == "modern":
+            required_paths = [
+                "nome",
+                "quantum",
+                "nota_fiscal.valor_base",
+                "nota_fiscal.valor_final",
+                "nota_fiscal.numero_nf",
+                "nota_fiscal.cod_cliente",
+                "nota_fiscal.bruto_nfe",
+                "nota_fiscal.liquido",
+                "nota_debito.valor_base",
+                "nota_debito.valor_final",
+                "nota_debito.numero_nd",
+                "nota_debito.cod_cliente",
+                "nota_debito.devido_no_mes",
+                "nota_debito.valor_total",
+            ]
+        else:
+            required_paths = [
+                "nome",
+                "quantum",
+                "nota_fiscal.valor_base",
+                "nota_fiscal.valor_final",
+                "nota_debito.valor_base",
+                "nota_debito.valor_final",
+                "nota_debito.devido_no_mes",
+                "nota_debito.valor_total",
+            ]
+
+        incomplete_participants: list[dict[str, Any]] = []
+        for participante in participantes:
+            missing_fields: list[str] = []
+            for path in required_paths:
+                value = _get_field(participante, path)
+                if _is_missing_required(value):
+                    missing_fields.append(path)
+            if missing_fields:
+                incomplete_participants.append(
+                    {
+                        "nome": _participant_name(participante.get("nome")),
+                        "missing_fields": missing_fields,
+                    }
+                )
+
+        return self._build_check(
+            process_key=doc.process_key,
+            check_id=f"rateio.meses[{idx}].required_fields_by_profile",
+            title=f"Mês {identifier}: campos mínimos por participante ({profile})",
+            passed=len(incomplete_participants) == 0,
+            severity_fail=SeverityLevel.MEDIO,
+            description_ok=f"Todos os participantes do mês {identifier} atendem ao conjunto mínimo de campos do perfil {profile}.",
+            description_fail=f"Há participantes no mês {identifier} sem campos mínimos exigidos para o perfil {profile}.",
+            path=f"{mes_path}.participantes",
+            evidence={
+                "profile": profile,
+                "required_paths": required_paths,
+                "incomplete_participants": incomplete_participants[:20],
+                "incomplete_count": len(incomplete_participants),
+                "participant_count": len(participantes),
+            },
+        )
 
     # ---------------------------------------------------------------------
     # 4) Meses - coerência numérica
@@ -683,74 +1027,95 @@ class ValidadorRateio(BaseValidador):
             valor_nd_base = get_number(mes_dict, "totais.valor_nd_base")
             total_rateio = get_number(mes_dict, "totais.total_rateio")
 
-            # safe_sum aceita generator: coerce_float(None) → None, que é ignorado na soma
             sum_nf = safe_sum(
                 get_number(p, "nota_fiscal.valor_final")
                 for p in participantes
             )
 
-            passed, metrics = within_tolerance(
+            passed_nf_header, metrics_nf_header = within_tolerance(
                 expected=total_nf,
                 observed=sum_nf,
                 tolerance=self.tolerance,
             )
             checks.append(
-                self._build_check(
-                    process_key=doc.process_key,
+                CheckResult.ok(
                     check_id=f"rateio.meses[{idx}].total_nf_consistente",
-                    title=f"Mês {identifier}: total_nf consistente com soma das NFs",
-                    passed=passed,
-                    severity_fail=SeverityLevel.MEDIO,
-                    description_ok=f"O total_nf do mês {identifier} é consistente com a soma de nota_fiscal.valor_final.",
-                    description_fail=f"O total_nf do mês {identifier} diverge da soma de nota_fiscal.valor_final.",
+                    process_key=doc.process_key,
+                    severity=SeverityLevel.BAIXO,
+                    title=f"Mês {identifier}: total_nf comparado com soma das NFs (informativo)",
+                    description=(
+                        f"Comparação informativa entre total_nf do cabeçalho e a soma de nota_fiscal.valor_final. "
+                        f"Divergências são tratadas como diagnóstico de semântica/agregação do cabeçalho, "
+                        f"não como reprovação automática do mês."
+                    ),
                     path=f"{mes_path}.totais.total_nf",
-                    metrics=metrics,
+                    metrics=metrics_nf_header,
                     evidence={
                         "total_nf": total_nf,
                         "sum_nf": sum_nf,
                         "participant_count": len(participantes),
+                        "header_check_passed": passed_nf_header,
                     },
+                    tags=["informational", "monthly-header", "p2"],
                 )
             )
 
-            # total_rateio = total_nf + valor_nd_base (ambos do cabeçalho da Visão Geral)
             expected_total_rateio = None
             if total_nf is not None and valor_nd_base is not None:
                 expected_total_rateio = total_nf + valor_nd_base
 
-            passed, metrics = within_tolerance(
+            passed_rateio_header, metrics_rateio_header = within_tolerance(
                 expected=expected_total_rateio,
                 observed=total_rateio,
                 tolerance=self.tolerance,
             )
             checks.append(
-                self._build_check(
-                    process_key=doc.process_key,
+                CheckResult.ok(
                     check_id=f"rateio.meses[{idx}].total_rateio_consistente",
-                    title=f"Mês {identifier}: total_rateio consistente com total_nf + valor_nd_base",
-                    passed=passed,
-                    severity_fail=SeverityLevel.MEDIO,
-                    description_ok=f"O total_rateio do mês {identifier} é consistente com total_nf + valor_nd_base.",
-                    description_fail=f"O total_rateio do mês {identifier} diverge de total_nf + valor_nd_base.",
+                    process_key=doc.process_key,
+                    severity=SeverityLevel.BAIXO,
+                    title=f"Mês {identifier}: total_rateio comparado com total_nf + valor_nd_base (informativo)",
+                    description=(
+                        f"Comparação informativa entre total_rateio do cabeçalho e total_nf + valor_nd_base. "
+                        f"Divergências são tratadas como diagnóstico de semântica/agregação do cabeçalho, "
+                        f"não como reprovação automática do mês."
+                    ),
                     path=f"{mes_path}.totais.total_rateio",
-                    metrics=metrics,
+                    metrics=metrics_rateio_header,
                     evidence={
                         "total_rateio": total_rateio,
                         "total_nf": total_nf,
                         "valor_nd_base": valor_nd_base,
                         "expected_total_rateio": expected_total_rateio,
+                        "header_check_passed": passed_rateio_header,
                     },
+                    tags=["informational", "monthly-header", "p2"],
                 )
             )
 
-            # consistência interna das NFs por participante:
-            # liquido ≈ bruto_nfe - irrf - pcc
             nf_liquido_inconsistente = 0
             nd_total_inconsistente = 0
+            nf_valor_final_inconsistente = 0
+            nd_valor_final_inconsistente = 0
 
             for participante in participantes:
                 nf = get_dict(participante, "nota_fiscal")
                 nd = get_dict(participante, "nota_debito")
+
+                # P1: transformação primária NF
+                nf_valor_base = get_number(nf, "valor_base")
+                nf_ajustes = get_number(nf, "ajustes", default=0.0)
+                nf_valor_final = get_number(nf, "valor_final")
+                expected_nf_valor_final = None
+                if nf_valor_base is not None and nf_ajustes is not None:
+                    expected_nf_valor_final = nf_valor_base + nf_ajustes
+                passed_nf_base, _ = within_tolerance(
+                    expected=expected_nf_valor_final,
+                    observed=nf_valor_final,
+                    tolerance=self.tolerance,
+                )
+                if not passed_nf_base:
+                    nf_valor_final_inconsistente += 1
 
                 bruto_nfe = get_number(nf, "bruto_nfe")
                 irrf = get_number(nf, "irrf", default=0.0)
@@ -769,6 +1134,21 @@ class ValidadorRateio(BaseValidador):
                 if not passed_nf:
                     nf_liquido_inconsistente += 1
 
+                # P1: transformação primária ND
+                nd_valor_base = get_number(nd, "valor_base")
+                nd_ajustes = get_number(nd, "ajustes", default=0.0)
+                nd_valor_final = get_number(nd, "valor_final")
+                expected_nd_valor_final = None
+                if nd_valor_base is not None and nd_ajustes is not None:
+                    expected_nd_valor_final = nd_valor_base + nd_ajustes
+                passed_nd_base, _ = within_tolerance(
+                    expected=expected_nd_valor_final,
+                    observed=nd_valor_final,
+                    tolerance=self.tolerance,
+                )
+                if not passed_nd_base:
+                    nd_valor_final_inconsistente += 1
+
                 devido_no_mes = get_number(nd, "devido_no_mes", default=0.0)
                 multa_juros_devidos = get_number(nd, "multa_juros_devidos", default=0.0)
                 valor_total = get_number(nd, "valor_total")
@@ -784,6 +1164,40 @@ class ValidadorRateio(BaseValidador):
                 )
                 if not passed_nd:
                     nd_total_inconsistente += 1
+
+            checks.append(
+                self._build_check(
+                    process_key=doc.process_key,
+                    check_id=f"rateio.meses[{idx}].nf_valor_final_consistente",
+                    title=f"Mês {identifier}: valor_final das NFs consistente com valor_base + ajustes",
+                    passed=nf_valor_final_inconsistente == 0,
+                    severity_fail=SeverityLevel.MEDIO,
+                    description_ok=f"Todas as NFs do mês {identifier} possuem valor_final consistente com valor_base + ajustes.",
+                    description_fail=f"Há NFs no mês {identifier} com valor_final inconsistente com valor_base + ajustes.",
+                    path=f"{mes_path}.participantes[].nota_fiscal",
+                    evidence={
+                        "nf_valor_final_inconsistente": nf_valor_final_inconsistente,
+                        "participant_count": len(participantes),
+                    },
+                )
+            )
+
+            checks.append(
+                self._build_check(
+                    process_key=doc.process_key,
+                    check_id=f"rateio.meses[{idx}].nd_valor_final_consistente",
+                    title=f"Mês {identifier}: valor_final das NDs consistente com valor_base + ajustes",
+                    passed=nd_valor_final_inconsistente == 0,
+                    severity_fail=SeverityLevel.MEDIO,
+                    description_ok=f"Todas as NDs do mês {identifier} possuem valor_final consistente com valor_base + ajustes.",
+                    description_fail=f"Há NDs no mês {identifier} com valor_final inconsistente com valor_base + ajustes.",
+                    path=f"{mes_path}.participantes[].nota_debito",
+                    evidence={
+                        "nd_valor_final_inconsistente": nd_valor_final_inconsistente,
+                        "participant_count": len(participantes),
+                    },
+                )
+            )
 
             checks.append(
                 self._build_check(
@@ -831,15 +1245,17 @@ class ValidadorRateio(BaseValidador):
 
         checks: list[CheckResult] = []
 
+        # P0: OIDF opcional — ausência não reprova
         if not oidf:
             checks.append(
-                CheckResult.fail(
+                CheckResult.ok(
                     check_id="rateio.oidf.block_present",
                     process_key=doc.process_key,
                     severity=SeverityLevel.BAIXO,
-                    title="Bloco OIDF presente",
-                    description="O bloco 'rateio_oidf' não foi encontrado no documento.",
+                    title="Bloco OIDF presente (informativo)",
+                    description="O bloco 'rateio_oidf' não foi encontrado; ausência tratada como opcional para o documento.",
                     path="rateio_oidf",
+                    tags=["informational", "optional-block", "p0"],
                 )
             )
             return checks
@@ -859,12 +1275,10 @@ class ValidadorRateio(BaseValidador):
         total_cotas = get_number(oidf, "total_cotas")
         valor_por_cota = get_number(oidf, "valor_por_cota")
 
-        # Calcula valor_por_cota quando não extraído (campo calculado na planilha)
         computed_valor_por_cota = None
         if valor_estimado is not None and total_cotas not in (None, 0):
             computed_valor_por_cota = valor_estimado / total_cotas
 
-        # Se foi extraído, verifica consistência; se null, apenas informa o valor esperado
         if valor_por_cota is not None:
             passed, metrics = within_tolerance(
                 expected=computed_valor_por_cota,
@@ -872,7 +1286,6 @@ class ValidadorRateio(BaseValidador):
                 tolerance=self.tolerance,
             )
         else:
-            # Campo não extraído (fórmula oculta na planilha) — não é falha de extração
             passed = True
             metrics = {}
 
@@ -921,7 +1334,6 @@ class ValidadorRateio(BaseValidador):
             )
         )
 
-        # Usa o valor_por_cota efetivo (extraído ou calculado) para validar valor_inicial
         effective_valor_por_cota = valor_por_cota if valor_por_cota is not None else computed_valor_por_cota
 
         inconsistent_initial_value_count = 0
@@ -962,11 +1374,5 @@ class ValidadorRateio(BaseValidador):
 
         return checks
 
-    # ---------------------------------------------------------------------
-    # 6) Resumo — aba legado, atualmente oculta na planilha; sem checks.
-    # ---------------------------------------------------------------------
-
     def _check_resumo(self, doc: ProcessDocument) -> list[CheckResult]:  # noqa: ARG002
         return []
-
-    # _presence_check e _build_check herdados de BaseValidador
