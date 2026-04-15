@@ -760,6 +760,10 @@ class ValidadorMedicao(BaseValidador):
                     parent_value = coerce_float(cycle.get(field_name))
                     children_sum = sum_children_cycle_field(node, cycle_num, field_name)
 
+                    # Sem dado no pai → ciclo ainda não preenchido, nada a comparar
+                    if parent_value is None:
+                        continue
+
                     passed, metrics = within_tolerance(
                         expected=parent_value,
                         observed=children_sum,
