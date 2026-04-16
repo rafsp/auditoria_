@@ -546,8 +546,8 @@ def page_auditorias():
             unsafe_allow_html=True
         )
 
-        company_id, start, end, flow, status = render_filters(session, show_flow=True)
-        batches = query_batches(session, company_id, start, end, flow, status, limit=50)
+        period, flow, status = render_filters(session, show_flow=True)
+        batches = query_batches(session, period, flow, status, limit=500)
 
         st.markdown("<br>", unsafe_allow_html=True)
 
@@ -566,7 +566,7 @@ def page_auditorias():
             # Violações
             violations_list = []
             if b.report and b.report.checks:
-                violations_list = [c["name"] for c in b.report.checks if not c.get("passed")]
+                violations_list = [c.get("title") if "title" in c else c.get("name") for c in b.report.checks if not c.get("passed")]
 
             with st.container():
                 c1, c2, c3, c4, c5 = st.columns([1, 3, 2, 2, 1.5])
@@ -1022,7 +1022,7 @@ def page_relatorios():
 
                 if report.checks:
                     for c in report.checks:
-                        st.markdown(render_check_result(c["name"], c["passed"], c["message"], c["process_key"]), unsafe_allow_html=True)
+                        st.markdown(render_check_result(c.get("title") if "title" in c else c.get("name"), c["passed"], c.get("message") if "message" in c else c.get("description"), c["process_key"] if "process_key" in c else "-"), unsafe_allow_html=True)
 
                 dl1, dl2 = st.columns(2)
                 with dl1:
@@ -1364,7 +1364,6 @@ pages = {
     "Dashboard": page_dashboard,
     "Auditorias": page_auditorias,
     "Detalhes": page_detalhes,
-    "Colaboradores": page_colaboradores,
     "DetalheColaborador": page_detalhe_colaborador,
     "Relatórios": page_relatorios,
     "Upload": page_upload,
