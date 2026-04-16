@@ -196,6 +196,87 @@ def _parse_md_table(section_content: str) -> tuple[list[str], list[list[str]]]:
 
     return headers, data_rows
 
+_HIER_ANCHOR_PAT  = re.compile(r"^hierarquia$",    re.IGNORECASE)
+_LINHA_ANCHOR_PAT = re.compile(r"^linha$",         re.IGNORECASE)
+_NIVEL_ANCHOR_PAT = re.compile(r"^N\d+$",          re.IGNORECASE)
+
+
+def _detect_hier_linha_anchor(
+    section_content: str,
+    headers: list[str],
+    data_rows: list[list[str]],
+) -> tuple[int | None, int | None]:
+    """
+    Âncora determinística para planilhas padronizadas de Medição.
+
+    As planilhas têm sempre colunas 'Hierarquia' (valores N0-N4) e 'Linha'
+    (nome do item) como primeiras duas colunas do bloco de itens orçamentários.
+
+    Estratégia (em ordem de prioridade):
+      1. Bullet pré-tabela começa com "Hierarquia • Linha …"
+         → posições 0 e 1 confirmadas sem ambiguidade.
+      2. Linha de header da tabela contém as palavras "Hierarquia" e "Linha"
+         → busca por índice exato no header.
+      3. Primeiras 8 linhas de dados têm col[0] = N0..N4
+         → hier_col=0 confirmado; verifica col[1] como textual para name_col.
+
+    Retorna (hier_col, name_col) ou (None, None) se o padrão não for detectado.
+    """
+    # 1. Bullet pré-tabela
+    for line in section_content.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("- "):
+            continue
+        parts = [p.strip() for p in stripped[2:].split("\u2022")]  # •
+        if len(parts) >= 2 and _HIER_ANCHOR_PAT.match(parts[0]) and _LINHA_ANCHOR_PAT.match(parts[1]):
+            logger.info("_detect_hier_linha_anchor: âncora via bullet pré-tabela → hier=0, name=1")
+            return 0, 1
+
+    # 2. Header da tabela
+    hier_idx = next((i for i, h in enumerate(headers) if _HIER_ANCHOR_PAT.match(h.strip())), None)
+    linha_idx = next((i for i, h in enumerate(headers) if _LINHA_ANCHOR_PAT.match(h.strip())), None)
+    if hier_idx is not None and linha_idx is not None and linha_idx == hier_idx + 1:
+        logger.info(
+            "_detect_hier_linha_anchor: âncora via header da tabela → hier=%d, name=%d",
+            hier_idx, linha_idx,
+        )
+        return hier_idx, linha_idx
+
+    # 3. "Hierarquia" / "Linha" embutidos nas primeiras linhas de dados
+    #    (planilhas com header multi-linha onde a linha de cabeçalho real fica
+    #    dentro da tabela, e.g. ciclo 05/2025)
+    if data_rows:
+        for row in data_rows[:10]:
+            hier_idx = next((i for i, c in enumerate(row) if _HIER_ANCHOR_PAT.match(c.strip())), None)
+            linha_idx = next((i for i, c in enumerate(row) if _LINHA_ANCHOR_PAT.match(c.strip())), None)
+            if hier_idx is not None and linha_idx is not None and linha_idx == hier_idx + 1:
+                logger.info(
+                    "_detect_hier_linha_anchor: âncora via linha embutida em data_rows → hier=%d, name=%d",
+                    hier_idx, linha_idx,
+                )
+                return hier_idx, linha_idx
+
+    # 4. Dados com N0-N4 na col[0]
+    if data_rows:
+        sample = data_rows[:8]
+        nivel_hits = sum(
+            1 for row in sample
+            if row and _NIVEL_ANCHOR_PAT.match(row[0].strip())
+        )
+        if nivel_hits >= max(2, len(sample) // 2):
+            # col[1] deve ser textual (não numérica, não hierarquia)
+            name_candidate = 1
+            col1_vals = [row[1].strip() for row in sample if len(row) > 1 and row[1].strip() not in ("—", "-", "")]
+            if col1_vals and any(any(ch.isalpha() for ch in v) for v in col1_vals):
+                logger.info(
+                    "_detect_hier_linha_anchor: âncora via dados N0-N4 → hier=0, name=%d",
+                    name_candidate,
+                )
+                return 0, name_candidate
+
+    return None, None
+
+
 def _detect_table_header(lines: list[str]) -> list[str]:
     """
     Detecta a primeira linha de cabeçalho de tabela Markdown seguida da
@@ -322,11 +403,16 @@ def _hierarchy_sequence_score(values: list[str]) -> tuple[float, dict[str, int]]
         elif curr > prev + 1:
             score -= 4.0
 
-    # bônus por variedade de profundidade real
+    # bônus por variedade de profundidade real (hierarquias têm poucos níveis distintos)
     if distinct_depths >= 2:
         score += min(distinct_depths, 4) * 2.0
     else:
         score -= 6.0
+
+    # penalidade quando há muitos níveis distintos: indica coluna numérica com
+    # order-of-appearance como fallback, não uma hierarquia real (que tem ≤ 6 níveis)
+    if distinct_depths > 8:
+        score -= (distinct_depths - 8) * 3.0
 
     # bônus leve se a sequência começa no menor nível
     if depths and depths[0] == min(depths):
@@ -511,9 +597,9 @@ def _is_hierarchy_like(val: str) -> bool:
         return False
 
     patterns = [
-        r"^[A-Z]\d+$",          # N1, L2, G3
-        r"^\d+(\.\d+)+$",       # 1.1, 2.3.4
-        r"^\d+$",               # 1, 2, 3
+        r"^[A-Z]\d+$",              # N1, L2, G3
+        r"^\d{1,3}(\.\d{1,3})+$",  # 1.1, 2.3.4  (segmentos curtos — exclui decimais financeiros)
+        r"^\d+$",                   # 1, 2, 3
     ]
     return any(re.fullmatch(p, clean) for p in patterns)
 
@@ -690,6 +776,110 @@ def _parse_cell(val: str) -> float | str | None:
 # Reconstrução de cabeçalhos a partir do contexto pré-tabela
 # ---------------------------------------------------------------------------
 
+_CICLO_INLINE_PAT = re.compile(r"CICLO\s*(\d+)", re.IGNORECASE)
+_ORÇ_INLINE_PAT   = re.compile(r"OR[ÇC]ADO", re.IGNORECASE)
+_MED_INLINE_PAT   = re.compile(r"REALIZADO|MEDI[ÇC][AÃ]O", re.IGNORECASE)
+_DEL_INLINE_PAT   = re.compile(r"^DELTA$", re.IGNORECASE)
+
+
+def _extract_embedded_table_headers(section_content: str, n_cols: int) -> list[str] | None:
+    """
+    Fallback para planilhas cujos cabeçalhos multi-linha estão embutidos nas
+    primeiras linhas da tabela (sem bullets '•' no pré-tabela).
+
+    Estratégia:
+      1. Coleta as primeiras MAX_SCAN linhas de dados da tabela.
+      2. Funde o conteúdo dessas linhas coluna a coluna, priorizando células
+         não-vazias com informação semântica (CICLO, ORÇADO, YTD, etc.).
+      3. Retorna lista de n_cols strings, ou None se nada útil for encontrado.
+    """
+    MAX_SCAN = 8
+    _YTD_PAT = re.compile(r"YTD|ACUM|JAN-YTD", re.IGNORECASE)
+
+    lines = section_content.split("\n")
+    in_table = False
+    header_done = False
+    candidate_rows: list[list[str]] = []
+
+    for line in lines:
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            if in_table:
+                break
+            continue
+        if re.match(r"^\|[\s\-\|:]+\|$", stripped):
+            in_table = True
+            header_done = True
+            continue
+        if not header_done:
+            continue  # linha de cabeçalho do MD — pula
+
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        candidate_rows.append(cells)
+        if len(candidate_rows) >= MAX_SCAN:
+            break
+
+    if not candidate_rows:
+        return None
+
+    # Verifica se alguma linha tem padrão CICLO N
+    has_ciclo = any(
+        any(_CICLO_INLINE_PAT.search(c) for c in row)
+        for row in candidate_rows
+    )
+    if not has_ciclo:
+        return None
+
+    # Funde as linhas: para cada coluna, escolhe o valor mais informativo
+    result: list[str] = [""] * n_cols
+
+    def _informativeness(val: str) -> int:
+        """Pontuação de quão útil é o valor para identificar a coluna."""
+        if not val or val in ("—", "-"):
+            return 0
+        score = 1
+        if _CICLO_INLINE_PAT.search(val):
+            score += 10
+        if _ORÇ_INLINE_PAT.search(val):
+            score += 5
+        if _MED_INLINE_PAT.search(val):
+            score += 5
+        if _DEL_INLINE_PAT.search(val):
+            score += 5
+        if _YTD_PAT.search(val):
+            score += 3
+        return score
+
+    for row in candidate_rows:
+        for col_idx, cell in enumerate(row):
+            if col_idx >= n_cols:
+                break
+            current = result[col_idx]
+            # Concatena labels CICLO com sub-labels (ex: "CICLO 01" + "ORÇADO")
+            if _CICLO_INLINE_PAT.search(current) and (
+                _ORÇ_INLINE_PAT.search(cell)
+                or _MED_INLINE_PAT.search(cell)
+                or _DEL_INLINE_PAT.search(cell)
+            ):
+                result[col_idx] = f"{current} {cell}"
+            elif _informativeness(cell) > _informativeness(current):
+                result[col_idx] = cell
+
+    any_useful = any(
+        _CICLO_INLINE_PAT.search(v) or _ORÇ_INLINE_PAT.search(v)
+        for v in result
+    )
+    if not any_useful:
+        return None
+
+    logger.info(
+        "_extract_embedded_table_headers: %d colunas | CICLO cols=%s",
+        n_cols,
+        [i for i, h in enumerate(result) if _CICLO_INLINE_PAT.search(h)][:6],
+    )
+    return result
+
+
 def _extract_context_headers(section_content: str, n_cols: int) -> list[str] | None:
     """
     Reconstrói cabeçalhos informativos a partir dos bullets de contexto pré-tabela.
@@ -727,7 +917,13 @@ def _extract_context_headers(section_content: str, n_cols: int) -> list[str] | N
                 bullet_rows.append(parts)
 
     if not bullet_rows:
-        return None
+        # Fallback: quando não há bullets com '•', as linhas de cabeçalho estão
+        # embutidas na própria tabela (planilhas com multi-header sem pré-tabela).
+        # Escaneia as primeiras linhas da tabela em busca de uma que contenha
+        # padrões CICLO N e usa-a (+ linhas vizinhas) para reconstruir os headers.
+        embedded = _extract_embedded_table_headers(section_content, n_cols)
+        return embedded  # pode ser None se também não encontrar
+
 
     # Verifica se há algum bullet com padrão CICLO
     group_row = max(bullet_rows, key=lambda r: sum(1 for c in r if _CICLO_PAT.search(c)))
@@ -985,7 +1181,9 @@ def _extract_itens_orcamentarios(
     for row in data_rows:
         if hier_col < len(row):
             v = row[hier_col].strip()
-            if v and v not in ("—", "-"):
+            # Ignora rótulos de cabeçalho que podem ter vazado como data_row
+            # (e.g. "Hierarquia" em planilhas com header multi-linha embutido)
+            if v and v not in ("—", "-") and not _HIER_ANCHOR_PAT.match(v):
                 nivel_values.append(v)
 
     if not nivel_values:
@@ -1000,7 +1198,7 @@ def _extract_itens_orcamentarios(
 
     for row in data_rows:
         nivel_val = row[hier_col].strip() if hier_col < len(row) else ""
-        if not nivel_val or nivel_val in ("—", "-"):
+        if not nivel_val or nivel_val in ("—", "-") or _HIER_ANCHOR_PAT.match(nivel_val):
             continue
 
         depth = depth_order.get(nivel_val)
@@ -1582,8 +1780,48 @@ def transpose(
     headers, data_rows = _parse_md_table(section["content"])
     logger.info("Tabela: %d colunas | %d linhas de dados", len(headers), len(data_rows))
 
-    hier_col = _detect_hierarchy_col(headers, data_rows)
-    name_col = _detect_name_col(headers, data_rows, hier_col)
+    # ── Âncora determinística: Hierarquia + Linha ──────────────────────────
+    # As planilhas padronizadas garantem sempre essas duas colunas adjacentes.
+    # Quando detectadas, evitamos todo o scoring heurístico.
+    anchor_hier, anchor_name = _detect_hier_linha_anchor(
+        section["content"], headers, data_rows
+    )
+
+    if anchor_hier is not None:
+        hier_col = anchor_hier
+        name_col = anchor_name
+        _obs_event(
+            obs,
+            "medicao/hierarchy",
+            "Âncora Hierarquia+Linha detectada deterministicamente.",
+            hierarchy_col=hier_col,
+            name_col=name_col,
+            anchor_method="hier_linha_anchor",
+        )
+        logger.info(
+            "Âncora Hierarquia+Linha: hier_col=%d, name_col=%d — heurística ignorada.",
+            hier_col, name_col,
+        )
+    else:
+        # Fallback: scoring heurístico original
+        hier_col = _detect_hierarchy_col(headers, data_rows)
+        name_col = _detect_name_col(headers, data_rows, hier_col)
+
+        if hier_col is not None:
+            _obs_event(
+                obs,
+                "medicao/hierarchy",
+                "Coluna de hierarquia detectada com sucesso (heurística).",
+                hierarchy_col=hier_col,
+                hierarchy_header=headers[hier_col] if hier_col < len(headers) else None,
+            )
+        else:
+            _obs_warn(
+                obs,
+                stage="medicao/hierarchy",
+                message="Coluna de hierarquia não detectada com confiança suficiente.",
+                warning_sink=warnings,
+            )
 
     fallback_used = False
 
@@ -1594,22 +1832,6 @@ def transpose(
         "name_col_header",
         headers[name_col] if name_col is not None and name_col < len(headers) else None,
     )
-
-    if hier_col is not None:
-        _obs_event(
-            obs,
-            "medicao/hierarchy",
-            "Coluna de hierarquia detectada com sucesso.",
-            hierarchy_col=hier_col,
-            hierarchy_header=headers[hier_col] if hier_col < len(headers) else None,
-        )
-    else:
-        _obs_warn(
-            obs,
-            stage="medicao/hierarchy",
-            message="Coluna de hierarquia não detectada com confiança suficiente.",
-            warning_sink=warnings,
-        )
 
     if hier_col is not None and name_col is not None:
         ctx_headers = _extract_context_headers(section["content"], len(headers))
