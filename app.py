@@ -469,7 +469,7 @@ def page_dashboard():
                 if b.report and b.report.checks:
                     for c in b.report.checks:
                         if not c.get("passed"):
-                            name = c["title"]
+                            name = c.get("title") if "title" in c else c.get("name")
                             fail_reasons[name] = fail_reasons.get(name, 0) + 1
 
             if fail_reasons:
