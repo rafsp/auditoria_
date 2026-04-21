@@ -705,19 +705,24 @@ def page_detalhes():
             with tab1:
                 for type in doc_types:
                     with st.expander(f"{type}:"):
-                        [render_check_card(c) for c in checks if c["process_key"] == type]
+                        _ = [render_check_card(c) for c in checks if c["process_key"] == type]
                         
             with tab2:
-                failed = [c for c in checks if not c.get("passed")]
-                if failed:
-                    for c in failed:
-                        render_check_card(c)
-                else:
-                    st.success("Nenhuma violação encontrada!")
+                for type in doc_types:
+                    with st.expander(f"{type}:"):
+                        failed = [c for c in checks if (not c.get("passed")) and (c["process_key"] == type)]
+                        if failed:
+                            for c in failed:
+                                render_check_card(c)
+                        else:
+                            st.success("Nenhuma violação encontrada!")
+
             with tab3:
-                passed = [c for c in checks if c.get("passed")]
-                for c in passed:
-                    render_check_card(c)
+                for type in doc_types:
+                    with st.expander(f"{type}:"):
+                        passed = [c for c in checks if c.get("passed") and c["process_key"] == type]
+                        for c in passed:
+                            render_check_card(c)
 
         # --- COLUNA DIREITA: Checklist de documentos ---
         with right:
@@ -950,7 +955,7 @@ def page_processamento():
 
                 b1, b2 = st.columns(2)
                 with b1:
-                    if batch.status in (ProcessingStatus.PENDING, ProcessingStatus.FAILED, ProcessingStatus.COMPLETED):
+                    if batch.status in (ProcessingStatus.PENDING, ProcessingStatus.FAILED, ProcessingStatus.COMPLETED) and batch.documents:
                         if st.button("▶ Executar pipeline", key=f"run_{batch.id}", type="primary"):
                             status_container = st.status("Iniciando pipeline...", expanded=True)
                             try:
