@@ -506,6 +506,8 @@ def page_dashboard():
             company_name = b.company.name if b.company else "—"
             score = _batch_score(b)
             periodo = _extract_field(b, "periodo_de_apuracao")
+            if periodo == "—" and b.periodo:
+                periodo = b.periodo
 
             rcols = st.columns([0.8, 2.5, 2, 2, 1.5, 1.5, 1])
             with rcols[0]:
