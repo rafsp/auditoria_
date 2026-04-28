@@ -199,3 +199,77 @@ def classify_document(ocr_text: str, required_docs: list[str] | None = None) -> 
         raise RuntimeError(f"JSON inválido na classificação: {e}") from e
     except Exception as e:
         raise RuntimeError(f"Classificação falhou: {e}") from e
+
+
+def classify_document_outro(doc_text: str, schemas: list[dict]) -> str | None:
+    """
+    Classifica um documento contra os schemas definidos pelo usuário (fluxo 'outro').
+
+    Em vez do prompt genérico de classificação, constrói um prompt dinâmico que
+    lista os schemas disponíveis (nome + campos esperados) e pede ao LLM que
+    identifique qual deles melhor descreve o documento.
+
+    Reutiliza os mesmos utilitários de amostragem e chamada LLM do classify_document().
+
+    Args:
+        doc_text: Texto OCR do documento.
+        schemas:  Lista de schemas: [{"name": str, "schema": {campo: descricao}}, ...]
+
+    Returns:
+        O nome exato do schema que melhor corresponde, ou None se o LLM não
+        reconhecer nenhum com confiança suficiente.
+    """
+    if not schemas:
+        return None
+
+    sanitized = sanitize_text(doc_text)
+    if len(sanitized) > MAX_CLASSIFY_CHARS:
+        sanitized = _sample_text_for_classify(sanitized)
+        logger.info(
+            f"Texto amostrado para classificação 'outro': "
+            f"{len(sanitize_text(doc_text))} → {len(sanitized)} chars"
+        )
+
+    # Monta descrição legível dos schemas disponíveis
+    schema_lines = []
+    for s in schemas:
+        name   = s.get("name", "")
+        fields = list(s.get("schema", {}).keys())
+        field_str = ", ".join(fields) if fields else "(sem campos definidos)"
+        schema_lines.append(f'- "{name}": campos esperados → {field_str}')
+
+    schemas_block     = "\n".join(schema_lines)
+    schema_names_list = ", ".join(f'"{s["name"]}"' for s in schemas)
+
+    prompt = (
+        f"Você é um classificador de documentos. Os tipos de documento disponíveis são:\n\n"
+        f"{schemas_block}\n\n"
+        f"Com base no conteúdo abaixo, identifique qual tipo melhor descreve este documento.\n"
+        f"Responda APENAS com o nome exato de um dos tipos listados: {schema_names_list}\n"
+        f"Se o documento não corresponder a nenhum tipo com confiança, responda: DESCONHECIDO\n\n"
+        f"=== DOCUMENTO ===\n{sanitized}\n=== FIM ===\n\n"
+        f"Resposta (apenas o nome do tipo):"
+    )
+
+    try:
+        raw    = _call_llm(prompt)
+        answer = raw.strip().strip('"').strip("'")
+
+        # Validação exata
+        known = {s["name"] for s in schemas}
+        if answer in known:
+            logger.info(f"Classificação 'outro' OK: '{answer}'")
+            return answer
+
+        # Fallback case-insensitive
+        lower_map = {s["name"].lower(): s["name"] for s in schemas}
+        if answer.lower() in lower_map:
+            matched = lower_map[answer.lower()]
+            logger.info(f"Classificação 'outro' OK (normalizado): '{matched}'")
+            return matched
+
+        logger.warning(f"Classificação 'outro': resposta não reconhecida — '{answer}'")
+        return None
+
+    except Exception as e:
+        raise RuntimeError(f"Classificação 'outro' falhou: {e}") from e

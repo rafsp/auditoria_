@@ -53,6 +53,11 @@ class DocumentBatch(Base):
                         onupdate=lambda: datetime.now(timezone.utc))
     error_message = Column(Text, nullable=True)
 
+    # "Outro" flow — user-supplied extraction schemas and validation prompt
+    # custom_schemas: [{"name": str, "schema": {...}}, ...]
+    custom_schemas = Column(JSON, nullable=True)
+    custom_prompt  = Column(Text, nullable=True)
+
     company = relationship("Company", back_populates="batches")
     documents = relationship("Document", back_populates="batch", cascade="all, delete-orphan")
     report = relationship("ValidationReport", back_populates="batch", uselist=False,

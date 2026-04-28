@@ -189,3 +189,49 @@ def extract_data_chunked(doc_type: str, doc_text: str, flow: str = "recebimento"
 
     logger.warning(f"Extração chunked: nenhum trabalhador encontrado em {len(chunks)} chunks")
     return None
+
+
+def extract_data_with_schema(doc_text: str, schema: dict) -> dict | None:
+    """
+    Extrai dados estruturados usando um schema fornecido inline (não do disco).
+
+    Usado pelo fluxo 'outro', onde o usuário fornece schemas customizados.
+    Reutiliza todo o plumbing de LLM existente (_call_llm, _parse_llm_response, etc.).
+
+    Args:
+        doc_text: Texto OCR do documento.
+        schema:   Schema dict com chaves 'metadados' e opcionalmente 'exemplo'.
+                  Pode também ser um JSON Schema genérico — nesse caso é usado
+                  diretamente como 'metadados'.
+
+    Returns:
+        Dict com os dados extraídos, ou None em caso de falha.
+    """
+    template = _load_prompt_template()
+    sanitized = sanitize_text(doc_text)
+
+    if len(sanitized) > MAX_EXTRACT_CHARS:
+        logger.warning(
+            f"Texto truncado para extração customizada: {len(sanitized)} → {MAX_EXTRACT_CHARS} chars"
+        )
+        sanitized = sanitized[:MAX_EXTRACT_CHARS] + "\n\n[... texto truncado ...]"
+
+    # Suporta schemas com envelope {metadados, exemplo} OU schemas JSON puros
+    metadados = schema.get("metadados", schema)
+    exemplo   = schema.get("exemplo", {})
+
+    prompt = template.format(
+        documento=sanitized,
+        template=json.dumps(metadados, ensure_ascii=False),
+        exemplo=json.dumps(exemplo, ensure_ascii=False),
+    )
+
+    try:
+        raw    = _call_llm(prompt)
+        result = _parse_llm_response(raw)
+        logger.info(f"Extração customizada OK: {len(result)} campo(s).")
+        return result
+    except json.JSONDecodeError as e:
+        raise RuntimeError(f"JSON inválido na extração customizada: {e}") from e
+    except Exception as e:
+        raise RuntimeError(f"Extração customizada falhou: {e}") from e

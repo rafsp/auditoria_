@@ -780,7 +780,7 @@ def page_detalhes():
 # UPLOAD
 # ============================================
 def page_upload():
-    SUPPORTED_EXTS = [".pdf", ".docx", ".xlsx", ".xlsm"]
+    SUPPORTED_EXTS = [".pdf", ".docx", ".xlsx", ".xlsm", ".png", ".jpg", ".jpeg"]
     session = SessionLocal()
     try:
         st.markdown(
@@ -797,36 +797,149 @@ def page_upload():
         with param_col:
             st.markdown(
                 '<div style="font-weight:600;color:#011334;font-size:0.9rem;margin-bottom:12px;">'
-                '⚙️ Parâmetros da Auditoria</div>',
+                '⚩️ Parâmetros da Auditoria</div>',
                 unsafe_allow_html=True
             )
             now = datetime.now()
-            
-            # Começamos 3 meses no futuro
+
+            # Período (3 meses futuro + atual + 5 anos passado)
             y, m = now.year, now.month
-            if m > 12: 
+            if m > 12:
                 y += 1
                 m -= 12
-                
+
             months = []
-            for _ in range(61):  # 3 meses futuro + mês atual + 60 meses passado
+            for _ in range(61):
                 months.append(f"{m:02d}/{y}")
                 m -= 1
                 if m == 0:
                     m = 12
                     y -= 1
-            
-            selected_period = st.selectbox("📅 Período", months)
-            flow_type = st.selectbox("📁 Fluxo", ["auditoria-opin", "recebimento", "parcelamento", "compensacao", "fgts"])
 
-            # Aviso de validação
-            st.markdown(
-                f'<div class="info-card">'
-                f'<div class="info-title">ℹ️ Aviso de Validação</div>'
-                f'<div class="info-text">Os arquivos enviados devem corresponder ao fluxo selecionado. '
-                f'Divergências serão sinalizadas automaticamente.</div></div>',
-                unsafe_allow_html=True
+            selected_period = st.selectbox("📅 Período", months)
+            flow_type = st.selectbox(
+                "📁 Fluxo",
+                ["auditoria-opin", "recebimento", "parcelamento", "compensacao", "fgts", "outro"],
             )
+
+            # ----------------------------------------------------------------
+            # Campos extras quando flow_type == "outro"
+            # ----------------------------------------------------------------
+            if flow_type == "outro":
+                st.markdown(
+                    '<div style="font-weight:600;color:#011334;font-size:0.85rem;'
+                    'margin:12px 0 6px;">'
+                    '🗂️ Schemas de Extração</div>',
+                    unsafe_allow_html=True
+                )
+                st.markdown(
+                    '<div style="font-size:0.78rem;color:#677185;margin-bottom:10px;">'
+                    'Cada schema define os campos que a IA deve extrair dos documentos. '
+                    'Adicione um schema por tipo de documento esperado no lote.</div>',
+                    unsafe_allow_html=True
+                )
+
+                # Inicializa lista de schemas na session_state
+                if "outro_schemas" not in st.session_state:
+                    st.session_state["outro_schemas"] = [
+                        {"name": "", "schema_text": ""}
+                    ]
+
+                schemas_to_remove = []
+                for idx, schema_entry in enumerate(st.session_state["outro_schemas"]):
+                    with st.container():
+                        st.markdown(
+                            f'<div style="background:#F0F4FF;border-radius:8px;'
+                            f'padding:10px 12px;margin-bottom:8px;">'
+                            f'<span style="font-size:0.78rem;font-weight:600;color:#011334;">'
+                            f'Schema #{idx + 1}</span></div>',
+                            unsafe_allow_html=True
+                        )
+                        name_col, rm_col = st.columns([4, 1])
+                        with name_col:
+                            schema_entry["name"] = st.text_input(
+                                "Nome do schema",
+                                value=schema_entry["name"],
+                                placeholder="Ex: Nota Fiscal, Contrato, Relatório...",
+                                key=f"outro_schema_name_{idx}",
+                                label_visibility="collapsed",
+                            )
+                        with rm_col:
+                            if len(st.session_state["outro_schemas"]) > 1:
+                                if st.button("✕", key=f"rm_schema_{idx}",
+                                             use_container_width=True,
+                                             help="Remover schema"):
+                                    schemas_to_remove.append(idx)
+
+                        SCHEMA_PLACEHOLDER = (
+                            '{\n'
+                            '  "numero": "Número do documento",\n'
+                            '  "data": "Data de emissão",\n'
+                            '  "valor_total": "Valor total em reais"\n'
+                            '}'
+                        )
+                        schema_entry["schema_text"] = st.text_area(
+                            "JSON do schema",
+                            value=schema_entry["schema_text"],
+                            placeholder=SCHEMA_PLACEHOLDER,
+                            height=130,
+                            key=f"outro_schema_body_{idx}",
+                            label_visibility="collapsed",
+                            help="Cole aqui o JSON com os campos a extrair.",
+                        )
+
+                # Remove schemas marcados (sem alterar índices durante o loop)
+                for idx in reversed(schemas_to_remove):
+                    st.session_state["outro_schemas"].pop(idx)
+                    st.rerun()
+
+                if st.button("➕ Adicionar Schema", use_container_width=True):
+                    st.session_state["outro_schemas"].append({"name": "", "schema_text": ""})
+                    st.rerun()
+
+                st.divider()
+
+                # Prompt de validação
+                st.markdown(
+                    '<div style="font-weight:600;color:#011334;font-size:0.85rem;margin-bottom:6px;">'
+                    '🔍 Prompt de Validação</div>',
+                    unsafe_allow_html=True
+                )
+                outro_prompt = st.text_area(
+                    "Prompt",
+                    value=st.session_state.get("outro_prompt", ""),
+                    placeholder=(
+                        "Descreva as verificações que devem ser realizadas.\n"
+                        "Ex: Verifique se o valor total da nota fiscal coincide com a soma "
+                        "dos itens. Verifique se a data de emissão está dentro do período "
+                        "selecionado. Sinalize qualquer campo obrigatório ausente."
+                    ),
+                    height=150,
+                    label_visibility="collapsed",
+                    key="outro_prompt_input",
+                )
+                st.session_state["outro_prompt"] = outro_prompt
+
+                st.markdown(
+                    '<div class="info-card">'
+                    '<div class="info-title">ℹ️ Como funciona</div>'
+                    '<div class="info-text">'
+                    'Os <b>schemas</b> definem os campos a extrair de cada documento. '
+                    'O <b>prompt</b> instrui um agente de IA a inspecionar os dados '
+                    'extraídos e registrar verificações estruturadas — do mesmo '
+                    'formato das auditorias padrão.</div></div>',
+                    unsafe_allow_html=True
+                )
+
+            else:
+                # Aviso padrão para fluxos mapeados
+                st.markdown(
+                    f'<div class="info-card">'
+                    f'<div class="info-title">ℹ️ Aviso de Validação</div>'
+                    f'<div class="info-text">Os arquivos enviados devem corresponder ao fluxo selecionado. '
+                    f'Divergências serão sinalizadas automaticamente.</div></div>',
+                    unsafe_allow_html=True
+                )
 
         with upload_col:
             # Exibe arquivos que já estão neste lote, caso ele exista
@@ -850,7 +963,7 @@ def page_upload():
 
             uploaded_files = st.file_uploader(
                 "Arraste os novos arquivos aqui ou selecione",
-                type=["pdf", "docx", "xlsx", "xlsm"],
+                type=["pdf", "docx", "xlsx", "xlsm", "jpg", "jpeg", "png"],
                 accept_multiple_files=True,
                 help="Suporte: PDF, DOCX, XLSX e XLSM. Tamanho máximo: 50MB.",
             )
@@ -872,10 +985,40 @@ def page_upload():
                         unsafe_allow_html=True
                     )
 
-                valid_count = sum(1 for f in uploaded_files if f.name.lower().endswith(".pdf"))
-                st.caption(f"{valid_count} arquivo(s) pronto(s)")
-
                 if st.button("🚀 Iniciar Upload", type="primary", use_container_width=True):
+                    # --------------------------------------------------------
+                    # Validação dos campos 'outro' antes do upload
+                    # --------------------------------------------------------
+                    outro_errors = []
+                    parsed_schemas = []
+
+                    if flow_type == "outro":
+                        schemas_list = st.session_state.get("outro_schemas", [])
+                        if not schemas_list:
+                            outro_errors.append("❌ Adicione ao menos um schema de extração.")
+                        else:
+                            for i_s, s in enumerate(schemas_list):
+                                if not s["name"].strip():
+                                    outro_errors.append(
+                                        f"❌ Schema #{i_s+1}: o nome não pode estar vazio."
+                                    )
+                                try:
+                                    parsed = json.loads(s["schema_text"])
+                                    parsed_schemas.append({"name": s["name"].strip(), "schema": parsed})
+                                except (json.JSONDecodeError, ValueError):
+                                    outro_errors.append(
+                                        f"❌ Schema #{i_s+1} \u201c{s['name'] or 'sem nome'}\u201d: JSON inválido."
+                                    )
+
+                        raw_prompt = st.session_state.get("outro_prompt", "").strip()
+                        if not raw_prompt:
+                            outro_errors.append("❌ O prompt de validação não pode estar vazio.")
+
+                    if outro_errors:
+                        for err in outro_errors:
+                            st.error(err)
+                        st.stop()
+
                     storage = get_storage()
 
                     # Verifica se já existe um batch para este período e fluxo
@@ -887,34 +1030,45 @@ def page_upload():
                     if batch:
                         batch.status = ProcessingStatus.PENDING
                         batch.error_message = None
+                        if flow_type == "outro":
+                            batch.custom_schemas = parsed_schemas
+                            batch.custom_prompt  = st.session_state.get("outro_prompt", "").strip()
                     else:
-                        batch = DocumentBatch(
-                            periodo=selected_period, flow_type=flow_type,
+                        batch_kwargs = dict(
+                            periodo=selected_period,
+                            flow_type=flow_type,
                             status=ProcessingStatus.PENDING,
                         )
+                        if flow_type == "outro":
+                            batch_kwargs["custom_schemas"] = parsed_schemas
+                            batch_kwargs["custom_prompt"]  = st.session_state.get("outro_prompt", "").strip()
+                        batch = DocumentBatch(**batch_kwargs)
                         session.add(batch)
-                    
+
                     session.flush()
 
                     progress = st.progress(0, text="Fazendo upload...")
                     total = len(uploaded_files)
 
                     for i, file in enumerate(uploaded_files):
-                        if detect_ext(f.name) not in SUPPORTED_EXTS:
+                        if detect_ext(file.name) not in SUPPORTED_EXTS:
                             continue
                         blob_name = generate_blob_name(selected_period.replace("/", "-"), file.name)
                         file_bytes = file.read()
                         blob_path = storage.upload(file_bytes, blob_name)
                         doc = Document(
-                            batch_id=batch.id, original_filename=file.name, file_extension=detect_ext(file.name),
-                            blob_path=blob_path, status=ProcessingStatus.PENDING,
+                            batch_id=batch.id,
+                            original_filename=file.name,
+                            file_extension=detect_ext(file.name),
+                            blob_path=blob_path,
+                            status=ProcessingStatus.PENDING,
                         )
                         session.add(doc)
                         progress.progress((i + 1) / total, text=f"Upload: {file.name}")
 
                     session.commit()
                     st.success(
-                        f"✅ Upload concluído! Batch #{batch.id} criado com {valid_count} documento(s). "
+                        f"✅ Upload concluído! Batch #{batch.id} criado com {len(uploaded_files)} documento(s). "
                         f"Acesse 'Processamento' para executar a auditoria."
                     )
 
